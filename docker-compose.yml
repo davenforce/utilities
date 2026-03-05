@@ -3,9 +3,10 @@ version: '3.8'
 services:
   # Contractors API (.NET Core 2.1)
   contractors-api:
+    platform: linux/amd64
     build:
       context: ../api.contractors
-      dockerfile: Dockerfile
+      dockerfile: ../api_factory/Dockerfile.contractors
       args:
         ASPNETCORE_ENVIRONMENT: Development
     ports:
@@ -21,6 +22,7 @@ services:
 
   # Settlements API (.NET Core 3.1)
   settlements-api:
+    platform: linux/amd64
     build:
       context: ../api.settlements
       dockerfile: Dockerfile

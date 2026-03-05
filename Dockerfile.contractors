@@ -1,0 +1,35 @@
+#==========================
+# Build Stage
+#==========================
+FROM alpine:3.18 AS build
+
+RUN apk add --no-cache \
+      curl bash icu-libs krb5-libs libgcc libintl libssl1.1 libstdc++ zlib
+
+RUN mkdir -p /usr/share/dotnet \
+    && curl -SL https://builds.dotnet.microsoft.com/dotnet/Sdk/2.1.818/dotnet-sdk-2.1.818-linux-musl-x64.tar.gz \
+       | tar -xz -C /usr/share/dotnet \
+    && ln -s /usr/share/dotnet/dotnet /usr/bin/dotnet
+
+WORKDIR /app
+
+COPY . .
+
+WORKDIR /app/src/Api.Contractors
+RUN dotnet restore --disable-parallel \
+ && dotnet build -c Release
+
+# Publish only the API project (not tests)
+RUN dotnet publish -c Release -o /app/out --no-build
+
+#===========
+# Deploy Stage
+#===========
+FROM mcr.microsoft.com/dotnet/core/aspnet:2.1 AS runtime
+WORKDIR /app
+
+ARG ASPNETCORE_ENVIRONMENT
+ENV ASPNETCORE_ENVIRONMENT=${ASPNETCORE_ENVIRONMENT}
+
+COPY --from=build /app/out ./
+ENTRYPOINT ["dotnet", "Api.Contractors.dll"]
