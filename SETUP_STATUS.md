@@ -135,23 +135,25 @@ Start with top 5 endpoints (79% of traffic):
 - [ ] Document business logic observed
 - [ ] Note any edge cases or gotchas
 
-### 3. New Unified API Project (MEDIUM PRIORITY)
-Design and scaffold the new unified API project.
+### 3. OforceMacroServices Integration (MEDIUM PRIORITY)
+Add migrated API endpoints to the existing OforceMacroServices solution.
+
+**Target:** `/Users/johndavenport/Documents/github/OforceMacroServices`
 
 **Decisions Needed:**
-- [ ] Framework choice: Elixir/Phoenix? .NET Core? Node.js/NestJS?
-- [ ] Database: PostgreSQL? MongoDB? Multi-database?
-- [ ] Schema design: Unified data model across all APIs
-- [ ] Authentication: OAuth? JWT? API keys?
-- [ ] Deployment: Docker? Kubernetes? AWS ECS?
+- [ ] Which server project to add endpoints to? (check Servers/ directory)
+- [ ] Database strategy: Use existing OMS databases or new schemas?
+- [ ] Schema design: Map old API data models to OMS unified model
+- [ ] Authentication: Integrate with existing OMS auth?
+- [ ] Deployment: Follow existing OMS deployment patterns
 
 **Tasks:**
-- [ ] Initialize project with chosen framework
-- [ ] Set up database schema (new unified model)
-- [ ] Configure test framework
-- [ ] Implement fixture loading in tests
-- [ ] Set up CI/CD pipeline
-- [ ] Configure database migrations
+- [ ] Understand OforceMacroServices architecture (already primed ✅)
+- [ ] Identify target server project for migrated endpoints
+- [ ] Map old schemas to OforceMacroServices data models
+- [ ] Set up fixture-based tests in OMS test structure
+- [ ] Add first migrated endpoint to OMS
+- [ ] Validate against existing OMS patterns
 
 ### 4. Expert Skills (Priming) (NICE TO HAVE)
 Run `/prime` in source repositories to generate expert skills.
@@ -224,48 +226,55 @@ Run `/prime` in source repositories to generate expert skills.
 - Fixtures include all necessary context
 - Can replay fixtures in tests
 
-### 4. Design New API Architecture (PARALLEL WORK)
-**Owner:** User + Claude
+### 4. Map to OforceMacroServices Architecture (PARALLEL WORK)
+**Owner:** Claude (with OforceMacroServices expert skills)
 **Dependencies:** None (can start now)
 **Actions:**
-- Choose framework (Elixir? .NET? Node.js?)
-- Design unified database schema
-- Map old schemas to new schema
-- Document data transformations
+- Explore OforceMacroServices structure (Servers/, Clients/, Shared/)
+- Identify where migrated endpoints should live
+- Map old API schemas to OMS data models
+- Document integration points and transformations
+- Review OMS authentication/authorization patterns
 
 **Success Criteria:**
-- Framework chosen and justified
-- Schema designed and documented
-- Migration path clear
+- Clear understanding of OMS architecture
+- Target server project identified
+- Schema mapping documented
+- Integration strategy defined
 
-### 5. Build First Endpoint (TDD) (PHASE 2 STARTS)
+### 5. Build First Endpoint in OMS (TDD) (PHASE 2 STARTS)
 **Owner:** Claude
-**Dependencies:** Fixtures captured + new API scaffolded
+**Dependencies:** Fixtures captured + OMS architecture mapped
 **Actions:**
-- Write test using captured fixture
-- Implement `/contractor-guids` in new API
+- Write fixture-based test in OMS test project
+- Implement `/contractor-guids` endpoint in OMS
+- Map old contractor schema to OMS data models
 - Run test until it passes
-- Document any schema transformations
+- Follow OMS patterns and conventions
 
 **Success Criteria:**
-- Test passes
+- Test passes in OMS test suite
 - Response matches UAT fixture
-- Code is clean and well-tested
+- Follows OMS architecture patterns
+- Code review ready
 
 ## Open Questions
 
 ### Technical Decisions
-1. **Framework for new unified API?**
-   - Elixir/Phoenix (matches integrations/webhooks)
-   - .NET Core (matches contractors/settlements)
-   - Node.js/TypeScript (neutral ground)
+1. ✅ **Framework for unified API:** .NET (OforceMacroServices)
+   - Target: `/Users/johndavenport/Documents/github/OforceMacroServices`
+   - Already primed with expert skills
 
-2. **Database strategy?**
-   - Single PostgreSQL for everything
-   - Hybrid (PostgreSQL + MSSQL)
-   - MongoDB (new approach)
+2. **Which OMS server project for migrated endpoints?**
+   - Need to explore Servers/ directory in OforceMacroServices
+   - Understand existing server boundaries and responsibilities
 
-3. **Schema migration approach?**
+3. **Database strategy?**
+   - Use existing OMS databases?
+   - Create new schemas in OMS database?
+   - Keep separate databases and federate?
+
+4. **Schema migration approach?**
    - Big bang (migrate all data at once)
    - Lazy migration (migrate on access)
    - Dual-write (write to both old and new)

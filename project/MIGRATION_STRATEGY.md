@@ -119,16 +119,19 @@ Start with these, capture fixtures for all major clients (especially Client A = 
 
 ---
 
-## Phase 2 — TDD New Unified API
+## Phase 2 — TDD Migration to OforceMacroServices
 
-Build the new unified API using **fixture-driven TDD** against the new schema.
+Migrate endpoints into **OforceMacroServices** using **fixture-driven TDD**.
+
+**Target Repository:** `/Users/johndavenport/Documents/github/OforceMacroServices`
 
 ### Design Goals
 
 - **Fixture-driven:** inputs and expected outputs from Phase 1 UAT captures
 - **Unit-testable:** fast controller tests, mocked dependencies
-- **Schema migration:** map old data structures to new unified schema
+- **Schema migration:** map old data structures to OforceMacroServices data models
 - **Incremental:** implement endpoint by endpoint
+- **Follow OMS patterns:** use existing architecture, conventions, and standards
 
 ### Development Workflow
 
@@ -136,52 +139,73 @@ Build the new unified API using **fixture-driven TDD** against the new schema.
 1. Pick fixture from Phase 1 (e.g., "get contractor by ID")
    │
    ▼
-2. Write test: new_api.get("/contractors/abc-123") → expect(fixture.response)
+2. Identify target server project in OforceMacroServices
    │
    ▼
-3. Test FAILS (endpoint doesn't exist yet)
+3. Write test in OMS test project: GET("/contractors/abc-123") → expect(fixture.response)
    │
    ▼
-4. Implement controller against new unified schema
+4. Test FAILS (endpoint doesn't exist yet)
    │
    ▼
-5. Test PASSES → endpoint ready for Phase 3
+5. Implement controller/handler in OMS following existing patterns
+   │
+   ▼
+6. Map old schema to OMS data models
+   │
+   ▼
+7. Test PASSES → endpoint ready for Phase 3
 ```
 
 ### Test Structure
 
-```python
-# tests/contractors/test_get_contractor.py
+```csharp
+// Tests/Integration/ContractorsTests.cs (in OforceMacroServices)
 
-def test_get_contractor_by_id_basic(fixture_loader):
-    fixture = fixture_loader("contractors/01_get_contractor_by_id.json")
+[Fact]
+public async Task GetContractorById_ReturnsExpectedResponse()
+{
+    // Arrange
+    var fixture = LoadFixture("contractors/01_get_contractor_by_id.json");
+    var client = _factory.CreateClient();
 
-    # Call new unified API
-    response = new_api.get(
-        fixture.request.path,
-        params=fixture.request.params,
-        headers=fixture.request.headers
-    )
+    // Act
+    var response = await client.GetAsync(
+        fixture.Request.Path,
+        headers: fixture.Request.Headers
+    );
 
-    # Assert matches UAT behavior
-    assert response.status == fixture.response.status
-    assert response.json() == fixture.response.body
+    // Assert
+    Assert.Equal(fixture.Response.Status, response.StatusCode);
+    var content = await response.Content.ReadAsStringAsync();
+    Assert.Equal(fixture.Response.Body, content);
+}
 ```
 
 ### Schema Mapping
 
-Document how old schemas map to new unified schema:
+Document how old schemas map to OforceMacroServices data models:
 
 ```
 OLD (Contractors API):
-  contractors.of_id           → unified.contractors.legacy_of_id
-  contractors.company_name    → unified.contractors.business_name
-  contractors.insured_id      → unified.insurance.insured_id
+  contractors.of_id           → OMS.Contractors.LegacyOfId
+  contractors.company_name    → OMS.Contractors.BusinessName
+  contractors.insured_id      → OMS.Insurance.InsuredId
 
 OLD (Settlements API):
-  settlements.contractor_id   → unified.contractors.id
-  settlements.client_id       → unified.clients.id
+  settlements.contractor_id   → OMS.Contractors.Id
+  settlements.client_id       → OMS.Clients.Id
+
+OLD (Integrations API):
+  integrations.event_id       → OMS.Events.Id
+  integrations.subscription   → OMS.Webhooks.Subscription
 ```
+
+**Key Considerations:**
+- Follow existing OMS naming conventions
+- Use OMS data access patterns (repositories, queries)
+- Leverage OMS shared components where possible
+- Maintain compatibility with existing OMS clients
 
 Keep migration notes for each endpoint explaining business logic preserved.
 
@@ -314,11 +338,13 @@ Alert on:
    - [ ] Fixture file format and organization
    - [ ] Cross-reference with production usage logs
 
-3. **Set up new unified API project**
-   - [ ] Initialize new API project (framework TBD - Elixir/Phoenix?)
-   - [ ] Design unified database schema
-   - [ ] Set up test framework with fixture loading
-   - [ ] CI/CD pipeline for running tests
+3. **Understand OforceMacroServices architecture**
+   - [x] Target identified: OforceMacroServices (already primed ✅)
+   - [ ] Map OMS server project structure (Servers/, Clients/, Shared/)
+   - [ ] Identify target server for migrated endpoints
+   - [ ] Understand OMS data access patterns
+   - [ ] Review OMS test framework and fixture support
+   - [ ] Document OMS authentication/authorization approach
 
 ### Phase 1: Fixture Capture (Week 3-4)
 
@@ -341,13 +367,16 @@ Alert on:
    - [ ] Downstream service calls
    - [ ] Data transformation rules
 
-### Phase 2: Build New API (Week 5-12)
+### Phase 2: Migrate to OforceMacroServices (Week 5-12)
 
-1. **Implement top 5 endpoints** (TDD with fixtures)
-2. **Implement remaining Contractors endpoints** (11 total)
-3. **Implement Settlements endpoints**
-4. **Implement Integrations/Webhooks endpoints**
-5. **Database migration scripts** (old schema → new schema)
+1. **Map OMS architecture** (identify target server project)
+2. **Implement top 5 endpoints in OMS** (TDD with fixtures)
+   - Map old schemas to OMS data models
+   - Follow OMS patterns and conventions
+3. **Implement remaining Contractors endpoints** (11 total)
+4. **Implement Settlements endpoints in OMS**
+5. **Implement Integrations/Webhooks endpoints in OMS**
+6. **Database migration scripts** (old schemas → OMS schemas)
 
 ### Phase 3: Shadow Testing (Week 13-16)
 

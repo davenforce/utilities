@@ -4,7 +4,8 @@
       "Bash(chmod:*)",
       "Bash(git add:*)",
       "Bash(git commit:*)",
-      "Bash(docker-compose:*)"
+      "Bash(docker-compose:*)",
+      "Bash(find:*)"
     ],
     "additionalDirectories": [
       "/Users/johndavenport/Documents/github/api.contractors",
