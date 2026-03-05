@@ -268,13 +268,67 @@ docker-compose down -v
 docker rmi contractors-api-builder settlements-api-builder
 ```
 
+## UAT Integration Testing
+
+For the migration strategy, we need to run integration tests against UAT to capture fixtures. See [MIGRATION_STRATEGY.md](project/MIGRATION_STRATEGY.md) for details.
+
+### Setup UAT Access
+
+1. **Connect to VPN** (if required for UAT access)
+
+2. **Configure UAT environment variables**:
+   ```bash
+   cp .env.uat.example .env.uat
+   # Edit .env.uat with actual UAT credentials
+   ```
+
+3. **Test UAT connectivity**:
+   ```bash
+   # Test database connection
+   docker-compose run --rm test-uat-db
+
+   # Test API access
+   curl -H "Authorization: Bearer $UAT_TEST_TOKEN" \
+     https://contractors-api.uat.oforce.com/contractors
+   ```
+
+### Running Integration Tests Against UAT
+
+```bash
+# Run integration test suite against UAT
+npm run test:uat
+
+# Capture fixtures from UAT API calls
+npm run fixtures:capture
+
+# Validate captured fixtures
+npm run fixtures:validate
+```
+
+### UAT Connection Strings
+
+See `.env.uat.example` for required environment variables.
+
+**Database connections:**
+- Contractors: MSSQL (read-only)
+- Settlements: MSSQL + PostgreSQL (read-only)
+- Integrations: PostgreSQL (read-only)
+- Webhooks: PostgreSQL (read-only)
+
+**API endpoints:**
+- https://contractors-api.uat.oforce.com
+- https://settlements-api.uat.oforce.com
+- https://integrations-api.uat.oforce.com
+- https://webhooks-api.uat.oforce.com
+
 ## Next Steps
 
-1. **Extract Swagger Specs**: `./scripts/extract-swagger-specs.sh all`
-2. **Test API Endpoints**: Use Postman/curl with local APIs
-3. **Set Up Migrations**: Run EF Core/Ecto migrations
-4. **Load Test Data**: Seed databases with test data
-5. **Integration Tests**: Write tests against local environment
+1. ✅ **Local environment setup complete**
+2. **Set up UAT access** for integration testing
+3. **Capture fixtures** from UAT APIs (see MIGRATION_STRATEGY.md Phase 1)
+4. **Build new unified API** with TDD using fixtures
+5. **Shadow test** against UAT
+6. **Production cutover** (incremental, client by client)
 
 ## Ports Reference
 

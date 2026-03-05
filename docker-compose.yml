@@ -208,3 +208,17 @@ volumes:
 networks:
   api-factory:
     driver: bridge
+
+# ============================================
+# UAT Integration Testing Profile
+# ============================================
+#
+# For running integration tests against UAT databases and APIs
+# Use: docker-compose --profile uat-testing up -d
+#
+# Requirements:
+#   - VPN connection to UAT environment
+#   - .env.uat file with UAT connection strings
+#   - OAuth tokens for UAT API access
+#
+# See LOCAL_DEVELOPMENT.md for setup instructions
