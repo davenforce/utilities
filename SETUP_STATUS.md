@@ -113,20 +113,19 @@ Build the integration test harness for capturing fixtures from UAT.
 - Database query capture: Application Insights? Custom logging?
 
 ### 2. Initial Fixture Capture (HIGH PRIORITY)
-Start with top 5 endpoints (79% of traffic):
+Start with top Contractors endpoints (settlements OUT OF SCOPE):
 
 - [ ] `/contractor-guids` (28.8% of traffic)
   - [ ] Multiple parameter combinations
   - [ ] Client A scenarios
   - [ ] Error cases (404, 400)
-- [ ] `/settlements/{settlementId}` (21.4% of traffic)
-  - [ ] Client B polling scenarios
-  - [ ] Various settlement states
 - [ ] `/contractors/{contractor_id}` (12.0% of traffic)
   - [ ] With/without icmClientId filter
   - [ ] Different contractor states
 - [ ] `/contractors/{contractor_id}/phones` (8.6% of traffic)
 - [ ] `/contractors/{contractor_id}/deposit-options` (8.2% of traffic)
+
+**NOTE:** `/settlements/{settlementId}` (21.4% of traffic) is OUT OF SCOPE - settlements NOT being migrated
 
 **For Each Endpoint:**
 - [ ] Identify test scenarios from production logs
@@ -363,15 +362,19 @@ Run `/prime` in source repositories to generate expert skills.
 - ✅ Local dev environment working
 - ✅ All OpenAPI specs collected
 - ✅ Migration strategy updated (UAT-based)
-- ⏸️ Waiting for UAT access to begin fixture capture
+- ✅ Target identified: OforceMacroServices (GraphQL API)
+- ✅ Architecture understood: PARTY schema + TBLICS bridge
+- ✅ **SCOPE DEFINED:** Contractors API only (settlements OUT OF SCOPE)
+- ⏸️ Waiting for UAT access + field mapping document
 
 **What's Blocking:**
-- UAT database credentials (read-only)
-- UAT API OAuth tokens
-- VPN setup (if required)
+1. **Field mapping document (CRITICAL):** Which fields from PARTY vs TBLICS?
+2. **Write strategy:** PARTY-only, dual-write, or TBLICS read-only?
+3. UAT database credentials (PARTY schema + TBLICS access)
+4. UAT API OAuth tokens
 
 **Next Critical Path:**
-1. Get UAT access → 2. Build capture tool → 3. Capture fixtures → 4. Build new API
+1. Create field mapping → 2. Get UAT access → 3. Capture fixtures → 4. Build first endpoint with bridge
 
 **Estimated Timeline:**
 - UAT access: 1-2 weeks (depends on ops/security)
