@@ -19,16 +19,14 @@ OpenAPI/Swagger specifications for the APIs being migrated.
 ### ⏸️ Contractors API
 - **File**: Not yet generated
 - **Source**: `/Users/johndavenport/Documents/github/api.contractors`
-- **Generation Method**:
-  ```bash
-  cd src/Api.Contractors
-  dotnet swagger tofile --output swagger.json bin/Debug/netcoreapp2.0/Api.Contractors.dll v1
-  ```
-- **Status**: **BLOCKED** - Build fails due to:
-  - Security vulnerabilities in old packages (.NET Core 2.1)
-  - TreatWarningsAsErrors=true prevents build
-- **Alternative**: Runtime endpoint at `http://localhost:5000/swagger/v1/swagger.json`
-  - Requires running the API (may need VPN/DB access)
+- **Status**: **BLOCKED** - Docker image builds successfully, but API requires:
+  - **OAuth configuration** (fails at startup: "Unable to read configuration for oauth")
+  - **MSSQL database** connection
+  - See logs: `docker-compose --profile contractors up contractors-api`
+- **Solutions**:
+  1. **Add database containers** to `docker-compose.yml` (MSSQL, PostgreSQL)
+  2. **Fetch from UAT** (requires VPN): `curl https://contractors-api.uat.oforce.com/swagger/v1/swagger.json`
+  3. **Provide minimal config** via environment variables in docker-compose
 
 ### ⏸️ Settlements API
 - **File**: Not yet generated
