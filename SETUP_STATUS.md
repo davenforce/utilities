@@ -2,261 +2,383 @@
 
 ## ✅ Completed
 
-### Repository Initialization
+### Repository & Documentation
 - Git repository initialized on `master` branch
-- Initial commit with project structure
 - .gitignore configured for secrets, build artifacts, and PII
+- Multi-repo context paths configured (`.claude/config.json`)
 
-### Project Documentation
-- **README.md**: Migration strategy overview, source repo links, client analysis
-- **project/SCOPE.md**: Goals, success criteria, constraints, risks
-- **project/MIGRATION_PLAN.md**: Phased approach, milestones, open questions
-- **project/ENDPOINT_ANALYSIS.md**: Usage analysis with prioritization matrix (318 lines)
-  - 478,474 requests analyzed over 29 days
-  - 37 unique endpoints identified
-  - Top 20 prioritized by traffic + client count
-  - Client traffic breakdown and recommendations
-- **project/init_tech_slides.md**: Record → Build → Verify strategy (211 lines)
-- **project/init_ops_slides.md**: Operational slides (1 line, needs content)
+### Migration Strategy
+- **project/MIGRATION_STRATEGY.md**: Complete UAT-based migration plan
+  - Phase 1: Capture fixtures from UAT integration tests
+  - Phase 2: TDD new unified API with fixtures
+  - Phase 3: Shadow testing against UAT
+  - Phase 4: Incremental production cutover
+  - **Key Change**: No proxy recording (not supported by team)
+  - **Approach**: Integration testing against UAT instead
 
-### Configuration
-- **.claude/config.json**: Multi-repo context paths configured
-  - api.contractors
-  - api.settlements
-  - webhooks
-  - integrations
-  - oforce
-  - OforceMacroServices
+### Endpoint Analysis
+- **project/ENDPOINT_ANALYSIS.md**: 478,474 requests analyzed over 29 days
+- 37 unique endpoints identified
+- Top 5 critical endpoints (79% of traffic) prioritized
+- Client traffic breakdown completed:
+  - Client A: 59.6% of traffic (concentration risk)
+  - Client B: 31.6% of traffic
+  - Top 2 clients = 91.2% of all traffic
 
-### Data Analysis Resources
-- **cognitoclientref.csv**: 15+ clients with API keys and contacts
-- **powerbi_reports.csv**: 923 PowerBI reports using these APIs
-- **log-count-by-cognitoclientid-*.csv**: Usage analytics (analyzed ✅)
-- **x-api-key-by-url-path-*.csv**: Endpoint usage timeseries (4,333 entries)
-- **Beta Client Analysis HTML**: Strategic recommendations
+### OpenAPI Specifications (All Collected ✅)
+- **contractors-api.json** (16 KB) ✅ From README.io
+- **settlements-api.json** (102 KB) ✅ From README.io
+- **integrations-api.json** (75 KB) ✅ From README.io
+- **webhooks-api.json** (5.9 KB) ✅ From README.io
+- **insurance.json** (3.8 KB) ✅ From README.io
+- **Location**: `project/specs/` and `project/resources/openapi_specs/`
 
-### Endpoint Analysis Complete
-- ✅ 37 unique endpoints identified
-- ✅ Top 5 critical endpoints (79% of traffic):
-  1. `/contractor-guids` - 138,008 requests (28.8%)
-  2. `/settlements/{settlementId}` - 102,599 requests (21.4%)
-  3. `/contractors/{contractor_id}` - 57,428 requests (12.0%)
-  4. `/contractors/{contractor_id}/phones` - 41,017 requests (8.6%)
-  5. `/contractors/{contractor_id}/deposit-options` - 39,113 requests (8.2%)
-- ✅ Client distribution mapped (Client A: 59.6%, Client B: 31.6%)
+### Local Development Environment
+- **LOCAL_DEVELOPMENT.md**: Complete Docker setup guide
+- Docker Compose configuration with service profiles
+- Database containers (MSSQL + PostgreSQL) running successfully
+- All development databases created:
+  - contractors_dev (MSSQL)
+  - settlements_dev (MSSQL + PostgreSQL)
+  - integrations_dev (PostgreSQL)
+  - webhooks_dev (PostgreSQL)
+
+### Working Local APIs
+- ✅ **Settlements API**: Fully functional at http://localhost:5002
+  - Environment configured correctly
+  - Swagger accessible at `/swagger/Settlements%20API/swagger.json`
+  - Tested and validated
+- ⏸️ **Contractors API**: Starts but has authentication issues
+  - CustomAuthenticationHandler crashes on empty Authorization headers
+  - OpenAPI spec available from README.io
+- ⏸️ **Integrations/Webhooks APIs**: Docker config ready, not yet tested
+
+### UAT Integration Testing Setup (Documentation)
+- **.env.uat.example**: Template for UAT configuration
+  - Database connection strings (read-only)
+  - API endpoint URLs
+  - OAuth configuration
+  - Fixture capture settings
+- **LOCAL_DEVELOPMENT.md**: UAT testing instructions added
 
 ## 🔄 In Progress
 
-None currently - waiting for direction on next priorities.
+### UAT Access Setup
+Need to establish connections to UAT environment for integration testing.
 
-## ⏸️ Blocked / Needs Action
+**Required:**
+- [ ] VPN access to UAT (if required)
+- [ ] Database credentials (read-only access)
+  - [ ] MSSQL: contractors_uat, settlements_uat
+  - [ ] PostgreSQL: integrations_uat, webhooks_uat, settlements_uat
+- [ ] OAuth tokens for UAT API authentication
+- [ ] AWS credentials for UAT S3 access (settlements)
 
-### OpenAPI Specs
-- [x] **integrations-api.json** - 126 KB, Phoenix Swagger (Elixir) ✅
-- [x] **webhooks-api.json** - 5.9 KB, Phoenix Swagger (Elixir) ✅
-- [ ] **contractors-api.json** - ⏸️ BLOCKED: Build fails due to security vulnerabilities in old packages
-  - **OPTIONS**: Runtime extraction (run API locally or fetch from UAT)
-  - **URL**: `http://localhost:5000/swagger/v1/swagger.json` (local)
-- [ ] **settlements-api.json** - ⏸️ BLOCKED: Build partially succeeds but test project fails
-  - **OPTIONS**: Runtime extraction (similar to contractors)
-- [ ] **insurance-api.json** - Not yet investigated
-- **See**: `project/specs/README.md` for detailed generation instructions
+**Next Steps:**
+1. Get UAT credentials from ops/DevOps team
+2. Fill in `.env.uat` based on `.env.uat.example`
+3. Test connectivity to UAT databases and APIs
+4. Validate access to all required services
 
-### JIRA Integration
-- [ ] **NEED**: JIRA MCP server setup or credentials
-  - **ACTION**: User to confirm if JIRA MCP is installed/configured
-  - **WHY**: Track migration sub-tasks under ENG-23834
+## ⏸️ Needs Action
 
-### Expert Skills (Priming)
-Background agents for /prime hit permission issues accessing files outside api_factory.
+### 1. Fixture Capture Tooling (HIGH PRIORITY)
+Build the integration test harness for capturing fixtures from UAT.
 
-**Options to fix:**
-1. **User runs /prime directly in each repo** (recommended):
-   ```bash
-   cd /Users/johndavenport/Documents/github/api.contractors
-   claude /prime
-
-   cd /Users/johndavenport/Documents/github/api.settlements
-   claude /prime
-
-   cd /Users/johndavenport/Documents/github/webhooks
-   claude /prime
-
-   cd /Users/johndavenport/Documents/github/integrations
-   claude /prime
-   ```
-
-2. **Or grant multi-dir access in current session:**
-   ```bash
-   # In this api_factory session:
-   /add-dir /Users/johndavenport/Documents/github/api.contractors
-   /add-dir /Users/johndavenport/Documents/github/api.settlements
-   /add-dir /Users/johndavenport/Documents/github/webhooks
-   /add-dir /Users/johndavenport/Documents/github/integrations
-   ```
-
-**Repos needing priming:**
-- [ ] api.contractors (C# .NET)
-- [ ] api.settlements (C# .NET)
-- [ ] webhooks (Elixir)
-- [ ] integrations (Elixir)
-- [ ] oforce (large monorepo - may need selective priming)
-- [ ] OforceMacroServices
-
-### Recording Proxy Design
-- [ ] **NEED**: Decision on proxy technology
-  - Options: mitmproxy, Envoy, custom .NET middleware, YARP
-  - **ACTION**: User preference or constraints?
-  - Considerations:
-    - HTTP request/response capture ✓ (all options)
-    - Database query logging (needs custom instrumentation)
-    - Downstream service recording (needs custom instrumentation)
-    - PII sanitization (needs custom logic)
-
-### Test Infrastructure
-- [ ] Fixture-driven test harness design
-- [ ] Controller test template
-- [ ] Dual-mode test runner (old vs new implementation)
-
-### Canary Framework
-- [ ] Shadow traffic duplication design
-- [ ] Response diff engine
-- [ ] Mismatch dashboard/reporting
-- [ ] **DATA FRESHNESS CONCERN**: User noted canary/mocking may not be possible due to data freshness
-  - **ACTION**: Clarify constraints and adjust strategy if needed
-
-## Next Immediate Actions
-
-### 1. Get Remaining OpenAPI Specs (PARTIALLY DONE)
-- **COMPLETED**: ✅ Integrations (126 KB), ✅ Webhooks (5.9 KB)
-- **REMAINING**: Contractors, Settlements, Insurance
-- **USER ACTION**: Extract .NET specs using Docker:
-  ```bash
-  # Start Docker Desktop, then:
-  ./scripts/extract-swagger-specs.sh all
-
-  # Or extract individually:
-  ./scripts/extract-swagger-specs.sh contractors
-  ./scripts/extract-swagger-specs.sh settlements
+**Tasks:**
+- [ ] Design fixture file format (JSON schema)
+- [ ] Build UAT API client (authenticated requests)
+- [ ] Implement fixture capture logic:
+  - [ ] Request/response recording
+  - [ ] Parameterization (extract IDs, dates, etc.)
+  - [ ] Database query observation (if possible)
+  - [ ] Response validation
+- [ ] Create fixture organization structure:
   ```
-- **WHY**: Build-time generation blocked by old package vulnerabilities
-- **HOW IT WORKS**: Builds APIs in Docker (isolated SDKs), extracts specs via HTTP
-- **SEE**: `scripts/README.md` for details and troubleshooting
+  tests/fixtures/
+    contractors/
+      01_get_contractor_by_id.json
+      02_contractor_deposit_options.json
+      ...
+    settlements/
+      01_get_settlement_by_id.json
+      ...
+  ```
+- [ ] Build fixture validation tool
+- [ ] Document fixture format and usage
 
-### 2. JIRA MCP Setup (NICE TO HAVE)
-- **USER ACTION**: Confirm JIRA MCP availability
-- If available: share config or connection details
-- If not: we'll track sub-tasks manually in markdown
+**Technology Choices Needed:**
+- Test framework: Jest/Mocha (Node.js), pytest (Python), ExUnit (Elixir)?
+- Fixture format: JSON, YAML, custom DSL?
+- Database query capture: Application Insights? Custom logging?
 
-### 3. Prime Source Repositories (RECOMMENDED)
-- **USER ACTION**: Run `/prime` in each of the 4-6 source repos
-- **TIME ESTIMATE**: 5-10 min per repo
-- **OUTPUT**: Expert skills for each codebase
-- **BENEFIT**: Claude will understand architecture, patterns, gotchas
+### 2. Initial Fixture Capture (HIGH PRIORITY)
+Start with top 5 endpoints (79% of traffic):
 
-### 4. Review Endpoint Analysis
-- **USER ACTION**: Review `project/ENDPOINT_ANALYSIS.md`
-- **QUESTIONS TO ANSWER**:
-  - Do the top 5 endpoints match expectations?
-  - Any surprise clients in the traffic breakdown?
-  - Should we prioritize by client impact vs traffic volume?
-  - What's the story with Client A (59.6% of traffic)?
+- [ ] `/contractor-guids` (28.8% of traffic)
+  - [ ] Multiple parameter combinations
+  - [ ] Client A scenarios
+  - [ ] Error cases (404, 400)
+- [ ] `/settlements/{settlementId}` (21.4% of traffic)
+  - [ ] Client B polling scenarios
+  - [ ] Various settlement states
+- [ ] `/contractors/{contractor_id}` (12.0% of traffic)
+  - [ ] With/without icmClientId filter
+  - [ ] Different contractor states
+- [ ] `/contractors/{contractor_id}/phones` (8.6% of traffic)
+- [ ] `/contractors/{contractor_id}/deposit-options` (8.2% of traffic)
 
-### 5. Recording Proxy Strategy Decision
-- **USER ACTION**: Choose approach based on data freshness constraints
-- **OPTIONS**:
-  - **A. Full canary with recording** (your original plan)
-  - **B. Simplified: Schema validation + integration tests** (if data freshness is an issue)
-  - **C. Hybrid: Record production, replay in test with mocked downstream services**
+**For Each Endpoint:**
+- [ ] Identify test scenarios from production logs
+- [ ] Run integration tests against UAT
+- [ ] Capture request/response fixtures
+- [ ] Document business logic observed
+- [ ] Note any edge cases or gotchas
+
+### 3. New Unified API Project (MEDIUM PRIORITY)
+Design and scaffold the new unified API project.
+
+**Decisions Needed:**
+- [ ] Framework choice: Elixir/Phoenix? .NET Core? Node.js/NestJS?
+- [ ] Database: PostgreSQL? MongoDB? Multi-database?
+- [ ] Schema design: Unified data model across all APIs
+- [ ] Authentication: OAuth? JWT? API keys?
+- [ ] Deployment: Docker? Kubernetes? AWS ECS?
+
+**Tasks:**
+- [ ] Initialize project with chosen framework
+- [ ] Set up database schema (new unified model)
+- [ ] Configure test framework
+- [ ] Implement fixture loading in tests
+- [ ] Set up CI/CD pipeline
+- [ ] Configure database migrations
+
+### 4. Expert Skills (Priming) (NICE TO HAVE)
+Run `/prime` in source repositories to generate expert skills.
+
+**Repos Needing Priming:**
+- [ ] api.contractors (.NET Core 2.1)
+- [ ] api.settlements (.NET Core 3.1)
+- [ ] webhooks (Elixir/Phoenix)
+- [ ] integrations (Elixir/Phoenix)
+
+**Why:** Claude will understand architecture, patterns, and gotchas in each codebase.
+
+**How:** Run `/prime` in each repo directory (5-10 min per repo)
+
+### 5. Local Development Enhancements (OPTIONAL)
+- [ ] Add MinIO for S3-compatible storage (settlements API file uploads)
+  ```yaml
+  minio:
+    image: minio/minio:latest
+    ports: ["9000:9000", "9001:9001"]
+  ```
+- [ ] Fix Contractors API authentication issues
+  - Patch CustomAuthenticationHandler to handle missing tokens
+  - Add swagger configuration to Startup.cs
+- [ ] Start and test Integrations API locally
+- [ ] Start and test Webhooks API locally
+- [ ] Add EventStore container for integrations testing
+
+## Next Immediate Actions (Priority Order)
+
+### 1. Get UAT Access (BLOCKING)
+**Owner:** User + DevOps team
+**Blockers:** Everything else depends on this
+**Actions:**
+- Request UAT database read-only credentials
+- Request UAT API OAuth tokens
+- Set up VPN if required
+- Test connectivity
+
+**Success Criteria:**
+- Can connect to UAT databases
+- Can make authenticated API calls to UAT
+- Can observe query logs (optional)
+
+### 2. Build Fixture Capture Tool (BLOCKING)
+**Owner:** Claude (with user decisions on framework)
+**Dependencies:** UAT access
+**Actions:**
+- Choose test framework and language
+- Design fixture format
+- Build integration test harness
+- Implement fixture capture logic
+
+**Success Criteria:**
+- Can call UAT API with auth
+- Can save request/response as fixture
+- Fixtures are parameterized and reusable
+
+### 3. Capture First Fixture (UNBLOCKS PHASE 2)
+**Owner:** Claude
+**Dependencies:** UAT access + capture tool
+**Actions:**
+- Start with `/contractor-guids` endpoint
+- Run integration test against UAT
+- Capture 5-10 scenarios (success, errors, edge cases)
+- Validate fixture quality
+
+**Success Criteria:**
+- Have working fixtures for one endpoint
+- Fixtures include all necessary context
+- Can replay fixtures in tests
+
+### 4. Design New API Architecture (PARALLEL WORK)
+**Owner:** User + Claude
+**Dependencies:** None (can start now)
+**Actions:**
+- Choose framework (Elixir? .NET? Node.js?)
+- Design unified database schema
+- Map old schemas to new schema
+- Document data transformations
+
+**Success Criteria:**
+- Framework chosen and justified
+- Schema designed and documented
+- Migration path clear
+
+### 5. Build First Endpoint (TDD) (PHASE 2 STARTS)
+**Owner:** Claude
+**Dependencies:** Fixtures captured + new API scaffolded
+**Actions:**
+- Write test using captured fixture
+- Implement `/contractor-guids` in new API
+- Run test until it passes
+- Document any schema transformations
+
+**Success Criteria:**
+- Test passes
+- Response matches UAT fixture
+- Code is clean and well-tested
 
 ## Open Questions
 
-1. **OpenAPI Specs**: Where can we get the current OpenAPI/Swagger specs?
-2. **JIRA MCP**: Installed? Need setup help?
-3. **Data Freshness**: User mentioned "data freshness" might block canary/mocking - what's the specific constraint?
-4. **Proxy Technology**: Any preferences or constraints (performance, language, existing infra)?
-5. **Client A Identity**: Who is the client with 59.6% of traffic? (CognitoClientId: 76eoun5sgc9oja997hiag15fu4)
-6. **Migration Order**: Should we prioritize by:
-   - Traffic volume (start with `/contractor-guids`)?
-   - Client impact (start with Client A's critical paths)?
-   - Risk (start with low-traffic endpoints as PoC)?
+### Technical Decisions
+1. **Framework for new unified API?**
+   - Elixir/Phoenix (matches integrations/webhooks)
+   - .NET Core (matches contractors/settlements)
+   - Node.js/TypeScript (neutral ground)
 
-## Files Created This Session
+2. **Database strategy?**
+   - Single PostgreSQL for everything
+   - Hybrid (PostgreSQL + MSSQL)
+   - MongoDB (new approach)
 
-```
-api_factory/
-├── .claude/
-│   └── config.json                                  # Multi-repo context paths
-├── .gitignore                                       # Secrets, build artifacts
-├── README.md                                        # Project overview
-├── SETUP_STATUS.md                                  # This file
-├── project/
-│   ├── SCOPE.md                                     # Goals, constraints, risks
-│   ├── MIGRATION_PLAN.md                            # Phased approach, milestones
-│   ├── ENDPOINT_ANALYSIS.md                         # ⭐ NEW: Usage analysis (318 lines)
-│   ├── init_ops_slides.md                           # Ops strategy (needs content)
-│   ├── init_tech_slides.md                          # Technical strategy (complete)
-│   └── resources/
-│       ├── cognitoclientref.csv                     # Client API keys
-│       ├── powerbi_reports.csv                      # 923 reports
-│       ├── log-count-by-cognitoclientid-*.csv       # Usage data (analyzed ✅)
-│       ├── x-api-key-by-url-path-*.csv              # Timeseries
-│       └── Beta+Client+Analysis+...html             # Strategic analysis
-├── project/specs/                                   # ⭐ TODO: OpenAPI specs go here
-└── [future]
-    ├── fixtures/                                    # Recorded traffic
-    ├── tests/                                       # Test suite
-    ├── proxy/                                       # Recording proxy
-    └── docs/                                        # Additional docs
-```
+3. **Schema migration approach?**
+   - Big bang (migrate all data at once)
+   - Lazy migration (migrate on access)
+   - Dual-write (write to both old and new)
 
-## Commit History
+### Operational Questions
+4. **UAT access timeline?**
+   - How long to get credentials?
+   - Any compliance/security approvals needed?
 
-- **346d912** - Add setup status tracking document
-- **dbd0efb** - Initial API Factory migration hub setup (14 files)
+5. **Testing scope?**
+   - How many fixtures per endpoint?
+   - Which clients to prioritize for fixture capture?
+   - How to handle PII in fixtures?
 
-## Dependencies & Prerequisites
+6. **Deployment strategy?**
+   - Where will new API be deployed?
+   - How to handle gradual cutover?
+   - Rollback plan if issues detected?
 
-### To Continue Setup
-1. OpenAPI specs (blocking endpoint schema validation)
-2. JIRA MCP config (optional but helpful)
-3. Primed source repositories (recommended for informed decisions)
+### Strategic Questions
+7. **Client A coordination?** (59.6% of traffic)
+   - Who is this client?
+   - Need to coordinate migration with them?
+   - Pilot client or last to migrate?
 
-### For Recording Proxy Implementation
-1. UAT environment access
-2. VPN to database servers
-3. AWS permissions (RDS, Cognito, S3)
-4. Proxy technology decision
+8. **Timeline expectations?**
+   - Hard deadline or flexible?
+   - Resource allocation (developers, QA, ops)?
 
-### For Testing Phase
-1. .NET 3.1+ SDK
-2. Elixir 1.12+ (for Elixir services)
-3. Docker & Docker Compose
-4. Test database(s)
+9. **Success metrics?**
+   - How to measure migration success?
+   - Acceptable downtime?
+   - Performance requirements?
 
-## Key Insights from Endpoint Analysis
+## Resources & References
 
-**Traffic Concentration Risk:**
-- Top 2 clients = 91.2% of all traffic
+### Documentation
+- **MIGRATION_STRATEGY.md**: Complete migration plan with phases
+- **ENDPOINT_ANALYSIS.md**: Traffic analysis and prioritization
+- **LOCAL_DEVELOPMENT.md**: Docker environment setup
+- **project/specs/README.md**: OpenAPI spec status and usage
+
+### Data
+- **project/resources/api_endpoint_usage.csv**: Production usage data
+- **project/resources/powerbi_reports_by_client.csv**: Client dependencies
+- **project/specs/*.json**: OpenAPI specifications for all APIs
+
+### Environment
+- **.env.uat.example**: Template for UAT configuration
+- **docker-compose.yml**: Local development services
+
+## Commit History (Recent)
+
+- **3b20895** - Update migration strategy: UAT integration testing instead of proxy recording
+- **6e099d6** - Set up local development environment and collect OpenAPI specs
+- *(Previous commits omitted for brevity)*
+
+## Key Insights & Risks
+
+### Traffic Concentration Risk ⚠️
 - Single client (Client A) = 59.6% of traffic
-- **Implication**: Migration failure for Client A = major production impact
+- Top 2 clients = 91.2% of traffic
+- **Risk:** Migration failure for Client A = major production impact
+- **Mitigation:** Extensive testing, pilot with lower-risk client first
 
-**Endpoint Patterns:**
-- 61% of top endpoints are contractor-centric
-- Settlement polling is heavy (Client B: 102k requests in 29 days)
-- `/contractor-guids` is critically overused (28.8% of ALL traffic)
+### Critical Endpoints 🎯
+- `/contractor-guids` is heavily overused (28.8% of ALL traffic)
+- May indicate inefficient client integration
+- **Opportunity:** Optimize during migration (caching, bulk endpoint?)
 
-**Migration Strategy Implications:**
-1. **Start with low-risk, low-traffic endpoints** for PoC
-2. **Optimize `/contractor-guids` before migration** (or during, if it's a simple passthrough)
-3. **Coordinate heavily with Client A** (59.6% impact)
-4. **Review settlement polling pattern** with Client B (reduce load?)
+### Schema Complexity 📊
+- 4 different databases (MSSQL x2, PostgreSQL x3)
+- Multiple data models to unify
+- S3 dependencies in settlements
+- **Challenge:** Schema mapping will be non-trivial
 
-## Recommended Next Session Plan
+### Testing Gap 🧪
+- No existing test coverage in old APIs
+- Fixtures are our only source of truth
+- **Risk:** May miss edge cases not captured in fixtures
+- **Mitigation:** Cross-reference with production logs extensively
 
-1. **User provides OpenAPI specs** → Save to `project/specs/`
-2. **User runs `/prime` in 4 source repos** → Expert skills created
-3. **Review endpoint analysis together** → Adjust priorities
-4. **Decide on recording strategy** → Given data freshness constraints
-5. **Create first JIRA sub-tasks** → For top 3-5 endpoints
-6. **Design recording proxy PoC** → Based on chosen technology
+## Summary
+
+**Where We Are:**
+- ✅ Local dev environment working
+- ✅ All OpenAPI specs collected
+- ✅ Migration strategy updated (UAT-based)
+- ⏸️ Waiting for UAT access to begin fixture capture
+
+**What's Blocking:**
+- UAT database credentials (read-only)
+- UAT API OAuth tokens
+- VPN setup (if required)
+
+**Next Critical Path:**
+1. Get UAT access → 2. Build capture tool → 3. Capture fixtures → 4. Build new API
+
+**Estimated Timeline:**
+- UAT access: 1-2 weeks (depends on ops/security)
+- Capture tooling: 1-2 weeks
+- First endpoint fixtures: 3-5 days
+- First endpoint TDD: 1 week
+- Full Phase 1 (all endpoints): 4-8 weeks
+- Full Phase 2 (build new API): 8-16 weeks
+- Full Phase 3 (shadow testing): 4-8 weeks
+- Full Phase 4 (cutover): 4-8 weeks
+
+**Total:** 5-9 months from UAT access to full cutover
+
+**Risks:**
+- UAT access delays
+- Schema migration complexity
+- Client coordination (especially Client A)
+- Performance issues in new API
+- Edge cases not captured in fixtures
