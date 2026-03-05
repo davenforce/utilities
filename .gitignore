@@ -1,0 +1,46 @@
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Testing
+coverage/
+*.log
+
+# Build
+dist/
+build/
+*.dll
+*.exe
+*.pdb
+bin/
+obj/
+
+# Secrets
+*.env
+*.env.local
+secrets.json
+appsettings.Development.json
+
+# Fixtures (may contain PII)
+fixtures/recorded/
+fixtures/sensitive/
+
+# Temporary
+tmp/
+temp/
+*.tmp
+
+# Claude Code
+.stoobz/

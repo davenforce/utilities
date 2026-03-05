@@ -1,0 +1,27 @@
+{
+  "contextPaths": [
+    ".",
+    "../api.contractors",
+    "../api.settlements",
+    "../webhooks",
+    "../integrations",
+    "../oforce",
+    "../OforceMacroServices"
+  ],
+  "jira": {
+    "enabled": true,
+    "baseUrl": "https://ictherightway.atlassian.net",
+    "defaultProject": "ENG",
+    "epicKey": "ENG-23834"
+  },
+  "migration": {
+    "sourceRepos": {
+      "contractors": "../api.contractors",
+      "settlements": "../api.settlements",
+      "webhooks": "../webhooks",
+      "integrations": "../integrations",
+      "oforce": "../oforce",
+      "macroServices": "../OforceMacroServices"
+    }
+  }
+}
