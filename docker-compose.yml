@@ -1,0 +1,86 @@
+version: '3.8'
+
+services:
+  # Contractors API (.NET Core 2.1)
+  contractors-api:
+    build:
+      context: ../api.contractors
+      dockerfile: Dockerfile
+      args:
+        ASPNETCORE_ENVIRONMENT: Development
+    ports:
+      - "5001:5000"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:5000
+    networks:
+      - api-factory
+    profiles:
+      - contractors
+      - all
+
+  # Settlements API (.NET Core 3.1)
+  settlements-api:
+    build:
+      context: ../api.settlements
+      dockerfile: Dockerfile
+      args:
+        ASPNETCORE_ENVIRONMENT: Development
+    ports:
+      - "5002:5000"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:5000
+    networks:
+      - api-factory
+    profiles:
+      - settlements
+      - all
+
+  # Integrations API (Elixir/Phoenix) - if needed
+  integrations-api:
+    build:
+      context: ../integrations
+      dockerfile: Dockerfile
+    ports:
+      - "4001:4000"
+    environment:
+      - MIX_ENV=dev
+      - PORT=4000
+    networks:
+      - api-factory
+    profiles:
+      - integrations
+      - all
+
+  # Webhooks API (Elixir/Phoenix) - if needed
+  webhooks-api:
+    build:
+      context: ../webhooks
+      dockerfile: Dockerfile
+    ports:
+      - "4002:4000"
+    environment:
+      - MIX_ENV=dev
+      - PORT=4000
+    networks:
+      - api-factory
+    profiles:
+      - webhooks
+      - all
+
+  # Swagger extractor - utility container to curl specs
+  swagger-extractor:
+    image: curlimages/curl:latest
+    volumes:
+      - ./project/specs:/specs
+    networks:
+      - api-factory
+    profiles:
+      - extract
+    entrypoint: /bin/sh
+    command: -c "echo 'Swagger extractor ready. Use: docker-compose run swagger-extractor /extract-specs.sh'"
+
+networks:
+  api-factory:
+    driver: bridge
