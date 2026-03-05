@@ -1,158 +1,219 @@
 # API Factory Migration Endpoint List
 
 **Generated:** 2026-03-05
-**Analysis Period:** Feb 4 - Mar 4, 2026 (30 days)
+**Source:** Production API usage data
 
 ## Summary
 
-- **Total Unique Endpoints:** 37
-- **Active Client IDs:** 10
-- **Total API Calls (30 days):** 478,474
+- **Total Requests Analyzed:** 131,524,135
+- **Unique Endpoints:** 48
+- **Active Clients:** 15
+
+### Top Clients by Request Volume
+
+- **LiveOps**: 97,015,615 requests (73.8%)
+- **RXO-XPO Last Mile**: 27,653,710 requests (21.0%)
+- **Zayzoon**: 3,641,378 requests (2.8%)
+- **Diakon Logistics**: 1,481,620 requests (1.1%)
+- **LaserShip**: 1,057,166 requests (0.8%)
+- **Delivery and Distribution Solutions, LLC**: 355,721 requests (0.3%)
+- **Ryder Last Mile Inc**: 251,396 requests (0.2%)
+- **AIT Home Delivery, LLC**: 29,980 requests (0.0%)
+- **Survey.com**: 19,059 requests (0.0%)
+- **OnWay Transport LLC**: 13,518 requests (0.0%)
 
 ## Priority Tiers
 
-### Tier 1: Critical - High Volume (10,000+ calls/month)
-These endpoints are heavily used and must be migrated.
+### Tier 1: Critical - Very High Volume (1M+ requests)
+**MUST MIGRATE** - These endpoints handle the bulk of production traffic.
 
-#### 1. `/contractor-guids`
-- **Total Calls:** 138,008
-- **Unique Clients:** 1
-- **Client Breakdown:**
-  - Unknown (`76eoun5sgc9oja997hiag15fu4`): 138,008 calls
-
-#### 2. `/settlements/{settlementId}`
-- **Total Calls:** 102,599
+#### 1. `/contractors/{contractor_id}/disbursements`
+- **Total Requests:** 96,198,770
+- **% of Total Traffic:** 73.1%
 - **Unique Clients:** 3
-- **Client Breakdown:**
-  - Unknown (`67ubptks9h1nk03i29pv5tit4s`): 102,224 calls
-  - Unknown (`-`): 371 calls
-  - Unknown (`31qucp2udviesdvq48j0sq52vp`): 4 calls
+- **HTTP Methods:**
+  - `GET`: 96,198,770 requests
+- **Client Usage:**
+  - LiveOps: 95,743,089 requests (99.5%)
+  - Zayzoon: 455,679 requests (0.5%)
+  - testing 123: 2 requests (0.0%)
 
-#### 3. `/contractors/{contractor_id}`
-- **Total Calls:** 57,428
-- **Unique Clients:** 1
-- **Client Breakdown:**
-  - Unknown (`76eoun5sgc9oja997hiag15fu4`): 57,428 calls
+#### 2. `/settlements/{settlementId}/commissions`
+- **Total Requests:** 23,437,617
+- **% of Total Traffic:** 17.8%
+- **Unique Clients:** 4
+- **HTTP Methods:**
+  - `POST`: 18,091,770 requests
+  - `GET`: 5,345,847 requests
+- **Client Usage:**
+  - RXO-XPO Last Mile: 23,072,672 requests (98.4%)
+  - Delivery and Distribution Solutions, LLC: 341,072 requests (1.5%)
+  - Ryder Last Mile Inc: 23,868 requests (0.1%)
+  - testing 123: 5 requests (0.0%)
 
-#### 4. `/contractors/{contractor_id}/phones`
-- **Total Calls:** 41,017
-- **Unique Clients:** 2
-- **Client Breakdown:**
-  - Unknown (`76eoun5sgc9oja997hiag15fu4`): 41,011 calls
-  - Unknown (`6qtdubegto18n2ai6qrusg7pe4`): 6 calls
-
-#### 5. `/contractors/{contractor_id}/deposit-options`
-- **Total Calls:** 39,113
-- **Unique Clients:** 1
-- **Client Breakdown:**
-  - Unknown (`76eoun5sgc9oja997hiag15fu4`): 39,113 calls
-
-#### 6. `/clients/{client_id}/contractors/{contractor_id}/documents`
-- **Total Calls:** 31,478
-- **Unique Clients:** 3
-- **Client Breakdown:**
-  - Unknown (`6lau8sial1sfp82u372shotnee`): 19,206 calls
-  - Unknown (`8k3sgmhjvf98bekhun81po6o7`): 6,269 calls
-  - Unknown (`7ugqcatcee8r0333lh46icbfgv`): 6,003 calls
-
-#### 7. `/contractors/{contractor_id}/deductions`
-- **Total Calls:** 26,540
-- **Unique Clients:** 1
-- **Client Breakdown:**
-  - Unknown (`67ubptks9h1nk03i29pv5tit4s`): 26,540 calls
-
-#### 8. `/contractors`
-- **Total Calls:** 16,206
+#### 3. `/settlements/{settlementId}`
+- **Total Requests:** 4,225,352
+- **% of Total Traffic:** 3.2%
 - **Unique Clients:** 6
-- **Client Breakdown:**
-  - Unknown (`67ubptks9h1nk03i29pv5tit4s`): 15,793 calls
-  - Unknown (`6qtdubegto18n2ai6qrusg7pe4`): 225 calls
-  - Unknown (`-`): 127 calls
-  - Unknown (`3g2auoq5th3l0rhvibglt8ao6n`): 29 calls
-  - Unknown (`7ugqcatcee8r0333lh46icbfgv`): 23 calls
-  - Unknown (`31qucp2udviesdvq48j0sq52vp`): 9 calls
+- **HTTP Methods:**
+  - `GET`: 4,153,514 requests
+  - `PUT`: 71,773 requests
+  - `DELETE`: 65 requests
+- **Client Usage:**
+  - RXO-XPO Last Mile: 4,192,894 requests (99.2%)
+  - Ryder Last Mile Inc: 17,281 requests (0.4%)
+  - Survey.com: 11,042 requests (0.3%)
+  - Delivery and Distribution Solutions, LLC: 4,122 requests (0.1%)
+  - Zayzoon: 9 requests (0.0%)
+  - testing 123: 4 requests (0.0%)
 
-### Tier 2: Important - Medium Volume (1,000-9,999 calls/month)
-These endpoints have significant usage and should be migrated.
+#### 4. `/contractors`
+- **Total Requests:** 2,755,395
+- **% of Total Traffic:** 2.1%
+- **Unique Clients:** 12
+- **HTTP Methods:**
+  - `GET`: 2,755,395 requests
+- **Client Usage:**
+  - Zayzoon: 1,498,885 requests (54.4%)
+  - LiveOps: 1,089,107 requests (39.5%)
+  - RXO-XPO Last Mile: 122,146 requests (4.4%)
+  - LaserShip: 29,427 requests (1.1%)
+  - Diakon Logistics: 10,668 requests (0.4%)
+  - Delivery and Distribution Solutions, LLC: 4,107 requests (0.1%)
+  - OnWay Transport LLC: 309 requests (0.0%)
+  - Survey.com: 260 requests (0.0%)
+  - AIT Home Delivery, LLC: 182 requests (0.0%)
+  - Go Configured: 182 requests (0.0%)
+  - NFI Interactive Logistics LLC: 121 requests (0.0%)
+  - testing 123: 1 requests (0.0%)
 
-#### 1. `/reconciliations`
-- **Total Calls:** 7,021
-- **Unique Clients:** 2
-- **Primary Clients:** Unknown, Unknown
+#### 5. `/contractors/{contractor_id}`
+- **Total Requests:** 1,299,370
+- **% of Total Traffic:** 1.0%
+- **Unique Clients:** 6
+- **HTTP Methods:**
+  - `GET`: 1,299,370 requests
+- **Client Usage:**
+  - Zayzoon: 620,709 requests (47.8%)
+  - LaserShip: 506,419 requests (39.0%)
+  - LiveOps: 172,239 requests (13.3%)
+  - OnWay Transport LLC: 1 requests (0.0%)
+  - American Expediting: 1 requests (0.0%)
+  - testing 123: 1 requests (0.0%)
 
-#### 2. `/enrollments/master_contracts`
-- **Total Calls:** 5,559
+### Tier 2: High Priority - High Volume (100K-999K requests)
+**SHOULD MIGRATE** - Significant production usage.
+
+#### 1. `/contractors/{contractor_id}/phones`
+- **Total Requests:** 823,954
+- **Unique Clients:** 5
+- **Methods:** `GET`: 823,954
+- **Primary Clients:** Diakon Logistics (732,803), LaserShip (78,506), OnWay Transport LLC (12,609)
+
+#### 2. `/clients/{client_id}/contractors/{contractor_id}/documents`
+- **Total Requests:** 767,399
+- **Unique Clients:** 4
+- **Methods:** `GET`: 767,399
+- **Primary Clients:** Diakon Logistics (738,149), AIT Home Delivery, LLC (28,475), Go Configured (773)
+
+#### 3. `/contractors/{contractor_id}/clients`
+- **Total Requests:** 621,455
 - **Unique Clients:** 1
-- **Primary Clients:** Unknown
+- **Methods:** `GET`: 621,455
+- **Primary Clients:** Zayzoon (621,455)
 
-#### 3. `/clients/{client_id}/negotiable-enrollments`
-- **Total Calls:** 3,675
+#### 4. `/contractors/{contractor_id}/deductions`
+- **Total Requests:** 490,749
+- **Unique Clients:** 3
+- **Methods:** `GET`: 403,674, `POST`: 87,075
+- **Primary Clients:** Zayzoon (316,838), RXO-XPO Last Mile (173,909), testing 123 (2)
+
+#### 5. `/contractors/{contractor_id}/contracts`
+- **Total Requests:** 395,518
+- **Unique Clients:** 3
+- **Methods:** `GET`: 395,518
+- **Primary Clients:** LaserShip (388,040), Ryder Last Mile Inc (4,967), American Expediting (2,511)
+
+#### 6. `/settlements/{settlementId}/commissions/batch`
+- **Total Requests:** 141,284
 - **Unique Clients:** 2
-- **Primary Clients:** Unknown, Unknown
+- **Methods:** `POST`: 141,284
+- **Primary Clients:** Ryder Last Mile Inc (137,583), Survey.com (3,701)
 
-#### 4. `/accounts`
-- **Total Calls:** 3,280
-- **Unique Clients:** 1
-- **Primary Clients:** Unknown
-
-#### 5. `/clients/{client_id}/webhooks`
-- **Total Calls:** 1,130
+#### 7. `/contractors/{contractor_id}/vendordeductions`
+- **Total Requests:** 115,711
 - **Unique Clients:** 2
-- **Primary Clients:** Unknown, Unknown
+- **Methods:** `GET`: 102,901, `POST`: 12,810
+- **Primary Clients:** Zayzoon (115,709), testing 123 (2)
 
-#### 6. `/settlements/{settlementId}/commissions`
-- **Total Calls:** 1,051
-- **Unique Clients:** 1
-- **Primary Clients:** Unknown
+### Tier 3: Medium Priority - Moderate Volume (10K-99K requests)
+Migrate based on client needs.
 
-### Tier 3: Low Priority - Light Usage (<1,000 calls/month)
-Consider deprecating or migrating on-demand.
+| Endpoint | Requests | Clients | Primary Client |
+|----------|----------|---------|----------------|
+| `/settlements` | 72,066 | 4 | RXO-XPO Last Mile |
+| `/enrollments/{enrollment_id}` | 48,763 | 3 | LaserShip |
+| `/settlements/{settlementId}/deductions/batch` | 26,049 | 1 | Ryder Last Mile Inc |
+| `/settlements/{settlementId}/deductions` | 23,926 | 3 | Ryder Last Mile Inc |
+| `/contractor-deduction-types` | 18,084 | 2 | RXO-XPO Last Mile |
+| `/reconciliations` | 13,219 | 3 | RXO-XPO Last Mile |
+| `/contractors/{contractor_id}/vendordeductions/{id}` | 12,096 | 2 | Zayzoon |
+| `/clients/{client_id}/invitations` | 11,986 | 3 | LiveOps |
 
-| Endpoint | Total Calls | Clients |
-|----------|-------------|---------|
-| `/contractor-deduction-types` | 738 | 1 |
-| `/deduction-types` | 441 | 1 |
-| `/commission-types` | 388 | 2 |
-| `/accounts/{account_id}/contracts` | 362 | 1 |
-| `/clients/{client_id}/enrollments/videos` | 358 | 1 |
-| `/enrollments/{enrollment_id}/videos` | 351 | 2 |
-| `/settlements` | 308 | 2 |
-| `/workflows/packages/{package_id}/contracts/count` | 280 | 2 |
-| `/contractors/00000000-0000-0000-0000-000000000000/optimus_token` | 180 | 1 |
-| `/accounts/{account_id}/profile` | 159 | 1 |
-| `/settlements/` | 148 | 1 |
-| `/contractor-guids/b0c16daa-a6e5-42b0-5ecf-08d5c279b387` | 137 | 1 |
-| `/contractors/{contractor_id}/legacysettlements/summary` | 126 | 1 |
-| `/enrollments/get_master_enrollment_packages` | 118 | 1 |
-| `/verifications/vin/{vin}` | 69 | 1 |
-| `/clients/{client_id}/contractors` | 50 | 2 |
-| `/contracts/{contract_id}/activations` | 48 | 1 |
-| `/integrations/systems` | 35 | 1 |
-| `/enrollments` | 34 | 1 |
-| `/accounts/{account_id}/subcontractors` | 19 | 1 |
-| `/contractors/{contractor_id}/deductions/{contractor_deduction_id}` | 15 | 1 |
-| `/clients/{client_id}/invitations` | 3 | 1 |
-| `/mastersub` | 2 | 1 |
+### Tier 4: Low Priority - Light Usage (<10K requests)
+Consider deprecating or migrating on-demand only.
+
+| Endpoint | Requests | Clients |
+|----------|----------|---------|
+| `/contractors/{contractor_id}/deductions/{contractor_deduction_id}` | 6,223 | 2 |
+| `/settlements/{settlementId}/commissions/{commissionId}` | 5,260 | 2 |
+| `/contractors/{contractor_id}/subcontractors` | 4,915 | 1 |
+| `/commission-types` | 3,298 | 3 |
+| `/deduction-types` | 2,157 | 2 |
+| `/contractors/search` | 1,772 | 4 |
+| `/clients/{client_id}/contracts` | 1,529 | 2 |
+| `/apicontractors/clients/{client_id}/contractors` | 162 | 1 |
+| `/mastersub` | 12 | 3 |
+| `/clients/{client_id}/contractors` | 9 | 2 |
+| `/contractors/{contractor_id}/ic_ids` | 5 | 2 |
+| `/accounts/{account_id}/subcontractors` | 2 | 1 |
+| `/settlements/{settlementId}/batchcommissions` | 2 | 1 |
+| `/clients/{client_id}/commission-line-items` | 2 | 1 |
+| `/deduction-types/{deductionTypeId}` | 2 | 1 |
+| `/settlements/config/{name}` | 2 | 1 |
+| `/contractor-guids` | 2 | 1 |
+| `/contractors/{contractor_id}/deposit-options` | 2 | 1 |
+| `/settlements/{settlementId}/batchdeductions` | 2 | 1 |
+| `/commission-types/{commissionTypeId}` | 2 | 1 |
+| `/contractors/{contractor_id}/reserves` | 2 | 1 |
+| `/contractors/{contractor_id}/legacysettlements/summary` | 2 | 1 |
+| `/clients/{client_id}/expense-line-items` | 2 | 1 |
+| `/contractors/{contractor_id}/legacysettlements/{disbursementId}` | 2 | 1 |
+| `/mastersub/{contractor_id}` | 1 | 1 |
+| `/clients/{client_id}` | 1 | 1 |
+| `/contractors/byclient` | 1 | 1 |
+| `/contractors/{contractor_id}/rollup_ids` | 1 | 1 |
 
 ## Migration Checklist
 
-### Phase 1: Critical Endpoints (Tier 1)
-- [ ] /contractor-guids (138,008 calls)
-- [ ] /settlements/{settlementId} (102,599 calls)
-- [ ] /contractors/{contractor_id} (57,428 calls)
-- [ ] /contractors/{contractor_id}/phones (41,017 calls)
-- [ ] /contractors/{contractor_id}/deposit-options (39,113 calls)
-- [ ] /clients/{client_id}/contractors/{contractor_id}/documents (31,478 calls)
-- [ ] /contractors/{contractor_id}/deductions (26,540 calls)
-- [ ] /contractors (16,206 calls)
+### Phase 1: Critical (Tier 1)
+- [ ] `/contractors/{contractor_id}/disbursements` - 96,198,770 requests
+- [ ] `/settlements/{settlementId}/commissions` - 23,437,617 requests
+- [ ] `/settlements/{settlementId}` - 4,225,352 requests
+- [ ] `/contractors` - 2,755,395 requests
+- [ ] `/contractors/{contractor_id}` - 1,299,370 requests
 
-### Phase 2: Important Endpoints (Tier 2)
-- [ ] /reconciliations (7,021 calls)
-- [ ] /enrollments/master_contracts (5,559 calls)
-- [ ] /clients/{client_id}/negotiable-enrollments (3,675 calls)
-- [ ] /accounts (3,280 calls)
-- [ ] /clients/{client_id}/webhooks (1,130 calls)
-- [ ] /settlements/{settlementId}/commissions (1,051 calls)
+### Phase 2: High Priority (Tier 2)
+- [ ] `/contractors/{contractor_id}/phones` - 823,954 requests
+- [ ] `/clients/{client_id}/contractors/{contractor_id}/documents` - 767,399 requests
+- [ ] `/contractors/{contractor_id}/clients` - 621,455 requests
+- [ ] `/contractors/{contractor_id}/deductions` - 490,749 requests
+- [ ] `/contractors/{contractor_id}/contracts` - 395,518 requests
+- [ ] `/settlements/{settlementId}/commissions/batch` - 141,284 requests
+- [ ] `/contractors/{contractor_id}/vendordeductions` - 115,711 requests
 
-### Phase 3: Low Priority (Tier 3)
-- [ ] Review and decide: migrate vs deprecate (23 endpoints)
+### Phase 3: Medium Priority (Tier 3)
+- [ ] Review and prioritize 8 endpoints
+
+### Phase 4: Low Priority (Tier 4)
+- [ ] Evaluate for deprecation vs migration: 28 endpoints

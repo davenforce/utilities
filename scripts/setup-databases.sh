@@ -19,7 +19,7 @@ docker-compose up -d mssql postgres
 
 # Wait for databases to be ready
 echo -e "${YELLOW}Waiting for MSSQL to be ready...${NC}"
-timeout 60 bash -c 'until docker-compose exec -T mssql /opt/mssql-tools/bin/sqlcmd -S localhost -U sa -P "DevPassword123!" -Q "SELECT 1" > /dev/null 2>&1; do sleep 2; done' || {
+timeout 60 bash -c 'until docker-compose exec -T mssql /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "DevPassword123!" -C -Q "SELECT 1" > /dev/null 2>&1; do sleep 2; done' || {
     echo -e "${RED}✗ MSSQL failed to start${NC}"
     exit 1
 }
@@ -36,7 +36,7 @@ echo -e "${GREEN}✓ PostgreSQL ready${NC}"
 echo ""
 echo -e "${YELLOW}Creating MSSQL databases...${NC}"
 
-docker-compose exec -T mssql /opt/mssql-tools/bin/sqlcmd -S localhost -U sa -P "DevPassword123!" -Q "
+docker-compose exec -T mssql /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "DevPassword123!" -C -Q "
 IF NOT EXISTS (SELECT name FROM sys.databases WHERE name = 'contractors_dev')
 BEGIN
     CREATE DATABASE contractors_dev;

@@ -4,102 +4,101 @@ OpenAPI/Swagger specifications for the APIs being migrated.
 
 ## Available Specs
 
-### ✅ Integrations API
-- **File**: `integrations-api.json` (126 KB)
-- **Source**: `/Users/johndavenport/Documents/github/integrations/swagger.json`
-- **Generated**: Phoenix Swagger (Elixir)
+All specs downloaded from README.io API documentation at https://api-guide.oforce.com/reference/introduction
+
+### ✅ Contractors API
+- **File**: `contractors-api.json` (16 KB)
+- **Endpoints**: ContractorGuids, IcmUser, Contractors, MasterSub
 - **Status**: Ready to use
+- **Local Environment**: http://localhost:5001 (authentication issues - see LOCAL_DEVELOPMENT.md)
+
+### ✅ Settlements API
+- **File**: `settlements-api.json` (102 KB)
+- **Endpoints**: Partners, Clients, Commissions, Contractors, Deductions, Disbursements, Settlements
+- **Status**: Ready to use
+- **Local Environment**: http://localhost:5002 ✅ WORKING (requires `OF_CONTRACTORS__URI` and `OF_SETTLEMENT__S3__BUCKET` env vars)
+
+### ✅ Integrations API
+- **File**: `integrations-api.json` (75 KB)
+- **Status**: Ready to use
+- **Local Environment**: http://localhost:4001 (not yet tested)
 
 ### ✅ Webhooks API
 - **File**: `webhooks-api.json` (5.9 KB)
-- **Source**: `/Users/johndavenport/Documents/github/webhooks/swagger.json`
-- **Generated**: Phoenix Swagger (Elixir)
+- **Status**: Ready to use
+- **Local Environment**: http://localhost:4002 (not yet tested)
+
+### ✅ Insurance API
+- **File**: `insurance.json` (3.8 KB)
 - **Status**: Ready to use
 
-### ⏸️ Contractors API
-- **File**: Not yet generated
-- **Source**: `/Users/johndavenport/Documents/github/api.contractors`
-- **Status**: **BLOCKED** - Docker image builds successfully, but API requires:
-  - **OAuth configuration** (fails at startup: "Unable to read configuration for oauth")
-  - **MSSQL database** connection
-  - See logs: `docker-compose --profile contractors up contractors-api`
-- **Solutions**:
-  1. **Add database containers** to `docker-compose.yml` (MSSQL, PostgreSQL)
-  2. **Fetch from UAT** (requires VPN): `curl https://contractors-api.uat.oforce.com/swagger/v1/swagger.json`
-  3. **Provide minimal config** via environment variables in docker-compose
+## Local Development Environment
 
-### ⏸️ Settlements API
-- **File**: Not yet generated
-- **Source**: `/Users/johndavenport/Documents/github/api.settlements`
-- **Generation Method**: Similar to Contractors (needs investigation)
-- **Status**: **BLOCKED** - Build partially succeeds but fails on tests
-  - Missing staticwebassets file
-  - .NET Core 3.1 (out of support)
-- **Alternative**: Runtime endpoint (URL unknown, check Startup.cs)
+See [LOCAL_DEVELOPMENT.md](../../LOCAL_DEVELOPMENT.md) for setup instructions.
 
-## How to Generate/Update Specs
-
-### Elixir APIs (Integrations, Webhooks)
+**Quick Start:**
 ```bash
-# In the repo directory:
-mix phx.swagger.generate
+# Setup databases
+./scripts/setup-databases.sh
 
-# Or just copy the existing swagger.json:
-cp swagger.json /path/to/api_factory/project/specs/
-```
+# Start Settlements API (working)
+docker-compose --profile settlements up -d
 
-### .NET APIs (Contractors, Settlements)
-
-**Option 1: Build & Extract** (currently broken)
-```bash
-cd src/Api.{Name}
-dotnet build -c Release
-dotnet swagger tofile --output swagger.json bin/Release/netcoreapp{version}/Api.{Name}.dll v1
-```
-
-**Option 2: Runtime Extraction** (requires running API)
-```bash
-# Start the API
-cd src/Api.{Name}
-dotnet run
-
-# In another terminal:
-curl http://localhost:5000/swagger/v1/swagger.json > contractors-api.json
-```
-
-**Option 3: From Running Environment** (UAT/QA)
-```bash
-# If APIs are deployed:
-curl https://contractors-api.uat.oforce.com/swagger/v1/swagger.json > contractors-api.json
-curl https://settlements-api.uat.oforce.com/swagger/v1/swagger.json > settlements-api.json
+# Test it
+curl -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJsb2NhbGRldiIsImNsaWVudF9pZCI6ImxvY2FsIiwic2NvcGUiOiJhcGkifQ.dummysignature" \
+  "http://localhost:5002/swagger/Settlements%20API/swagger.json"
 ```
 
 ## Validation
 
-Once all specs are collected, validate them:
+Validate all specs:
 
 ```bash
 # Install validator (if needed)
 npm install -g @apidevtools/swagger-cli
 
-# Validate
-swagger-cli validate integrations-api.json
-swagger-cli validate webhooks-api.json
-swagger-cli validate contractors-api.json
-swagger-cli validate settlements-api.json
+# Validate each spec
+for spec in project/specs/*.json; do
+  echo "Validating $spec..."
+  swagger-cli validate "$spec"
+done
+```
+
+## Updating Specs
+
+Specs can be downloaded from https://api-guide.oforce.com/reference/introduction or extracted from running APIs.
+
+### From README.io API Guide
+Navigate to each API section and download the OpenAPI spec.
+
+### From Local Docker Environment
+```bash
+# Settlements API (working)
+curl -H "Authorization: Bearer <token>" \
+  "http://localhost:5002/swagger/Settlements%20API/swagger.json" \
+  > settlements-api.json
+
+# Other APIs require additional configuration (see LOCAL_DEVELOPMENT.md)
+```
+
+### From UAT/QA (requires VPN)
+```bash
+curl https://contractors-api.uat.oforce.com/swagger/v1/swagger.json > contractors-api.json
+curl https://settlements-api.uat.oforce.com/swagger/v1/swagger.json > settlements-api.json
 ```
 
 ## Next Steps
 
-1. **Get .NET specs** - Try runtime extraction or fetch from UAT
-2. **Validate all specs** - Ensure they're valid OpenAPI 2.0/3.0
-3. **Cross-reference with usage logs** - Ensure logged endpoints match specs
-4. **Generate type-safe clients** - Use specs to generate TypeScript/C#/Elixir clients
+1. ✅ **All specs collected**
+2. **Validate all specs** - Ensure they're valid OpenAPI 3.0
+3. **Cross-reference with usage logs** - Ensure logged endpoints match specs (see project/ENDPOINT_ANALYSIS.md)
+4. **Generate type-safe clients** - Use specs to generate TypeScript/C#/Elixir clients for the unified API
+5. **Test local environments** - Get all APIs running locally for integration testing
 
 ## Notes
 
-- Integrations API is the largest (126 KB) - comprehensive spec
-- Webhooks API is minimal (5.9 KB) - probably fewer endpoints
-- .NET APIs have build issues due to outdated packages
-  - Security vulnerabilities in ASP.NET Core 2.1/3.1
-  - May need to address vulnerabilities or use runtime extraction
+- **Settlements API** has the most comprehensive spec (102 KB) and is fully working in Docker
+- **Contractors API** spec exists but local environment has authentication issues
+- **Insurance API** is the smallest (3.8 KB) - likely fewer endpoints or simpler schema
+- All specs use OpenAPI 3.0 format
+- Local Docker environment provides MSSQL, PostgreSQL, and EventStore for testing
