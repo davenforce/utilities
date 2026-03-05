@@ -1,6 +1,78 @@
 version: '3.8'
 
 services:
+  # ============================================
+  # Databases
+  # ============================================
+
+  # SQL Server for Contractors/Settlements legacy data
+  mssql:
+    image: mcr.microsoft.com/mssql/server:2019-latest
+    platform: linux/amd64
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=DevPassword123!
+      - MSSQL_PID=Developer
+    ports:
+      - "1433:1433"
+    volumes:
+      - mssql-data:/var/opt/mssql
+    networks:
+      - api-factory
+    healthcheck:
+      test: /opt/mssql-tools/bin/sqlcmd -S localhost -U sa -P 'DevPassword123!' -Q 'SELECT 1' || exit 1
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+
+  # PostgreSQL for Settlements data
+  postgres:
+    image: postgres:13-alpine
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=DevPassword123!
+      - POSTGRES_DB=settlements_dev
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - api-factory
+    healthcheck:
+      test: pg_isready -U postgres || exit 1
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  # EventStore for Integrations (if needed)
+  eventstore:
+    image: eventstore/eventstore:21.10.9-buster-slim
+    platform: linux/amd64
+    environment:
+      - EVENTSTORE_CLUSTER_SIZE=1
+      - EVENTSTORE_RUN_PROJECTIONS=All
+      - EVENTSTORE_START_STANDARD_PROJECTIONS=true
+      - EVENTSTORE_EXT_TCP_PORT=1113
+      - EVENTSTORE_HTTP_PORT=2113
+      - EVENTSTORE_INSECURE=true
+      - EVENTSTORE_ENABLE_EXTERNAL_TCP=true
+      - EVENTSTORE_ENABLE_ATOM_PUB_OVER_HTTP=true
+    ports:
+      - "1113:1113"
+      - "2113:2113"
+    volumes:
+      - eventstore-data:/var/lib/eventstore
+    networks:
+      - api-factory
+    profiles:
+      - integrations
+      - all
+
+  # ============================================
+  # APIs
+  # ============================================
+
   # Contractors API (.NET Core 2.1)
   contractors-api:
     platform: linux/amd64
@@ -14,6 +86,20 @@ services:
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
       - ASPNETCORE_URLS=http://+:5000
+      # Database connections
+      - ConnectionStrings__DefaultConnection=Server=mssql;Database=contractors_dev;User Id=sa;Password=DevPassword123!;TrustServerCertificate=True;
+      - ConnectionStrings__ContractorsDb=Server=mssql;Database=contractors_dev;User Id=sa;Password=DevPassword123!;TrustServerCertificate=True;
+      # OAuth config (minimal for dev)
+      - OAuth__Authority=https://cognito-idp.us-east-1.amazonaws.com/us-east-1_DUMMY
+      - OAuth__Audience=api
+      - OAuth__RequireHttpsMetadata=false
+      # AWS config (for S3, if needed)
+      - AWS__Region=us-east-1
+      - AWS__AccessKeyId=DUMMY
+      - AWS__SecretAccessKey=DUMMY
+    depends_on:
+      mssql:
+        condition: service_healthy
     networks:
       - api-factory
     profiles:
@@ -33,13 +119,25 @@ services:
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
       - ASPNETCORE_URLS=http://+:5000
+      # Database connections
+      - ConnectionStrings__DefaultConnection=Server=mssql;Database=settlements_dev;User Id=sa;Password=DevPassword123!;TrustServerCertificate=True;
+      - ConnectionStrings__PostgresConnection=Host=postgres;Port=5432;Database=settlements_dev;Username=postgres;Password=DevPassword123!;
+      # OAuth config
+      - OAuth__Authority=https://cognito-idp.us-east-1.amazonaws.com/us-east-1_DUMMY
+      - OAuth__Audience=api
+      - OAuth__RequireHttpsMetadata=false
+    depends_on:
+      mssql:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
     networks:
       - api-factory
     profiles:
       - settlements
       - all
 
-  # Integrations API (Elixir/Phoenix) - if needed
+  # Integrations API (Elixir/Phoenix)
   integrations-api:
     build:
       context: ../integrations
@@ -49,13 +147,20 @@ services:
     environment:
       - MIX_ENV=dev
       - PORT=4000
+      - DATABASE_URL=ecto://postgres:DevPassword123!@postgres:5432/integrations_dev
+      - EVENTSTORE_URL=tcp://admin:changeit@eventstore:1113
+    depends_on:
+      postgres:
+        condition: service_healthy
+      eventstore:
+        condition: service_started
     networks:
       - api-factory
     profiles:
       - integrations
       - all
 
-  # Webhooks API (Elixir/Phoenix) - if needed
+  # Webhooks API (Elixir/Phoenix)
   webhooks-api:
     build:
       context: ../webhooks
@@ -65,25 +170,37 @@ services:
     environment:
       - MIX_ENV=dev
       - PORT=4000
+      - DATABASE_URL=ecto://postgres:DevPassword123!@postgres:5432/webhooks_dev
+    depends_on:
+      postgres:
+        condition: service_healthy
     networks:
       - api-factory
     profiles:
       - webhooks
       - all
 
-  # Swagger extractor - utility container to curl specs
-  swagger-extractor:
-    image: curlimages/curl:latest
-    volumes:
-      - ./project/specs:/specs
+  # ============================================
+  # Database Management Tools
+  # ============================================
+
+  # Adminer - web-based database management
+  adminer:
+    image: adminer:latest
+    ports:
+      - "8080:8080"
+    environment:
+      - ADMINER_DEFAULT_SERVER=mssql
     networks:
       - api-factory
     profiles:
-      - extract
-    entrypoint: /bin/sh
-    command:
-      - -c
-      - "echo 'Swagger extractor ready'"
+      - tools
+      - all
+
+volumes:
+  mssql-data:
+  postgres-data:
+  eventstore-data:
 
 networks:
   api-factory:
