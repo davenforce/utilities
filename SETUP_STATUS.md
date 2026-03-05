@@ -11,6 +11,11 @@
 - **README.md**: Migration strategy overview, source repo links, client analysis
 - **project/SCOPE.md**: Goals, success criteria, constraints, risks
 - **project/MIGRATION_PLAN.md**: Phased approach, milestones, open questions
+- **project/ENDPOINT_ANALYSIS.md**: Usage analysis with prioritization matrix (318 lines)
+  - 478,474 requests analyzed over 29 days
+  - 37 unique endpoints identified
+  - Top 20 prioritized by traffic + client count
+  - Client traffic breakdown and recommendations
 - **project/init_tech_slides.md**: Record → Build → Verify strategy (211 lines)
 - **project/init_ops_slides.md**: Operational slides (1 line, needs content)
 
@@ -22,47 +27,86 @@
   - integrations
   - oforce
   - OforceMacroServices
-- **JIRA integration placeholder** (needs MCP server setup)
 
 ### Data Analysis Resources
 - **cognitoclientref.csv**: 15+ clients with API keys and contacts
 - **powerbi_reports.csv**: 923 PowerBI reports using these APIs
-- **log-count-by-cognitoclientid-*.csv**: Usage analytics for prioritization
-- **x-api-key-by-url-path-*.csv**: Endpoint usage timeseries
+- **log-count-by-cognitoclientid-*.csv**: Usage analytics (analyzed ✅)
+- **x-api-key-by-url-path-*.csv**: Endpoint usage timeseries (4,333 entries)
 - **Beta Client Analysis HTML**: Strategic recommendations
+
+### Endpoint Analysis Complete
+- ✅ 37 unique endpoints identified
+- ✅ Top 5 critical endpoints (79% of traffic):
+  1. `/contractor-guids` - 138,008 requests (28.8%)
+  2. `/settlements/{settlementId}` - 102,599 requests (21.4%)
+  3. `/contractors/{contractor_id}` - 57,428 requests (12.0%)
+  4. `/contractors/{contractor_id}/phones` - 41,017 requests (8.6%)
+  5. `/contractors/{contractor_id}/deposit-options` - 39,113 requests (8.2%)
+- ✅ Client distribution mapped (Client A: 59.6%, Client B: 31.6%)
 
 ## 🔄 In Progress
 
-### Expert Skills (/prime)
-- **api.contractors**: Agent encountered permission issues accessing files outside api_factory
-  - Need to run /prime from within api.contractors directory
-  - Or use /add-dir to grant access
+None currently - waiting for direction on next priorities.
 
-## ⏸️ Blocked / Not Started
+## ⏸️ Blocked / Needs Action
 
-### Expert Skills for Other Repos
-- [ ] api.settlements - needs priming
-- [ ] webhooks (Elixir) - needs priming
-- [ ] integrations (Elixir) - needs priming
-- [ ] oforce - large monorepo, may need selective priming
-- [ ] OforceMacroServices - needs priming
+### OpenAPI Specs
+- [ ] **NEED**: OpenAPI/Swagger specs for contractors, settlements, integrations, insurance APIs
+  - Initial WebFetch attempts to api-guide.oforce.com/branches/1.0/apis/*.json 404'd
+  - **ACTION NEEDED**: User to provide correct OpenAPI spec URLs or files
+  - **WHY**: Needed to validate endpoint schemas and generate type-safe client code
 
 ### JIRA Integration
-- [ ] JIRA MCP server configuration (user mentioned this might be available)
-- [ ] Epic ENG-23834 sub-task template
-- [ ] Automation rules for ticket management
+- [ ] **NEED**: JIRA MCP server setup or credentials
+  - **ACTION**: User to confirm if JIRA MCP is installed/configured
+  - **WHY**: Track migration sub-tasks under ENG-23834
 
-### Endpoint Analysis
-- [ ] Parse usage CSVs to identify top 10 highest-traffic endpoints
-- [ ] Map PowerBI report dependencies per endpoint
-- [ ] Create endpoint prioritization matrix (traffic × complexity × client count)
+### Expert Skills (Priming)
+Background agents for /prime hit permission issues accessing files outside api_factory.
+
+**Options to fix:**
+1. **User runs /prime directly in each repo** (recommended):
+   ```bash
+   cd /Users/johndavenport/Documents/github/api.contractors
+   claude /prime
+
+   cd /Users/johndavenport/Documents/github/api.settlements
+   claude /prime
+
+   cd /Users/johndavenport/Documents/github/webhooks
+   claude /prime
+
+   cd /Users/johndavenport/Documents/github/integrations
+   claude /prime
+   ```
+
+2. **Or grant multi-dir access in current session:**
+   ```bash
+   # In this api_factory session:
+   /add-dir /Users/johndavenport/Documents/github/api.contractors
+   /add-dir /Users/johndavenport/Documents/github/api.settlements
+   /add-dir /Users/johndavenport/Documents/github/webhooks
+   /add-dir /Users/johndavenport/Documents/github/integrations
+   ```
+
+**Repos needing priming:**
+- [ ] api.contractors (C# .NET)
+- [ ] api.settlements (C# .NET)
+- [ ] webhooks (Elixir)
+- [ ] integrations (Elixir)
+- [ ] oforce (large monorepo - may need selective priming)
+- [ ] OforceMacroServices
 
 ### Recording Proxy Design
-- [ ] HTTP layer capture mechanism
-- [ ] Database query interception (SQL Server + PostgreSQL)
-- [ ] Downstream service call recording
-- [ ] Fixture parameterization and PII sanitization
-- [ ] S3 storage architecture
+- [ ] **NEED**: Decision on proxy technology
+  - Options: mitmproxy, Envoy, custom .NET middleware, YARP
+  - **ACTION**: User preference or constraints?
+  - Considerations:
+    - HTTP request/response capture ✓ (all options)
+    - Database query logging (needs custom instrumentation)
+    - Downstream service recording (needs custom instrumentation)
+    - PII sanitization (needs custom logic)
 
 ### Test Infrastructure
 - [ ] Fixture-driven test harness design
@@ -73,76 +117,56 @@
 - [ ] Shadow traffic duplication design
 - [ ] Response diff engine
 - [ ] Mismatch dashboard/reporting
-- [ ] Feedback loop to Phase 2
+- [ ] **DATA FRESHNESS CONCERN**: User noted canary/mocking may not be possible due to data freshness
+  - **ACTION**: Clarify constraints and adjust strategy if needed
 
-## Next Actions
+## Next Immediate Actions
 
-### Immediate (Today)
-1. **Grant directory access** for priming:
-   ```bash
-   # Option 1: Run prime from each repo
-   cd /Users/johndavenport/Documents/github/api.contractors
-   claude /prime
+### 1. OpenAPI Specs (BLOCKING)
+- **USER ACTION**: Provide OpenAPI spec files or correct URLs
+- **WHERE TO PUT**: `project/specs/contractors-api.json`, etc.
+- **WHY CRITICAL**: Needed to:
+  - Validate endpoint schemas against usage logs
+  - Generate type-safe clients
+  - Understand request/response shapes for fixtures
 
-   # Option 2: Use /add-dir in this session
-   /add-dir /Users/johndavenport/Documents/github/api.contractors
-   ```
+### 2. JIRA MCP Setup (NICE TO HAVE)
+- **USER ACTION**: Confirm JIRA MCP availability
+- If available: share config or connection details
+- If not: we'll track sub-tasks manually in markdown
 
-2. **Set up JIRA MCP** (if available):
-   - Configure JIRA MCP server in ~/.claude/config.json
-   - Test connection to ENG-23834
+### 3. Prime Source Repositories (RECOMMENDED)
+- **USER ACTION**: Run `/prime` in each of the 4-6 source repos
+- **TIME ESTIMATE**: 5-10 min per repo
+- **OUTPUT**: Expert skills for each codebase
+- **BENEFIT**: Claude will understand architecture, patterns, gotchas
 
-3. **Prime remaining source repos**:
-   - api.settlements
-   - webhooks
-   - integrations
+### 4. Review Endpoint Analysis
+- **USER ACTION**: Review `project/ENDPOINT_ANALYSIS.md`
+- **QUESTIONS TO ANSWER**:
+  - Do the top 5 endpoints match expectations?
+  - Any surprise clients in the traffic breakdown?
+  - Should we prioritize by client impact vs traffic volume?
+  - What's the story with Client A (59.6% of traffic)?
 
-### Short Term (This Week)
-4. **Analyze usage data**:
-   - Write script to parse log CSVs
-   - Generate endpoint prioritization report
-   - Identify top 10 candidates for Phase 1
-
-5. **Design recording proxy**:
-   - Research HTTP proxy options (mitmproxy, Envoy, custom)
-   - Evaluate DB query logging mechanisms
-   - Sketch fixture format and storage
-
-6. **Create JIRA structure**:
-   - Sub-task template for endpoint migration
-   - Epic breakdown by service/endpoint
-   - Automation rules
-
-### Medium Term (Next 2 Weeks)
-7. **Build recording proxy PoC**
-8. **Capture 1 week of UAT traffic**
-9. **Migrate first endpoint end-to-end (PoC)**
-10. **Refine process based on learnings**
-
-## Dependencies & Blockers
-
-### External Dependencies
-- VPN/network access to UAT databases
-- AWS permissions (RDS, Cognito, S3)
-- JIRA MCP server availability
-- Client communication channels
-
-### Internal Dependencies
-- Source repos must remain stable during analysis
-- UAT environment availability
-- Production traffic logs for analysis
-
-### Current Blockers
-- ❌ Background agents can't access files outside api_factory (permission denied)
-  - **Resolution**: Use /add-dir or run /prime from within each repo
+### 5. Recording Proxy Strategy Decision
+- **USER ACTION**: Choose approach based on data freshness constraints
+- **OPTIONS**:
+  - **A. Full canary with recording** (your original plan)
+  - **B. Simplified: Schema validation + integration tests** (if data freshness is an issue)
+  - **C. Hybrid: Record production, replay in test with mocked downstream services**
 
 ## Open Questions
 
-1. **JIRA MCP Setup**: Do you have the JIRA MCP server installed? Need config help?
-2. **Priming Strategy**: Run /prime from each repo, or use /add-dir to grant access?
-3. **Monorepo Handling**: How to handle oforce (large monorepo) - full prime or selective?
-4. **Usage Analysis**: Want me to write a script to analyze the CSV files?
-5. **Recording Proxy**: Any preferences on technology (mitmproxy, Envoy, custom)?
+1. **OpenAPI Specs**: Where can we get the current OpenAPI/Swagger specs?
+2. **JIRA MCP**: Installed? Need setup help?
+3. **Data Freshness**: User mentioned "data freshness" might block canary/mocking - what's the specific constraint?
+4. **Proxy Technology**: Any preferences or constraints (performance, language, existing infra)?
+5. **Client A Identity**: Who is the client with 59.6% of traffic? (CognitoClientId: 76eoun5sgc9oja997hiag15fu4)
+6. **Migration Order**: Should we prioritize by:
+   - Traffic volume (start with `/contractor-guids`)?
+   - Client impact (start with Client A's critical paths)?
+   - Risk (start with low-traffic endpoints as PoC)?
 
 ## Files Created This Session
 
@@ -156,14 +180,16 @@ api_factory/
 ├── project/
 │   ├── SCOPE.md                                     # Goals, constraints, risks
 │   ├── MIGRATION_PLAN.md                            # Phased approach, milestones
+│   ├── ENDPOINT_ANALYSIS.md                         # ⭐ NEW: Usage analysis (318 lines)
 │   ├── init_ops_slides.md                           # Ops strategy (needs content)
 │   ├── init_tech_slides.md                          # Technical strategy (complete)
 │   └── resources/
 │       ├── cognitoclientref.csv                     # Client API keys
 │       ├── powerbi_reports.csv                      # 923 reports
-│       ├── log-count-by-cognitoclientid-*.csv       # Usage data
+│       ├── log-count-by-cognitoclientid-*.csv       # Usage data (analyzed ✅)
 │       ├── x-api-key-by-url-path-*.csv              # Timeseries
 │       └── Beta+Client+Analysis+...html             # Strategic analysis
+├── project/specs/                                   # ⭐ TODO: OpenAPI specs go here
 └── [future]
     ├── fixtures/                                    # Recorded traffic
     ├── tests/                                       # Test suite
@@ -173,4 +199,51 @@ api_factory/
 
 ## Commit History
 
+- **346d912** - Add setup status tracking document
 - **dbd0efb** - Initial API Factory migration hub setup (14 files)
+
+## Dependencies & Prerequisites
+
+### To Continue Setup
+1. OpenAPI specs (blocking endpoint schema validation)
+2. JIRA MCP config (optional but helpful)
+3. Primed source repositories (recommended for informed decisions)
+
+### For Recording Proxy Implementation
+1. UAT environment access
+2. VPN to database servers
+3. AWS permissions (RDS, Cognito, S3)
+4. Proxy technology decision
+
+### For Testing Phase
+1. .NET 3.1+ SDK
+2. Elixir 1.12+ (for Elixir services)
+3. Docker & Docker Compose
+4. Test database(s)
+
+## Key Insights from Endpoint Analysis
+
+**Traffic Concentration Risk:**
+- Top 2 clients = 91.2% of all traffic
+- Single client (Client A) = 59.6% of traffic
+- **Implication**: Migration failure for Client A = major production impact
+
+**Endpoint Patterns:**
+- 61% of top endpoints are contractor-centric
+- Settlement polling is heavy (Client B: 102k requests in 29 days)
+- `/contractor-guids` is critically overused (28.8% of ALL traffic)
+
+**Migration Strategy Implications:**
+1. **Start with low-risk, low-traffic endpoints** for PoC
+2. **Optimize `/contractor-guids` before migration** (or during, if it's a simple passthrough)
+3. **Coordinate heavily with Client A** (59.6% impact)
+4. **Review settlement polling pattern** with Client B (reduce load?)
+
+## Recommended Next Session Plan
+
+1. **User provides OpenAPI specs** → Save to `project/specs/`
+2. **User runs `/prime` in 4 source repos** → Expert skills created
+3. **Review endpoint analysis together** → Adjust priorities
+4. **Decide on recording strategy** → Given data freshness constraints
+5. **Create first JIRA sub-tasks** → For top 3-5 endpoints
+6. **Design recording proxy PoC** → Based on chosen technology

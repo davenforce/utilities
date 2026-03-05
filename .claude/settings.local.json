@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "additionalDirectories": [
+      "/Users/johndavenport/Documents/github/api.contractors",
+      "/Users/johndavenport/Documents/github/api.settlements",
+      "/Users/johndavenport/Documents/github/integrations",
+      "/Users/johndavenport/Documents/github/webhooks"
+    ]
+  }
+}
