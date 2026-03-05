@@ -79,7 +79,9 @@ services:
     profiles:
       - extract
     entrypoint: /bin/sh
-    command: -c "echo 'Swagger extractor ready. Use: docker-compose run swagger-extractor /extract-specs.sh'"
+    command:
+      - -c
+      - "echo 'Swagger extractor ready'"
 
 networks:
   api-factory:

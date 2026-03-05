@@ -130,17 +130,18 @@ Background agents for /prime hit permission issues accessing files outside api_f
 ### 1. Get Remaining OpenAPI Specs (PARTIALLY DONE)
 - **COMPLETED**: ✅ Integrations (126 KB), ✅ Webhooks (5.9 KB)
 - **REMAINING**: Contractors, Settlements, Insurance
-- **USER ACTION**: Get .NET specs via runtime extraction:
+- **USER ACTION**: Extract .NET specs using Docker:
   ```bash
-  # Option A: From running local API
-  curl http://localhost:5000/swagger/v1/swagger.json > contractors-api.json
+  # Start Docker Desktop, then:
+  ./scripts/extract-swagger-specs.sh all
 
-  # Option B: From UAT (if accessible)
-  curl https://contractors-api.uat.oforce.com/swagger/v1/swagger.json > contractors-api.json
-  curl https://settlements-api.uat.oforce.com/swagger/v1/swagger.json > settlements-api.json
+  # Or extract individually:
+  ./scripts/extract-swagger-specs.sh contractors
+  ./scripts/extract-swagger-specs.sh settlements
   ```
 - **WHY**: Build-time generation blocked by old package vulnerabilities
-- **See**: `project/specs/README.md` for details
+- **HOW IT WORKS**: Builds APIs in Docker (isolated SDKs), extracts specs via HTTP
+- **SEE**: `scripts/README.md` for details and troubleshooting
 
 ### 2. JIRA MCP Setup (NICE TO HAVE)
 - **USER ACTION**: Confirm JIRA MCP availability
