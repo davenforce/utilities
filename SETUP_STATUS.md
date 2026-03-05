@@ -52,10 +52,15 @@ None currently - waiting for direction on next priorities.
 ## ⏸️ Blocked / Needs Action
 
 ### OpenAPI Specs
-- [ ] **NEED**: OpenAPI/Swagger specs for contractors, settlements, integrations, insurance APIs
-  - Initial WebFetch attempts to api-guide.oforce.com/branches/1.0/apis/*.json 404'd
-  - **ACTION NEEDED**: User to provide correct OpenAPI spec URLs or files
-  - **WHY**: Needed to validate endpoint schemas and generate type-safe client code
+- [x] **integrations-api.json** - 126 KB, Phoenix Swagger (Elixir) ✅
+- [x] **webhooks-api.json** - 5.9 KB, Phoenix Swagger (Elixir) ✅
+- [ ] **contractors-api.json** - ⏸️ BLOCKED: Build fails due to security vulnerabilities in old packages
+  - **OPTIONS**: Runtime extraction (run API locally or fetch from UAT)
+  - **URL**: `http://localhost:5000/swagger/v1/swagger.json` (local)
+- [ ] **settlements-api.json** - ⏸️ BLOCKED: Build partially succeeds but test project fails
+  - **OPTIONS**: Runtime extraction (similar to contractors)
+- [ ] **insurance-api.json** - Not yet investigated
+- **See**: `project/specs/README.md` for detailed generation instructions
 
 ### JIRA Integration
 - [ ] **NEED**: JIRA MCP server setup or credentials
@@ -122,13 +127,20 @@ Background agents for /prime hit permission issues accessing files outside api_f
 
 ## Next Immediate Actions
 
-### 1. OpenAPI Specs (BLOCKING)
-- **USER ACTION**: Provide OpenAPI spec files or correct URLs
-- **WHERE TO PUT**: `project/specs/contractors-api.json`, etc.
-- **WHY CRITICAL**: Needed to:
-  - Validate endpoint schemas against usage logs
-  - Generate type-safe clients
-  - Understand request/response shapes for fixtures
+### 1. Get Remaining OpenAPI Specs (PARTIALLY DONE)
+- **COMPLETED**: ✅ Integrations (126 KB), ✅ Webhooks (5.9 KB)
+- **REMAINING**: Contractors, Settlements, Insurance
+- **USER ACTION**: Get .NET specs via runtime extraction:
+  ```bash
+  # Option A: From running local API
+  curl http://localhost:5000/swagger/v1/swagger.json > contractors-api.json
+
+  # Option B: From UAT (if accessible)
+  curl https://contractors-api.uat.oforce.com/swagger/v1/swagger.json > contractors-api.json
+  curl https://settlements-api.uat.oforce.com/swagger/v1/swagger.json > settlements-api.json
+  ```
+- **WHY**: Build-time generation blocked by old package vulnerabilities
+- **See**: `project/specs/README.md` for details
 
 ### 2. JIRA MCP Setup (NICE TO HAVE)
 - **USER ACTION**: Confirm JIRA MCP availability
