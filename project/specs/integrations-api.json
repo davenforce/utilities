@@ -1,0 +1,5164 @@
+{
+  "swagger": "2.0",
+  "paths": {
+    "/accounts/icm-tokens/{token}": {
+      "get": {
+        "tags": [
+          "Account"
+        ],
+        "summary": "",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "NOT FOUND"
+          },
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/IcmUserToken"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "token",
+            "in": "path",
+            "description": ""
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.AccountController.token",
+        "description": ""
+      },
+      "delete": {
+        "tags": [
+          "Account"
+        ],
+        "summary": "",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "NO CONTENT"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "token",
+            "in": "path",
+            "description": ""
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.AccountController.delete_token",
+        "description": ""
+      }
+    },
+    "/clients/{client_id}": {
+      "get": {
+        "tags": [
+          "Settings"
+        ],
+        "summary": "",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/ClientSettingsData"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "client_id",
+            "in": "path",
+            "description": ""
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.Clients.SettingsController.show",
+        "description": ""
+      }
+    },
+    "/clients/{client_id}/contracts/subcontractors": {
+      "get": {
+        "tags": [
+          "Contracts"
+        ],
+        "summary": "",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Subcontractors"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "client_id",
+            "in": "path",
+            "description": ""
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.Clients.ContractsController.subcontractors",
+        "description": ""
+      }
+    },
+    "/accounts/{account_id}/profile": {
+      "put": {
+        "tags": [
+          "Profile"
+        ],
+        "summary": "",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/Errors"
+            },
+            "description": "OK"
+          },
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/ProfileData"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "account_id",
+            "in": "path",
+            "description": ""
+          },
+          {
+            "schema": {
+              "$ref": "#/definitions/UpdateProfile"
+            },
+            "required": true,
+            "name": "profile",
+            "in": "body",
+            "description": ""
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.Accounts.ProfileController.update",
+        "description": ""
+      },
+      "get": {
+        "tags": [
+          "Profile"
+        ],
+        "summary": "",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/Errors"
+            },
+            "description": "OK"
+          },
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/ProfileData"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "account_id",
+            "in": "path",
+            "description": ""
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.Accounts.ProfileController.get",
+        "description": ""
+      }
+    },
+    "/accounts/{account_id}/subcontractors": {
+      "get": {
+        "tags": [
+          "Subcontractors"
+        ],
+        "summary": "List of subcontractors by contractor account",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/Errors"
+            },
+            "description": "OK"
+          },
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/SubContractorList"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "account_id",
+            "in": "path",
+            "description": "Account ID"
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.Accounts.SubcontractorsController.index",
+        "description": "Returns a list of subcontractors under the specified contractor's account"
+      }
+    },
+    "/clients/{client_id}/contractors": {
+      "get": {
+        "tags": [
+          "Contractors"
+        ],
+        "summary": "",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/ContractorData"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "client_id",
+            "in": "path",
+            "description": ""
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.Clients.ContractorsController.index",
+        "description": ""
+      }
+    },
+    "/clients/{client_id}/contracts/{id}": {
+      "put": {
+        "tags": [
+          "Contracts"
+        ],
+        "summary": "",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/UpdateClientContractData"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "client_id",
+            "in": "path",
+            "description": ""
+          },
+          {
+            "type": "string",
+            "required": true,
+            "name": "id",
+            "in": "path",
+            "description": ""
+          },
+          {
+            "schema": {
+              "$ref": "#/definitions/UpdateClientContract"
+            },
+            "required": false,
+            "name": "roles",
+            "in": "body",
+            "description": ""
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.Clients.ContractsController.update",
+        "description": ""
+      }
+    },
+    "/enrollments/{enrollment_id}/videos/{video_id}": {
+      "put": {
+        "tags": [
+          "EnrollmentVideo"
+        ],
+        "summary": "",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/Empty"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "enrollment_id",
+            "in": "path",
+            "description": ""
+          },
+          {
+            "type": "string",
+            "required": true,
+            "name": "video_id",
+            "in": "path",
+            "description": ""
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.Enrollments.EnrollmentVideoController.update",
+        "description": ""
+      }
+    },
+    "/clients/{client_id}/contracts/{id}/sync": {
+      "get": {
+        "tags": [
+          "Contracts"
+        ],
+        "summary": "",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Syncing"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "client_id",
+            "in": "path",
+            "description": ""
+          },
+          {
+            "type": "string",
+            "required": true,
+            "name": "id",
+            "in": "path",
+            "description": "an optional contract id"
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.Clients.ContractsController.sync_with_contract_id",
+        "description": ""
+      }
+    },
+    "/clients/{client_id}/contracts": {
+      "post": {
+        "tags": [
+          "Contracts"
+        ],
+        "summary": "",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/ContractorContractData"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "client_id",
+            "in": "path",
+            "description": ""
+          },
+          {
+            "schema": {
+              "$ref": "#/definitions/ContractorContractData"
+            },
+            "required": false,
+            "name": "body",
+            "in": "body",
+            "description": ""
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.Clients.ContractsController.create",
+        "description": ""
+      },
+      "get": {
+        "tags": [
+          "Contracts"
+        ],
+        "summary": "",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/ContractorContractList"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "client_id",
+            "in": "path",
+            "description": ""
+          },
+          {
+            "type": "string",
+            "required": false,
+            "name": "page",
+            "in": "query",
+            "description": ""
+          },
+          {
+            "type": "string",
+            "required": false,
+            "name": "page_size",
+            "in": "query",
+            "description": ""
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.Clients.ContractsController.index",
+        "description": ""
+      }
+    },
+    "/workflows/{workflow_id}/components/{configuration_id}/videos": {
+      "post": {
+        "tags": [
+          "WorkflowVideo"
+        ],
+        "summary": "",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/WorkflowVideoData"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "workflow_id",
+            "in": "path",
+            "description": ""
+          },
+          {
+            "type": "string",
+            "required": true,
+            "name": "configuration_id",
+            "in": "path",
+            "description": ""
+          },
+          {
+            "schema": {
+              "$ref": "#/definitions/AssociateWorkflowVideo"
+            },
+            "required": true,
+            "name": "account",
+            "in": "body",
+            "description": ""
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.Workflows.WorkflowVideoController.create",
+        "description": ""
+      },
+      "get": {
+        "tags": [
+          "WorkflowVideo"
+        ],
+        "summary": "",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/WorkflowVideoList"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "workflow_id",
+            "in": "path",
+            "description": ""
+          },
+          {
+            "type": "string",
+            "required": true,
+            "name": "configuration_id",
+            "in": "path",
+            "description": ""
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.Workflows.WorkflowVideoController.index",
+        "description": ""
+      }
+    },
+    "/workflows/{workflow_id}/components/{configuration_id}/videos/{video_id}": {
+      "get": {
+        "tags": [
+          "WorkflowVideo"
+        ],
+        "summary": "",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/WorkflowVideoData"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "workflow_id",
+            "in": "path",
+            "description": ""
+          },
+          {
+            "type": "string",
+            "required": true,
+            "name": "configuration_id",
+            "in": "path",
+            "description": ""
+          },
+          {
+            "type": "string",
+            "required": true,
+            "name": "video_id",
+            "in": "path",
+            "description": ""
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.Workflows.WorkflowVideoController.show",
+        "description": ""
+      },
+      "delete": {
+        "tags": [
+          "WorkflowVideo"
+        ],
+        "summary": "",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/WorkflowVideoDisassociatedData"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "workflow_id",
+            "in": "path",
+            "description": ""
+          },
+          {
+            "type": "string",
+            "required": true,
+            "name": "configuration_id",
+            "in": "path",
+            "description": ""
+          },
+          {
+            "type": "string",
+            "required": true,
+            "name": "video_id",
+            "in": "path",
+            "description": ""
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.Workflows.WorkflowVideoController.delete",
+        "description": ""
+      }
+    },
+    "/integrations/systems/{system_id}/configurations/{configuration_id}/extra_configuration": {
+      "put": {
+        "tags": [
+          "Configuration"
+        ],
+        "summary": "",
+        "responses": {
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/Errors"
+            },
+            "description": "OK"
+          },
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/IntegrationConfiguration"
+            },
+            "description": "OK"
+          }
+        },
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "system_id",
+            "in": "path",
+            "description": ""
+          },
+          {
+            "type": "string",
+            "required": true,
+            "name": "configuration_id",
+            "in": "path",
+            "description": ""
+          },
+          {
+            "x-example": {
+              "extra_configuration": {
+                "value": "1",
+                "name": "test"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/ExtraConfiguration"
+            },
+            "required": false,
+            "name": "extra_configuration",
+            "in": "body",
+            "description": ""
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.ConfigurationController.save_extra_configuration",
+        "description": ""
+      }
+    },
+    "/clients/{client_id}/contractors/{contractor_id}/documents": {
+      "get": {
+        "tags": [
+          "Documents"
+        ],
+        "summary": "List of documents by contractor and client",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/Errors"
+            },
+            "description": "OK"
+          },
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/DocumentList"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "contractor_id",
+            "in": "path",
+            "description": ""
+          },
+          {
+            "type": "string",
+            "required": true,
+            "name": "client_id",
+            "in": "path",
+            "description": "ICM Client ID"
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.DocumentsController.get_by_contractor_id",
+        "description": "Returns a list of documents for the specified contractor"
+      }
+    },
+    "/contractors/{contractor_id}/external_id": {
+      "put": {
+        "tags": [
+          "Contracts"
+        ],
+        "summary": "Updates a contractors external_id.",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/IntegrationConfiguration"
+            },
+            "description": "OK"
+          }
+        },
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "contractor_id",
+            "in": "path",
+            "description": "contractor_guid"
+          },
+          {
+            "schema": {
+              "$ref": "#/definitions/ExternalId"
+            },
+            "required": false,
+            "name": "configuration",
+            "in": "body",
+            "description": "The configuration details"
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.Contractors.ContractsController.update_external_id",
+        "description": "Updates a contractors external_id."
+      }
+    },
+    "/clients/{client_id}/negotiable-enrollments": {
+      "get": {
+        "tags": [
+          "Negotiations"
+        ],
+        "summary": "",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/Errors"
+            },
+            "description": "OK"
+          },
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/EnrollmentNegotiationStatusList"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "client_id",
+            "in": "path",
+            "description": ""
+          },
+          {
+            "type": "integer",
+            "required": false,
+            "name": "page_size",
+            "minimum": 1,
+            "in": "query",
+            "description": "Number of elements per page"
+          },
+          {
+            "type": "integer",
+            "required": false,
+            "name": "page",
+            "minimum": 1,
+            "in": "query",
+            "description": "Number of the page"
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.NegotiationsController.index",
+        "description": ""
+      }
+    },
+    "/enrollments/{enrollment_id}/videos": {
+      "get": {
+        "tags": [
+          "EnrollmentVideo"
+        ],
+        "summary": "",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/EnrollmentVideoList"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "enrollment_id",
+            "in": "path",
+            "description": ""
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.Enrollments.EnrollmentVideoController.index",
+        "description": ""
+      }
+    },
+    "/dashboards/authorize": {
+      "post": {
+        "tags": [
+          "CumulioDashboard"
+        ],
+        "summary": "Returns necessary data to integrate dashboards in the UI",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/Errors"
+            },
+            "description": "OK"
+          },
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/AuthorizeDashboardData"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "x-example": {
+              "user_id": "00000000-0000-0000-0000-000000000000",
+              "filters": {
+                "icm_client_id": "00000000-0000-0000-0000-000000000000"
+              },
+              "dashboard_name": "enrollment"
+            },
+            "schema": {
+              "$ref": "#/definitions/AuthorizeDashboardBody"
+            },
+            "required": false,
+            "name": "body",
+            "in": "body",
+            "description": "Authorize Dashboard Body"
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.CumulioDashboardController.authorize",
+        "description": "Makes a request to Cumul.io to authorize a dashboard with the provided filters"
+      }
+    },
+    "/enrollments/get_master_enrollment_packages": {
+      "get": {
+        "tags": [
+          "Enrollments"
+        ],
+        "summary": "Get the enrollment packages attached with the master contractors",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/Errors"
+            },
+            "description": "OK"
+          },
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/MasterEnrollmentPackageList"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "account_id",
+            "in": "query",
+            "description": "Account ID"
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.EnrollmentsController.get_master_enrollment_packages",
+        "description": "Returns the master enrollment packages"
+      }
+    },
+    "/integrations/systems": {
+      "post": {
+        "tags": [
+          "System"
+        ],
+        "summary": "",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/IntegrationSystem"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "x-example": {
+              "configuration": {
+                "name": "SysName",
+                "base_uri": "http://example.com"
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/IntegrationSystem"
+            },
+            "required": false,
+            "name": "system",
+            "in": "body",
+            "description": "The integration system details"
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.SystemController.create",
+        "description": ""
+      },
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Retrieves all available integration systems and the configurations for the given icm_client_id.",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/IntegrationSystem"
+            },
+            "description": "OK"
+          }
+        },
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "type": "number",
+            "required": false,
+            "name": "icm_client_id",
+            "in": "query",
+            "description": "The name of the system to retrieve"
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.SystemController.index",
+        "description": "Retrieves an integration system."
+      }
+    },
+    "/contracts/{contract_id}/deactivations": {
+      "put": {
+        "tags": [
+          "Contracts"
+        ],
+        "summary": "Deactivates contract(s)",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/Errors"
+            },
+            "description": "OK"
+          },
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/DeactivateContractorContracts"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "contract_id",
+            "in": "path",
+            "description": "Contract ID or Contractor GUID"
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.Contractors.ContractsController.deactivate_by_contractor_guid",
+        "description": "Deactivates a contract by contract_id, or deactivates all contracts by contractor_guid"
+      }
+    },
+    "/accounts/{account_id}/contracts": {
+      "get": {
+        "tags": [
+          "Contracts"
+        ],
+        "summary": "",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/Errors"
+            },
+            "description": "OK"
+          },
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/ContractorContractsList"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "account_id",
+            "in": "path",
+            "description": "Account ID"
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.Accounts.ContractsController.index",
+        "description": ""
+      }
+    },
+    "/clients/{client_id}/contracts/{id}/deactivations": {
+      "put": {
+        "tags": [
+          "Contracts"
+        ],
+        "summary": "Deactivates contract(s) with client filter",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/Errors"
+            },
+            "description": "OK"
+          },
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/DeactivateContractorContracts"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "client_id",
+            "in": "path",
+            "description": "Client ID"
+          },
+          {
+            "type": "string",
+            "required": true,
+            "name": "id",
+            "in": "path",
+            "description": "Contract ID or Contractor GUID"
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.Contractors.ContractsController.deactivate_with_client",
+        "description": "Deactivates a contract by contract_id, or deactivates all contracts by contractor_guid and client_id"
+      }
+    },
+    "/documents/{id}": {
+      "get": {
+        "tags": [
+          "Documents"
+        ],
+        "summary": "",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/Errors"
+            },
+            "description": "OK"
+          },
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/DocumentData"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "id",
+            "in": "path",
+            "description": ""
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.DocumentsController.get",
+        "description": ""
+      }
+    },
+    "/invitations/{invitation_id}": {
+      "put": {
+        "tags": [
+          "Invitations"
+        ],
+        "summary": "",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/InvitationAcceptedData"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "invitation_id",
+            "in": "path",
+            "description": ""
+          },
+          {
+            "type": "string",
+            "required": false,
+            "name": "status",
+            "in": "query",
+            "description": ""
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.Clients.InvitationsController.change_status",
+        "description": ""
+      }
+    },
+    "/system_statuses": {
+      "get": {
+        "tags": [
+          "SystemStatuses"
+        ],
+        "summary": "",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "parameters": [],
+        "operationId": "ApiIntegrationsWeb.SystemStatuses.SystemStatusesController.index",
+        "description": ""
+      }
+    },
+    "/accounts/{account_id}/insurance-policies": {
+      "post": {
+        "tags": [
+          "Account"
+        ],
+        "summary": "",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/Errors"
+            },
+            "description": "OK"
+          },
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/InsurancePolicyCreated"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "account_id",
+            "in": "path",
+            "description": ""
+          },
+          {
+            "schema": {
+              "$ref": "#/definitions/CreateInsurancePolicy"
+            },
+            "required": true,
+            "name": "policy",
+            "in": "body",
+            "description": ""
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.AccountController.create_insurance_policy",
+        "description": ""
+      }
+    },
+    "/clients/{client_id}/jobvite/workflows": {
+      "get": {
+        "tags": [
+          "Jobvite"
+        ],
+        "summary": "",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/JobviteWorkflowList"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "client_id",
+            "in": "path",
+            "description": ""
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.JobviteController.get_workflows",
+        "description": ""
+      }
+    },
+    "/integrations/contractors/{contractor_id}/optimus_token": {
+      "get": {
+        "tags": [
+          "Optimus"
+        ],
+        "summary": "Retrieves an Optimus token assigned to a contractor.",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "NOT FOUND"
+          },
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/OptimusToken"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "contractor_id",
+            "in": "path",
+            "description": "The contractor ID."
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.OptimusController.get_token",
+        "description": ""
+      }
+    },
+    "/enrollments/master_contracts": {
+      "post": {
+        "tags": [
+          "Enrollments"
+        ],
+        "summary": "Active master contracts by enrollment ids",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/Errors"
+            },
+            "description": "OK"
+          },
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/MasterContractList"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "$ref": "#/definitions/EnrollmentIds"
+            },
+            "required": true,
+            "name": "enrollment_ids",
+            "in": "body",
+            "description": "A List of Enrollment IDs."
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.EnrollmentsController.master_contracts",
+        "description": "Returns active master contracts"
+      }
+    },
+    "/integrations/systems/{system_id}/configurations": {
+      "post": {
+        "tags": [
+          "Configuration"
+        ],
+        "summary": "Creates a client configuration.",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/IntegrationConfiguration"
+            },
+            "description": "OK"
+          }
+        },
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "system_id",
+            "in": "path",
+            "description": "The system ID"
+          },
+          {
+            "x-example": {
+              "configuration": {
+                "user_name": "Joe1@mail.com",
+                "password": "secret",
+                "icm_client_id": 555
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/IntegrationConfigurationRequest"
+            },
+            "required": false,
+            "name": "configuration",
+            "in": "body",
+            "description": "The configuration details"
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.ConfigurationController.create",
+        "description": "Creates an client configuration."
+      },
+      "get": {
+        "tags": [
+          "Configuration"
+        ],
+        "summary": "Retrieves a client configuration.",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/IntegrationSystemConfiguration"
+            },
+            "description": "OK"
+          }
+        },
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "system_id",
+            "in": "path",
+            "description": "The system ID"
+          },
+          {
+            "type": "string",
+            "required": true,
+            "name": "name",
+            "in": "query",
+            "description": "The name of the system to retrieve"
+          },
+          {
+            "type": "string",
+            "required": true,
+            "name": "icm_client_id",
+            "in": "query",
+            "description": "The ICM client id."
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.ConfigurationController.index",
+        "description": "Retrieves an client configuration."
+      }
+    },
+    "/enrollments/invitations": {
+      "post": {
+        "tags": [
+          "Enrollments"
+        ],
+        "summary": "List of invitations from enrollment ID's",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/Errors"
+            },
+            "description": "OK"
+          },
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/InvitationList"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "$ref": "#/definitions/EnrollmentIds"
+            },
+            "required": true,
+            "name": "enrollment_ids",
+            "in": "body",
+            "description": "A List of Enrollment IDs."
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.EnrollmentsController.get_invitations",
+        "description": "Returns a list of invitations associated with the enrollment ID's that are provide in the request"
+      }
+    },
+    "/clients/{client_id}/contractors/{contractor_id}/contracts": {
+      "get": {
+        "tags": [
+          "Contracts"
+        ],
+        "summary": "",
+        "responses": {
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/Errors"
+            },
+            "description": "OK"
+          },
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/ContractorContractsList"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "client_id",
+            "in": "path",
+            "description": "Client ID"
+          },
+          {
+            "type": "string",
+            "required": true,
+            "name": "contractor_id",
+            "in": "path",
+            "description": "Contractor ID"
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.Clients.Contractors.ContractsController.index",
+        "description": ""
+      }
+    },
+    "/clients/{client_id}/tenstreet/send-docs": {
+      "post": {
+        "tags": [
+          "Tenstreet"
+        ],
+        "summary": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "client_id",
+            "in": "path",
+            "description": ""
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.TenstreetController.send_docs",
+        "description": ""
+      }
+    },
+    "/enrollments/{enrollment_id}/negotiations": {
+      "get": {
+        "tags": [
+          "Negotiations"
+        ],
+        "summary": "",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/Errors"
+            },
+            "description": "OK"
+          },
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/EnrollmentNegotiationList"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "enrollment_id",
+            "in": "path",
+            "description": ""
+          },
+          {
+            "type": "integer",
+            "required": false,
+            "name": "page_size",
+            "minimum": 1,
+            "in": "query",
+            "description": "Number of elements per page"
+          },
+          {
+            "type": "integer",
+            "required": false,
+            "name": "page",
+            "minimum": 1,
+            "in": "query",
+            "description": "Number of the page"
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.NegotiationsController.negotiations",
+        "description": ""
+      }
+    },
+    "/enrollments/{enrollment_id}/invitation": {
+      "get": {
+        "tags": [
+          "Enrollments"
+        ],
+        "summary": "Get an invitation with the users account id",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/Errors"
+            },
+            "description": "OK"
+          },
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/ContractorInvitation"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "enrollment_id",
+            "in": "path",
+            "description": "Users Enrollment ID"
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.EnrollmentsController.get_invitation",
+        "description": "Returns an invitation"
+      }
+    },
+    "/contractors/{contractor_id}/subcontractors": {
+      "get": {
+        "tags": [
+          "Subcontractors"
+        ],
+        "summary": "List of subcontractors by contractor",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/Errors"
+            },
+            "description": "OK"
+          },
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/SubContractorList"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "contractor_id",
+            "in": "path",
+            "description": "Contractor ID"
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.Contractors.SubcontractorsController.index",
+        "description": "Returns a list of subcontractors under the specified contractor"
+      }
+    },
+    "/clients/{client_id}/enrollments/videos": {
+      "get": {
+        "tags": [
+          "Videos"
+        ],
+        "summary": "",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/EnrollmentVideoStatsList"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "client_id",
+            "in": "path",
+            "description": ""
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.Clients.VideosController.index",
+        "description": ""
+      }
+    },
+    "/contracts/account-merge": {
+      "put": {
+        "tags": [
+          "Contracts"
+        ],
+        "summary": "",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/Errors"
+            },
+            "description": "OK"
+          },
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/AccountMerge"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "$ref": "#/definitions/AccountMergeData"
+            },
+            "required": false,
+            "name": "account_ids",
+            "in": "body",
+            "description": "The configuration details"
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.Accounts.ContractsController.account_merge",
+        "description": ""
+      }
+    },
+    "/dashboards": {
+      "post": {
+        "tags": [
+          "CumulioDashboard"
+        ],
+        "summary": "Adds cumul.io dashboard to integration",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/Errors"
+            },
+            "description": "OK"
+          },
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/CreateDashboardData"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "x-example": {
+              "source": "settlement",
+              "query": "SELECT * FROM OPENQUERY('view ?')",
+              "dataset_id": "00000000-0000-0000-0000-000000000000",
+              "dashboard_name": "test_dashboard",
+              "dashboard_id": "00000000-0000-0000-0000-000000000000",
+              "account_id": "00000000-0000-0000-0000-000000000000"
+            },
+            "schema": {
+              "$ref": "#/definitions/CreateDashboard"
+            },
+            "required": false,
+            "name": "body",
+            "in": "body",
+            "description": "Create dashboard body"
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.CumulioDashboardController.create",
+        "description": "Adds cumul.io dashboard so that it can be authorized and implemented in the UI"
+      }
+    },
+    "/clients/{client_id}/tenstreet/events": {
+      "post": {
+        "tags": [
+          "Tenstreet"
+        ],
+        "summary": "",
+        "responses": {
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/Errors"
+            },
+            "description": "OK"
+          },
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/EnrollmentCreatedEventData"
+            },
+            "description": "OK"
+          }
+        },
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "client_id",
+            "in": "path",
+            "description": ""
+          },
+          {
+            "schema": {
+              "$ref": "#/definitions/EmptyData"
+            },
+            "required": true,
+            "name": "xml",
+            "in": "body",
+            "description": ""
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.TenstreetController.create_event",
+        "description": "",
+        "consumes": [
+          "text/xml"
+        ]
+      }
+    },
+    "/accounts": {
+      "post": {
+        "tags": [
+          "Account"
+        ],
+        "summary": "",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/Errors"
+            },
+            "description": "OK"
+          },
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/AccountCreatedData"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "$ref": "#/definitions/CreateAccount"
+            },
+            "required": true,
+            "name": "account",
+            "in": "body",
+            "description": ""
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.AccountController.create",
+        "description": ""
+      }
+    },
+    "/enrollments": {
+      "post": {
+        "tags": [
+          "Enrollments"
+        ],
+        "summary": "",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/Errors"
+            },
+            "description": "OK"
+          },
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/EnrollmentCreatedEventData"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "$ref": "#/definitions/CreateEnrollment"
+            },
+            "required": true,
+            "name": "input",
+            "in": "body",
+            "description": ""
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.EnrollmentsController.create",
+        "description": ""
+      },
+      "get": {
+        "tags": [
+          "Enrollments"
+        ],
+        "summary": "",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/Errors"
+            },
+            "description": "OK"
+          },
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/EnrollmentList"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "ids",
+            "in": "query",
+            "description": ""
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.EnrollmentsController.show",
+        "description": ""
+      }
+    },
+    "/clients/{client_id}/jobvite/events": {
+      "post": {
+        "tags": [
+          "Jobvite"
+        ],
+        "summary": "",
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/EnrollmentCreatedEventData"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "client_id",
+            "in": "path",
+            "description": ""
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.JobviteController.create_event",
+        "description": ""
+      }
+    },
+    "/clients/{client_id}/contracts/sync": {
+      "get": {
+        "tags": [
+          "Contracts"
+        ],
+        "summary": "",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Syncing"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "client_id",
+            "in": "path",
+            "description": ""
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.Clients.ContractsController.sync",
+        "description": ""
+      }
+    },
+    "/clients/{client_id}/invitations": {
+      "post": {
+        "tags": [
+          "Invitations"
+        ],
+        "summary": "",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/InvitationCreatedData"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "client_id",
+            "in": "path",
+            "description": "ICM Client ID"
+          },
+          {
+            "schema": {
+              "$ref": "#/definitions/CreateInvitation"
+            },
+            "required": true,
+            "name": "invitation",
+            "in": "body",
+            "description": "Required data to complete the invitation request."
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.Clients.InvitationsController.create",
+        "description": "Creates a user account and sends an invitation to complete the enrollment based on the provided activation code.\n\nFor a detailed visual of the invitation process please view the provided PDF: [Invitation Process](https://oforce-docs-assets.s3-us-west-1.amazonaws.com/Create+Oforce+Invitation+Simple.pdf)"
+      }
+    },
+    "/clients/{client_id}/contractors/{contractor_id}/sync-contract": {
+      "get": {
+        "tags": [
+          "Contractors"
+        ],
+        "summary": "",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/ContractSync"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "client_id",
+            "in": "path",
+            "description": "ICM Client ID"
+          },
+          {
+            "type": "string",
+            "required": true,
+            "name": "contractor_id",
+            "in": "path",
+            "description": "ICM Contractor ID"
+          },
+          {
+            "type": "string",
+            "required": true,
+            "name": "enrollment_id",
+            "in": "query",
+            "description": "Enrollment ID"
+          },
+          {
+            "type": "string",
+            "required": true,
+            "name": "type",
+            "in": "query",
+            "description": "Contract Type"
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.Clients.ContractorsController.sync_contract",
+        "description": ""
+      }
+    },
+    "/contracts/{contract_id}/activations": {
+      "put": {
+        "tags": [
+          "Contracts"
+        ],
+        "summary": "Activates contract",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/Errors"
+            },
+            "description": "OK"
+          },
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/ActivateContract"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "contract_id",
+            "in": "path",
+            "description": "Contract ID or Contractor GUID"
+          },
+          {
+            "type": "boolean",
+            "required": false,
+            "name": "active",
+            "in": "query",
+            "description": "Contract Status"
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.Contractors.ContractsController.activate",
+        "description": "Activates a contract by contract_id, or activates the latest contract (by inserted_at) by contractor_guid"
+      }
+    },
+    "/accounts/{account_id}/invitations": {
+      "get": {
+        "tags": [
+          "Invitations"
+        ],
+        "summary": "List of invitations for a master contractor",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/Errors"
+            },
+            "description": "OK"
+          },
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/ContractorInvitationsData"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "account_id",
+            "in": "path",
+            "description": "Master Account ID"
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.Accounts.InvitationsController.show",
+        "description": "Returns a list of invitations sent by a specified master contractor"
+      }
+    },
+    "/workflows/packages/{package_id}/contracts": {
+      "put": {
+        "tags": [
+          "WorkflowContracts"
+        ],
+        "summary": "",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Updating #count contracts"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "package_id",
+            "in": "path",
+            "description": ""
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.Workflows.WorkflowContractsController.update_contracts",
+        "description": ""
+      }
+    },
+    "/merge": {
+      "get": {
+        "tags": [
+          "Contractors"
+        ],
+        "summary": "",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "keep_id",
+            "in": "query",
+            "description": ""
+          },
+          {
+            "type": "string",
+            "required": true,
+            "name": "merge_id",
+            "in": "query",
+            "description": ""
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.Contractors.ContractorsController.merge_contractors",
+        "description": ""
+      }
+    },
+    "/clients/{client_id}/jobvite/dispositions": {
+      "get": {
+        "tags": [
+          "Jobvite"
+        ],
+        "summary": "",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/JobviteDispositionList"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "client_id",
+            "in": "path",
+            "description": ""
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.JobviteController.get_dispositions",
+        "description": ""
+      }
+    },
+    "/clients/{client_id}/contracts/{id}/activations": {
+      "put": {
+        "tags": [
+          "Contracts"
+        ],
+        "summary": "Activates contract with client filter",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/Errors"
+            },
+            "description": "OK"
+          },
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/ActivateContract"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "client_id",
+            "in": "path",
+            "description": "Client ID"
+          },
+          {
+            "type": "string",
+            "required": true,
+            "name": "id",
+            "in": "path",
+            "description": "Contract ID or Contractor GUID"
+          },
+          {
+            "type": "boolean",
+            "required": false,
+            "name": "active",
+            "in": "query",
+            "description": "Contract Status"
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.Contractors.ContractsController.activate_with_client",
+        "description": "Activates a contract by contract_id, or activates the latest contract (by inserted_at) by contractor_guid and client_id"
+      }
+    },
+    "/contractors/{contractor_id}/sync": {
+      "get": {
+        "tags": [
+          "Contractors"
+        ],
+        "summary": "",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Syncing :contractor_id with netsuite."
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "contractor_id",
+            "in": "path",
+            "description": "Contractor ID"
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.Contractors.ContractorsController.sync",
+        "description": "Syncs contractor with NetSuite"
+      }
+    },
+    "/enrollments/{enrollment_id}/contract": {
+      "put": {
+        "tags": [
+          "Enrollments"
+        ],
+        "summary": "Updates a contracts external_id.",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/IntegrationConfiguration"
+            },
+            "description": "OK"
+          }
+        },
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "enrollment_id",
+            "in": "path",
+            "description": "enrollment_id"
+          },
+          {
+            "schema": {
+              "$ref": "#/definitions/ExternalId"
+            },
+            "required": false,
+            "name": "configuration",
+            "in": "body",
+            "description": "The configuration details"
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.EnrollmentsController.update_external_id_by_enrollment_id",
+        "description": "Updates a contracts external_id."
+      }
+    },
+    "/enrollments/{enrollment_id}": {
+      "get": {
+        "tags": [
+          "Enrollments"
+        ],
+        "summary": "",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/Errors"
+            },
+            "description": "OK"
+          },
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/WorkflowData"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "enrollment_id",
+            "in": "path",
+            "description": "Enrollment ID"
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.EnrollmentsController.get",
+        "description": ""
+      }
+    },
+    "/system_statuses/{id}": {
+      "put": {
+        "tags": [
+          "SystemStatuses"
+        ],
+        "summary": "",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/SystemStatusesData"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "id",
+            "in": "path",
+            "description": ""
+          },
+          {
+            "schema": {
+              "$ref": "#/definitions/SystemStatuses"
+            },
+            "required": true,
+            "name": "body",
+            "in": "body",
+            "description": ""
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.SystemStatuses.SystemStatusesController.edit",
+        "description": ""
+      }
+    },
+    "/contractors/{contractor_id}/contracts": {
+      "get": {
+        "tags": [
+          "Contracts"
+        ],
+        "summary": "",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/Errors"
+            },
+            "description": "OK"
+          },
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/ContractorContractsList"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "contractor_id",
+            "in": "path",
+            "description": "Contractor ID"
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.Contractors.ContractsController.show",
+        "description": ""
+      }
+    },
+    "/enrollments/{enrollment_id}/contracts": {
+      "get": {
+        "tags": [
+          "Enrollments"
+        ],
+        "summary": "Get the contract associated with an enrollment",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "400": {
+            "schema": {
+              "$ref": "#/definitions/Errors"
+            },
+            "description": "OK"
+          },
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/EnrollmentContract"
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "enrollment_id",
+            "in": "path",
+            "description": "Enrollment ID"
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.EnrollmentsController.get_contract",
+        "description": "Returns the associated contract"
+      }
+    },
+    "/integrations/systems/{system_id}/configurations/{configuration_id}": {
+      "put": {
+        "tags": [
+          "Configuration"
+        ],
+        "summary": "Updates a client configuration.",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/IntegrationConfiguration"
+            },
+            "description": "OK"
+          }
+        },
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "system_id",
+            "in": "path",
+            "description": "The system ID"
+          },
+          {
+            "type": "string",
+            "required": true,
+            "name": "configuration_id",
+            "in": "path",
+            "description": "The configuration ID"
+          },
+          {
+            "x-example": {
+              "configuration": {
+                "user_name": "Joe1@mail.com",
+                "password": "secret",
+                "icm_client_id": 555
+              }
+            },
+            "schema": {
+              "$ref": "#/definitions/IntegrationConfigurationRequest"
+            },
+            "required": false,
+            "name": "configuration",
+            "in": "body",
+            "description": "The configuration details"
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.ConfigurationController.update",
+        "description": "Updates an client configuration."
+      }
+    },
+    "/contracts/{contract_id}": {
+      "get": {
+        "tags": [
+          "Contracts"
+        ],
+        "summary": "Get a contract by ID",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/ContractRemoved"
+            },
+            "description": "OK"
+          }
+        },
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "contract_id",
+            "in": "path",
+            "description": "contract_id"
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.Contractors.ContractsController.get_contract",
+        "description": "Returns a contract based on the provied ID"
+      },
+      "delete": {
+        "tags": [
+          "Contracts"
+        ],
+        "summary": "Removes a contract",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "schema": {
+              "$ref": "#/definitions/ContractRemoved"
+            },
+            "description": "OK"
+          }
+        },
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "contract_id",
+            "in": "path",
+            "description": "contract_id"
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.Contractors.ContractsController.remove_contract",
+        "description": "Removes a contract"
+      }
+    },
+    "/workflows/packages/{package_id}/contracts/count": {
+      "get": {
+        "tags": [
+          "WorkflowContracts"
+        ],
+        "summary": "",
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "count"
+          }
+        },
+        "parameters": [
+          {
+            "type": "string",
+            "required": true,
+            "name": "package_id",
+            "in": "path",
+            "description": ""
+          }
+        ],
+        "operationId": "ApiIntegrationsWeb.Workflows.WorkflowContractsController.count_contracts",
+        "description": ""
+      }
+    }
+  },
+  "info": {
+    "version": "1.0",
+    "title": "Integrations API"
+  },
+  "host": "localhost:4000",
+  "definitions": {
+    "ContractSync": {
+      "type": "object",
+      "title": "Contract Sync",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Contract Type"
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Contract Role"
+        },
+        "enrollment_id": {
+          "type": "string",
+          "description": "ICM Enrollment ID"
+        },
+        "contractor_guid": {
+          "type": "string",
+          "description": "Contractor Guid"
+        },
+        "contract_id": {
+          "type": "string",
+          "description": "Contract ID"
+        }
+      },
+      "description": "Updates contract with provided type."
+    },
+    "AuthorizeDashboard": {
+      "type": "object",
+      "title": "Authorize Dashboards",
+      "properties": {
+        "token": {
+          "type": "string",
+          "description": "Dashboard Token"
+        },
+        "key": {
+          "type": "string",
+          "description": "Dashboard Key"
+        },
+        "dashboard_name": {
+          "type": "string",
+          "description": "Dashboard Name"
+        },
+        "dashboard_id": {
+          "type": "string",
+          "description": "Cumul.io Dashboard ID"
+        }
+      }
+    },
+    "ContractorInvitation": {
+      "type": "object",
+      "title": "ContractorInvitation",
+      "properties": {
+        "status": {
+          "type": "string",
+          "description": "Invitations status (invited/accepted)"
+        },
+        "mobile_phone": {
+          "type": "string",
+          "description": "Contractors mobile phone number"
+        },
+        "last_name": {
+          "type": "string",
+          "description": "Contractors last name"
+        },
+        "first_name": {
+          "type": "string",
+          "description": "Contractors first name"
+        },
+        "email": {
+          "type": "string",
+          "description": "Contractors email address"
+        },
+        "created_date": {
+          "type": "string",
+          "description": "Date the invitation was created"
+        }
+      }
+    },
+    "AccountMergeDataData": {
+      "type": "object",
+      "title": "AccountMergeDataData",
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/AccountMergeData"
+        }
+      }
+    },
+    "AccountContracts": {
+      "type": "object",
+      "title": "AccountContracts",
+      "properties": {
+        "master_contractor_id": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "enrollment_id": {
+          "type": "string"
+        },
+        "contractor_guid": {
+          "type": "string"
+        },
+        "contract_type": {
+          "type": "string"
+        },
+        "account_id": {
+          "type": "string"
+        }
+      }
+    },
+    "ProfileData": {
+      "type": "object",
+      "title": "ProfileData",
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/Profile"
+        }
+      }
+    },
+    "SystemStatuses": {
+      "type": "object",
+      "title": "SystemStatuses",
+      "properties": {
+        "status": {
+          "type": "string",
+          "description": ""
+        },
+        "description": {
+          "type": "string",
+          "description": ""
+        }
+      }
+    },
+    "CreateInsurancePolicy": {
+      "type": "object",
+      "title": "CreateInsurancePolicy",
+      "required": [
+        "insurance_company",
+        "coverage_amount",
+        "insurance_type"
+      ],
+      "properties": {
+        "insurance_type": {
+          "type": "string",
+          "description": ""
+        },
+        "insurance_company": {
+          "type": "string",
+          "description": ""
+        },
+        "coverage_amount": {
+          "type": "string",
+          "description": "0"
+        }
+      }
+    },
+    "DashboardFilters": {
+      "type": "object",
+      "title": "Filters"
+    },
+    "ContractorContractList": {
+      "type": "object",
+      "title": "ContractorContractList",
+      "properties": {
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ContractorContract"
+          }
+        }
+      }
+    },
+    "JobviteWorkflowList": {
+      "type": "object",
+      "title": "JobviteWorkflowList",
+      "properties": {
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/JobviteWorkflow"
+          }
+        }
+      }
+    },
+    "ClientSettingsData": {
+      "type": "object",
+      "title": "ClientSettingsData",
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/ClientSettings"
+        }
+      }
+    },
+    "ContractorInvitationsData": {
+      "type": "object",
+      "title": "ContractorInvitationsData",
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/ContractorInvitations"
+        }
+      }
+    },
+    "AccountContractsList": {
+      "type": "object",
+      "title": "AccountContractsList",
+      "properties": {
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/AccountContracts"
+          }
+        }
+      }
+    },
+    "InvitationAcceptedData": {
+      "type": "object",
+      "title": "InvitationAcceptedData",
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/InvitationAccepted"
+        }
+      }
+    },
+    "Document": {
+      "type": "object",
+      "title": "Document",
+      "properties": {
+        "is_active": {
+          "type": "string"
+        },
+        "esign_instance_id": {
+          "type": "string"
+        },
+        "is_admin_document": {
+          "type": "string"
+        },
+        "approval_notes": {
+          "type": "string"
+        },
+        "document_type": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "custom_reference": {
+          "type": "string"
+        },
+        "needs_approval_from_client": {
+          "type": "string"
+        },
+        "transaction_id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "is_required": {
+          "type": "string"
+        },
+        "template_document_id": {
+          "type": "string"
+        },
+        "approval_status_by_cms": {
+          "type": "string"
+        },
+        "next_notification_date": {
+          "type": "string"
+        },
+        "create_date": {
+          "type": "string"
+        },
+        "approval_from_cms_by_user_id": {
+          "type": "string"
+        },
+        "is_missing": {
+          "type": "string"
+        },
+        "unique_id": {
+          "type": "string"
+        },
+        "parent_document_id": {
+          "type": "string"
+        },
+        "effective_date": {
+          "type": "string"
+        },
+        "modify_date": {
+          "type": "string"
+        },
+        "approval_status_by_client": {
+          "type": "string"
+        },
+        "content_type": {
+          "type": "string"
+        },
+        "modify_by_user_id": {
+          "type": "string"
+        },
+        "user_id": {
+          "type": "string"
+        },
+        "create_by_user_id": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "approval_from_client_by_user_id": {
+          "type": "string"
+        },
+        "action_date": {
+          "type": "string"
+        },
+        "needs_approval_from_cms": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "document_type_name": {
+          "type": "string"
+        },
+        "privacy": {
+          "type": "string"
+        }
+      }
+    },
+    "SubContractorList": {
+      "type": "object",
+      "title": "SubContractorList",
+      "properties": {
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/SubContractor"
+          }
+        }
+      }
+    },
+    "JobviteWorkflowState": {
+      "type": "object",
+      "title": "JobviteWorkflowState",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "eId": {
+          "type": "string"
+        }
+      }
+    },
+    "Contractor": {
+      "type": "object",
+      "title": "Contractor",
+      "properties": {
+        "last_name": {
+          "type": "string"
+        },
+        "first_name": {
+          "type": "string"
+        },
+        "contractor_id": {
+          "type": "string"
+        },
+        "contract_type": {
+          "type": "string"
+        },
+        "business_name": {
+          "type": "string"
+        }
+      },
+      "description": "Syncs"
+    },
+    "InsurancePolicyCreated": {
+      "type": "object",
+      "title": "InsurancePolicyCreated",
+      "properties": {
+        "insurance_type": {
+          "type": "string"
+        },
+        "insurance_company": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "coverage_amount": {
+          "type": "number"
+        },
+        "account_id": {
+          "type": "string"
+        }
+      }
+    },
+    "DocumentData": {
+      "type": "object",
+      "title": "DocumentData",
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/Document"
+        }
+      }
+    },
+    "IntegrationConfigurationRequest": {
+      "type": "object",
+      "title": "Configuration",
+      "properties": {
+        "user_name": {
+          "type": "string",
+          "description": "The user name."
+        },
+        "password": {
+          "type": "string",
+          "description": "The password."
+        },
+        "icm_client_id": {
+          "type": "string",
+          "description": "The ICM client ID."
+        },
+        "base_uri": {
+          "type": "string",
+          "description": "An optional URI to override the URI of the system."
+        }
+      },
+      "description": "An client configuration."
+    },
+    "IntegrationSystem": {
+      "type": "object",
+      "title": "System",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of the system."
+        },
+        "id": {
+          "type": "string",
+          "description": "The id."
+        },
+        "friendly_name": {
+          "type": "string",
+          "description": "The friendly name of the system."
+        },
+        "base_uri": {
+          "type": "string",
+          "description": "The URI of the system."
+        }
+      },
+      "description": "An integration system"
+    },
+    "SubContractor": {
+      "type": "object",
+      "title": "SubContractor",
+      "properties": {
+        "status": {
+          "type": "string"
+        },
+        "profile_photo": {
+          "type": "string"
+        },
+        "location": {
+          "type": "string"
+        },
+        "last_accessed": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string",
+          "description": "Subcontractors Enrollment ID"
+        },
+        "contractor_name": {
+          "type": "string"
+        },
+        "contractor_guid": {
+          "type": "string"
+        },
+        "contract_id": {
+          "type": "string"
+        },
+        "business_name": {
+          "type": "string"
+        }
+      }
+    },
+    "InvitationList": {
+      "type": "object",
+      "title": "Invitation List",
+      "properties": {
+        "enrollment_id": {
+          "$ref": "#/definitions/Invitation"
+        }
+      }
+    },
+    "IntegrationConfiguration": {
+      "type": "object",
+      "title": "Configuration",
+      "properties": {
+        "user_name": {
+          "type": "string",
+          "description": "The user name."
+        },
+        "status": {
+          "type": "string",
+          "description": "The status."
+        },
+        "id": {
+          "type": "string",
+          "description": "The id."
+        },
+        "icm_client_id": {
+          "type": "string",
+          "description": "The ICM client ID."
+        }
+      },
+      "description": "An client configuration."
+    },
+    "ContractorContractData": {
+      "type": "object",
+      "title": "ContractorContractData",
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/ContractorContract"
+        }
+      }
+    },
+    "EnrollmentNegotiationList": {
+      "type": "object",
+      "title": "EnrollmentNegotiationList",
+      "properties": {
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/EnrollmentNegotiation"
+          }
+        }
+      }
+    },
+    "EnrollmentContract": {
+      "type": "object",
+      "title": "EnrollmentContract",
+      "properties": {
+        "master_contractor_id": {
+          "type": "string"
+        },
+        "master_contract_id": {
+          "type": "string"
+        },
+        "location_name": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "enrollment_id": {
+          "type": "string"
+        },
+        "contractor_guid": {
+          "type": "string"
+        },
+        "contract_type": {
+          "type": "string"
+        },
+        "account_id": {
+          "type": "string"
+        }
+      }
+    },
+    "AuthorizeDashboardBody": {
+      "type": "object",
+      "title": "Authorize Dashboard Body",
+      "properties": {
+        "user_id": {
+          "type": "string",
+          "description": "ICM User ID"
+        },
+        "filters": {
+          "description": "Dashboard query filters",
+          "$ref": "#/definitions/DashboardFilters"
+        },
+        "dashboard_name": {
+          "type": "string",
+          "description": "Dashboard Name (ex. enrollment/settlement)"
+        }
+      }
+    },
+    "Enrollment": {
+      "type": "object",
+      "title": "Enrollment",
+      "properties": {
+        "mobile_phone": {
+          "type": "string"
+        },
+        "last_name": {
+          "type": "string"
+        },
+        "first_name": {
+          "type": "string"
+        },
+        "enrollment_id": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "client_name": {
+          "type": "string"
+        }
+      }
+    },
+    "AccountMerge": {
+      "type": "object",
+      "title": "AccountMerge",
+      "properties": {
+        "update_count": {
+          "type": "integer"
+        },
+        "original_account_id": {
+          "type": "string"
+        },
+        "new_account_id": {
+          "type": "string"
+        }
+      }
+    },
+    "AssociateWorkflowVideo": {
+      "type": "object",
+      "title": "AssociateWorkflowVideo",
+      "required": [
+        "url",
+        "title"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "description": ""
+        },
+        "title": {
+          "type": "string",
+          "description": ""
+        },
+        "required": {
+          "type": "boolean",
+          "description": ""
+        }
+      }
+    },
+    "CreateDashboard": {
+      "type": "object",
+      "title": "Create Dashboards",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Query override used for filtering, end with '?' to populate variables"
+        },
+        "dataset_id": {
+          "type": "string",
+          "description": "ID of dataset used to render dashboard"
+        },
+        "data_source": {
+          "type": "string",
+          "description": "Datasource used to determine the ID's to use when filtering queries (icm or settlement)"
+        },
+        "dashboard_name": {
+          "type": "string",
+          "description": "Name of the dashboard"
+        },
+        "dashboard_id": {
+          "type": "string",
+          "description": "Cumul.io dashboard ID"
+        },
+        "account_id": {
+          "type": "string",
+          "description": "Cumul.io account ID that is linked to dataset integration"
+        }
+      }
+    },
+    "ContractorContractsList": {
+      "type": "object",
+      "title": "ContractorContractsList",
+      "properties": {
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ContractorContracts"
+          }
+        }
+      }
+    },
+    "GetContract": {
+      "type": "object",
+      "title": "GetContract",
+      "properties": {
+        "master_contractor_id": {
+          "type": "string"
+        },
+        "master_contract_id": {
+          "type": "string"
+        },
+        "location_name": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "enrollment_id": {
+          "type": "string"
+        },
+        "contractor_guid": {
+          "type": "string"
+        },
+        "contract_type": {
+          "type": "string"
+        },
+        "account_id": {
+          "type": "string"
+        }
+      }
+    },
+    "AccountCreatedData": {
+      "type": "object",
+      "title": "AccountCreatedData",
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/AccountCreated"
+        }
+      }
+    },
+    "OptimusToken": {
+      "type": "object",
+      "properties": {
+        "token": {
+          "type": "string",
+          "description": "The optimus token"
+        }
+      }
+    },
+    "ClientSettings": {
+      "type": "object",
+      "title": "ClientSettings",
+      "properties": {
+        "settings": {
+          "type": "string",
+          "description": ""
+        },
+        "client_id": {
+          "type": "string",
+          "description": ""
+        }
+      }
+    },
+    "DocumentList": {
+      "type": "object",
+      "title": "DocumentList",
+      "properties": {
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Document"
+          }
+        }
+      }
+    },
+    "EmptyData": {
+      "type": "object",
+      "title": "EmptyData",
+      "properties": {
+        "place_holder": {
+          "type": "string"
+        }
+      }
+    },
+    "IcmUserToken": {
+      "type": "object",
+      "title": "IcmUserToken",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "icm_user_id": {
+          "type": "string"
+        }
+      }
+    },
+    "MasterEnrollmentPackageListData": {
+      "type": "object",
+      "title": "MasterEnrollmentPackageListData",
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/MasterEnrollmentPackageList"
+        }
+      }
+    },
+    "InvitationAccepted": {
+      "type": "object",
+      "title": "InvitationAccepted",
+      "properties": {
+        "user_id": {
+          "type": "string"
+        },
+        "invitation_id": {
+          "type": "string"
+        },
+        "enrollment_id": {
+          "type": "string"
+        },
+        "client_id": {
+          "type": "string"
+        }
+      }
+    },
+    "MasterEnrollmentPackageList": {
+      "type": "object",
+      "title": "List of MasterEnrollmentPackages",
+      "properties": {
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/MasterEnrollmentPackage"
+          },
+          "description": "List of master enrollment packages"
+        }
+      }
+    },
+    "EnrollmentNegotiation": {
+      "type": "object",
+      "title": "EnrollmentNegotiation",
+      "properties": {
+        "value": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    },
+    "EnrollmentList": {
+      "type": "object",
+      "title": "EnrollmentList",
+      "properties": {
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Enrollment"
+          }
+        }
+      }
+    },
+    "WorkflowVideoList": {
+      "type": "object",
+      "title": "WorkflowVideoList",
+      "properties": {
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/WorkflowVideo"
+          }
+        }
+      }
+    },
+    "EnrollmentIds": {
+      "type": "object",
+      "title": "",
+      "properties": {
+        "enrollment_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "List of enrollment ID's"
+        }
+      }
+    },
+    "CreateAccount": {
+      "type": "object",
+      "title": "CreateAccount",
+      "properties": {
+        "password": {
+          "type": "string",
+          "description": ""
+        },
+        "mobile_phone": {
+          "type": "string",
+          "description": ""
+        },
+        "last_name": {
+          "type": "string",
+          "description": ""
+        },
+        "first_name": {
+          "type": "string",
+          "description": ""
+        },
+        "email": {
+          "type": "string",
+          "description": ""
+        }
+      }
+    },
+    "EnrollmentNegotiationStatus": {
+      "type": "object",
+      "title": "EnrollmentNegotiationStatus",
+      "properties": {
+        "user_id": {
+          "type": "string"
+        },
+        "negotiation_status": {
+          "type": "string"
+        },
+        "location": {
+          "type": "string"
+        },
+        "last_name": {
+          "type": "string"
+        },
+        "first_name": {
+          "type": "string"
+        },
+        "enrollment_id": {
+          "type": "string"
+        }
+      }
+    },
+    "JobviteDisposition": {
+      "type": "object",
+      "title": "JobviteDisposition",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "eId": {
+          "type": "string"
+        }
+      }
+    },
+    "ExtraConfiguration": {
+      "type": "object",
+      "title": "ExtraConfiguration",
+      "properties": {
+        "example_property": {
+          "type": "string",
+          "description": "You may supply any property you wish"
+        }
+      }
+    },
+    "WorkflowDataData": {
+      "type": "object",
+      "title": "WorkflowDataData",
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/WorkflowData"
+        }
+      }
+    },
+    "ContractRemoved": {
+      "type": "object",
+      "title": "ContractRemoved",
+      "properties": {
+        "contract_id": {
+          "type": "string"
+        }
+      }
+    },
+    "ExternalId": {
+      "type": "object",
+      "title": "ExternalId",
+      "required": [
+        "external_id",
+        "client_id"
+      ],
+      "properties": {
+        "external_id": {
+          "type": "string",
+          "description": "External ID"
+        },
+        "client_id": {
+          "type": "string",
+          "description": "ICM Client ID"
+        }
+      }
+    },
+    "CreateDashboardData": {
+      "type": "object",
+      "title": "CreateDashboardData",
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/CreateDashboard"
+        }
+      }
+    },
+    "IntegrationSystemConfiguration": {
+      "type": "object",
+      "properties": {
+        "user_name": {
+          "type": "string",
+          "description": "The user name."
+        },
+        "password": {
+          "type": "string",
+          "description": "The password."
+        },
+        "id": {
+          "type": "string",
+          "description": "The id."
+        },
+        "base_uri": {
+          "type": "string",
+          "description": "The URI of the system."
+        }
+      }
+    },
+    "AuthorizeDashboardData": {
+      "type": "object",
+      "title": "AuthorizeDashboardData",
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/AuthorizeDashboard"
+        }
+      }
+    },
+    "AccountCreated": {
+      "type": "object",
+      "title": "AccountCreated",
+      "properties": {
+        "password": {
+          "type": "string"
+        },
+        "mobile_phone": {
+          "type": "string"
+        },
+        "last_name": {
+          "type": "string"
+        },
+        "first_name": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "account_id": {
+          "type": "string"
+        }
+      }
+    },
+    "EmptyDataData": {
+      "type": "object",
+      "title": "EmptyDataData",
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/EmptyData"
+        }
+      }
+    },
+    "UpdateClientContractData": {
+      "type": "object",
+      "title": "UpdateClientContractData",
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/UpdateClientContract"
+        }
+      }
+    },
+    "UpdateProfile": {
+      "type": "object",
+      "title": "UpdateProfile",
+      "required": [
+        "date_of_birth",
+        "mailing_zip",
+        "mailing_state",
+        "mailing_city",
+        "mailing_address_1",
+        "gender",
+        "email",
+        "last_name",
+        "first_name"
+      ],
+      "properties": {
+        "mobile_phone": {
+          "type": "string",
+          "description": ""
+        },
+        "middle_name": {
+          "type": "string",
+          "description": ""
+        },
+        "mailing_zip": {
+          "type": "string",
+          "description": ""
+        },
+        "mailing_state": {
+          "type": "string",
+          "description": ""
+        },
+        "mailing_county": {
+          "type": "string",
+          "description": ""
+        },
+        "mailing_city": {
+          "type": "string",
+          "description": ""
+        },
+        "mailing_address_2": {
+          "type": "string",
+          "description": ""
+        },
+        "mailing_address_1": {
+          "type": "string",
+          "description": ""
+        },
+        "last_name": {
+          "type": "string",
+          "description": ""
+        },
+        "gender": {
+          "type": "string",
+          "description": ""
+        },
+        "first_name": {
+          "type": "string",
+          "description": ""
+        },
+        "email": {
+          "type": "string",
+          "description": ""
+        },
+        "date_of_birth": {
+          "type": "string",
+          "description": ""
+        }
+      }
+    },
+    "EnrollmentCreatedEvent": {
+      "type": "object",
+      "title": "EnrollmentCreatedEvent",
+      "properties": {
+        "user_id": {
+          "type": "string"
+        },
+        "individual_data": {
+          "$ref": "#/definitions/IndividualEnrollmentData"
+        },
+        "event_type": {
+          "type": "string"
+        },
+        "enrollment_identity": {
+          "type": "string"
+        },
+        "enrollment_id": {
+          "type": "string"
+        },
+        "activation_code": {
+          "type": "string"
+        }
+      }
+    },
+    "JobviteDispositionList": {
+      "type": "object",
+      "title": "JobviteDispositionList",
+      "properties": {
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/JobviteDisposition"
+          }
+        }
+      }
+    },
+    "Errors": {
+      "type": "object",
+      "title": "Errors",
+      "properties": {
+        "errors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "EnrollmentVideo": {
+      "type": "object",
+      "title": "WorkflowVideo",
+      "properties": {
+        "watched": {
+          "type": "boolean",
+          "description": ""
+        },
+        "video_id": {
+          "type": "string",
+          "description": ""
+        },
+        "url": {
+          "type": "string",
+          "description": ""
+        },
+        "title": {
+          "type": "string",
+          "description": ""
+        },
+        "required": {
+          "type": "boolean",
+          "description": ""
+        },
+        "enrollment_id": {
+          "type": "string",
+          "description": ""
+        }
+      }
+    },
+    "InvitationCreatedData": {
+      "type": "object",
+      "title": "InvitationCreatedData",
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/InvitationCreated"
+        }
+      }
+    },
+    "MasterContractList": {
+      "type": "object",
+      "title": "MasterContractList",
+      "properties": {
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/MasterContract"
+          }
+        }
+      }
+    },
+    "MasterEnrollmentPackage": {
+      "type": "object",
+      "title": "MasterEnrollmentPackage",
+      "properties": {
+        "tax_type": {
+          "type": "string",
+          "description": "Type of tax associated with the package"
+        },
+        "package_id": {
+          "type": "string",
+          "description": "UUID of the package"
+        },
+        "location_id": {
+          "type": "string",
+          "description": "External ID of the client location"
+        },
+        "invite_restriction_by_tax_type": {
+          "type": "boolean",
+          "description": "If invite is restricted by tax type"
+        },
+        "client_id": {
+          "type": "string",
+          "description": "External ID of the client"
+        },
+        "client_guid": {
+          "type": "string",
+          "description": "UUID of the client"
+        },
+        "allow_invites_w2": {
+          "type": "boolean",
+          "description": "Whether W2 invites are allowed"
+        },
+        "allow_invites_to_all_subcontractor_packages": {
+          "type": "boolean",
+          "description": "If invites are allowed to all subcontractor packages"
+        },
+        "allow_invites_1099": {
+          "type": "boolean",
+          "description": "Whether 1099 invites are allowed"
+        }
+      }
+    },
+    "CreateEnrollment": {
+      "type": "object",
+      "title": "CreateEnrollment",
+      "properties": {
+        "user_id": {
+          "type": "string"
+        },
+        "tax_id": {
+          "type": "string"
+        },
+        "sex": {
+          "type": "string"
+        },
+        "name_on_drivers_license": {
+          "type": "string"
+        },
+        "mobile_phone": {
+          "type": "string"
+        },
+        "middle_name": {
+          "type": "string"
+        },
+        "last_name": {
+          "type": "string"
+        },
+        "first_name": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "drivers_license_state": {
+          "type": "string"
+        },
+        "drivers_license_number": {
+          "type": "string"
+        },
+        "drivers_license_expiration_date": {
+          "type": "string"
+        },
+        "drivers_license_endorsements": {
+          "type": "string"
+        },
+        "drivers_license_class": {
+          "type": "string"
+        },
+        "date_of_birth": {
+          "type": "string"
+        },
+        "conversation_id": {
+          "type": "string"
+        },
+        "address_zip": {
+          "type": "string"
+        },
+        "address_state": {
+          "type": "string"
+        },
+        "address_number": {
+          "type": "string"
+        },
+        "address_line2": {
+          "type": "string"
+        },
+        "address_line1": {
+          "type": "string"
+        },
+        "address_county": {
+          "type": "string"
+        },
+        "address_country": {
+          "type": "string"
+        },
+        "address_city": {
+          "type": "string"
+        },
+        "activation_code": {
+          "type": "string"
+        }
+      }
+    },
+    "UpdateClientContract": {
+      "type": "object",
+      "title": "UpdateClientContract",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Contract Type"
+        },
+        "status": {
+          "type": "string",
+          "description": "Contract status can be ACTIVE/INACTIVE]"
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Contract Roles"
+        },
+        "enrollment_id": {
+          "type": "string",
+          "description": "Enrollment Instance Id"
+        }
+      }
+    },
+    "EnrollmentVideoStats": {
+      "type": "object",
+      "title": "EnrollmentVideoStats",
+      "properties": {
+        "watched_required_video_count": {
+          "type": "integer",
+          "description": ""
+        },
+        "required_video_count": {
+          "type": "integer",
+          "description": ""
+        },
+        "enrollment_id": {
+          "type": "string",
+          "description": ""
+        }
+      }
+    },
+    "Empty": {
+      "type": "object",
+      "title": "Empty"
+    },
+    "ContractorInvitationList": {
+      "type": "object",
+      "title": "ContractorInvitationList",
+      "properties": {
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ContractorInvitation"
+          }
+        }
+      }
+    },
+    "ContractorInvitations": {
+      "type": "object",
+      "title": "ContractorInvitations",
+      "properties": {
+        "status": {
+          "type": "string",
+          "description": "Invitations status (invited/accepted)"
+        },
+        "mobile_phone": {
+          "type": "string",
+          "description": "Contractors mobile phone number"
+        },
+        "master_contractor_id": {
+          "type": "string",
+          "description": "Master contractor ID from associated contract"
+        },
+        "last_name": {
+          "type": "string",
+          "description": "Contractors last name"
+        },
+        "invitation_id": {
+          "type": "string",
+          "description": "Invitation ID"
+        },
+        "first_name": {
+          "type": "string",
+          "description": "Contractors first name"
+        },
+        "email": {
+          "type": "string",
+          "description": "Contractors email address"
+        },
+        "created_date": {
+          "type": "string",
+          "description": "Date the invitation was created"
+        },
+        "client_id": {
+          "type": "string",
+          "description": "Client ID from associated contract"
+        }
+      }
+    },
+    "WorkflowVideoDisassociated": {
+      "type": "object",
+      "title": "WorkflowVideoDisassociated",
+      "required": [
+        "video_id",
+        "workflow_id"
+      ],
+      "properties": {
+        "workflow_id": {
+          "type": "string",
+          "description": ""
+        },
+        "video_id": {
+          "type": "string",
+          "description": ""
+        }
+      }
+    },
+    "InvitationCreated": {
+      "type": "object",
+      "title": "InvitationCreated",
+      "properties": {
+        "user_id": {
+          "type": "string",
+          "description": "New user's ID"
+        },
+        "source": {
+          "type": "string",
+          "description": "Source of inivitation"
+        },
+        "mobile_phone": {
+          "type": "string",
+          "description": "Mobile phone"
+        },
+        "master_account_id": {
+          "type": "string",
+          "description": "Master Account Id for the user who created the invitation"
+        },
+        "last_name": {
+          "type": "string",
+          "description": "Last name"
+        },
+        "invitation_url": {
+          "type": "string",
+          "description": "One time use invitation url"
+        },
+        "invitation_id": {
+          "type": "string",
+          "description": "Invitation ID"
+        },
+        "individual_data": {
+          "$ref": "#/definitions/IndividualEnrollmentData"
+        },
+        "from_contractor_id": {
+          "type": "string",
+          "description": "ID of contractor who created the invitation"
+        },
+        "first_name": {
+          "type": "string",
+          "description": "First name"
+        },
+        "external_id": {
+          "type": "string",
+          "description": "External systems client ID"
+        },
+        "event_type": {
+          "type": "string",
+          "description": "Log of the event type that was used"
+        },
+        "enrollment_id": {
+          "type": "string",
+          "description": "Enrollment ID"
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address"
+        },
+        "client_id": {
+          "type": "string",
+          "description": "ICM client ID"
+        },
+        "activation_code": {
+          "type": "string",
+          "description": "Activation code"
+        }
+      }
+    },
+    "Invitation": {
+      "type": "object",
+      "title": "Invitation",
+      "properties": {
+        "status": {
+          "type": "string",
+          "description": "Status of the enrollment (Pending/Active)"
+        },
+        "master_account_id": {
+          "type": "string",
+          "description": "User account ID of the contractor who initiated the invitation"
+        },
+        "invitation_id": {
+          "type": "string",
+          "description": "ID associated with the invitation"
+        },
+        "from_contractor_id": {
+          "type": "string",
+          "description": "ID of the contractor who the invitation originated from"
+        },
+        "enrollment_id": {
+          "type": "string",
+          "description": "Enrollment ID"
+        },
+        "activation_code": {
+          "type": "string",
+          "description": "Activation code for the enrollment"
+        },
+        "account_id": {
+          "type": "string",
+          "description": "Account ID of the newly invitated contractor"
+        }
+      }
+    },
+    "IndividualEnrollmentData": {
+      "type": "object",
+      "title": "IndividualEnrollmentData",
+      "properties": {
+        "user_id": {
+          "type": "string"
+        },
+        "tax_id": {
+          "type": "string"
+        },
+        "sex": {
+          "type": "string"
+        },
+        "name_on_drivers_license": {
+          "type": "string"
+        },
+        "mobile_phone": {
+          "type": "string"
+        },
+        "middle_name": {
+          "type": "string"
+        },
+        "last_name": {
+          "type": "string"
+        },
+        "first_name": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "drivers_license_state": {
+          "type": "string"
+        },
+        "drivers_license_number": {
+          "type": "string"
+        },
+        "drivers_license_expiration_date": {
+          "type": "string"
+        },
+        "drivers_license_endorsements": {
+          "type": "string"
+        },
+        "drivers_license_class": {
+          "type": "string"
+        },
+        "date_of_birth": {
+          "type": "string"
+        },
+        "address_zip": {
+          "type": "string"
+        },
+        "address_state": {
+          "type": "string"
+        },
+        "address_number": {
+          "type": "string"
+        },
+        "address_line2": {
+          "type": "string"
+        },
+        "address_line1": {
+          "type": "string"
+        },
+        "address_county": {
+          "type": "string"
+        },
+        "address_country": {
+          "type": "string"
+        },
+        "address_city": {
+          "type": "string"
+        },
+        "activation_code": {
+          "type": "string"
+        }
+      }
+    },
+    "WorkflowVideoData": {
+      "type": "object",
+      "title": "WorkflowVideoData",
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/WorkflowVideo"
+        }
+      }
+    },
+    "WorkflowVideo": {
+      "type": "object",
+      "title": "WorkflowVideo",
+      "required": [
+        "url",
+        "title",
+        "video_id",
+        "workflow_id"
+      ],
+      "properties": {
+        "workflow_id": {
+          "type": "string",
+          "description": ""
+        },
+        "video_id": {
+          "type": "string",
+          "description": ""
+        },
+        "url": {
+          "type": "string",
+          "description": ""
+        },
+        "title": {
+          "type": "string",
+          "description": ""
+        },
+        "required": {
+          "type": "boolean",
+          "description": ""
+        }
+      }
+    },
+    "ContractorContract": {
+      "type": "object",
+      "title": "ContractorContract",
+      "required": [
+        "account_id",
+        "contractor_guid"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Contract Type"
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Contract Roles"
+        },
+        "master_contract_id": {
+          "type": "string",
+          "description": "ID from the master contractor"
+        },
+        "enrollment_id": {
+          "type": "string",
+          "description": "Enrollment ID"
+        },
+        "contractor_guid": {
+          "type": "string",
+          "description": ""
+        },
+        "contract_id": {
+          "type": "string",
+          "description": "Contract ID"
+        },
+        "account_id": {
+          "type": "string",
+          "description": "Contractors Account ID"
+        }
+      }
+    },
+    "CreateInvitation": {
+      "type": "object",
+      "title": "CreateInvitation",
+      "required": [
+        "activation_code",
+        "last_name",
+        "first_name"
+      ],
+      "properties": {
+        "send_notification": {
+          "type": "boolean",
+          "description": "Send invitation notification to the user. If false an invitation url will be included in the response",
+          "default": true
+        },
+        "mobile_phone": {
+          "type": "string",
+          "description": "Mobile Phone (If not provided 'email' must be used)"
+        },
+        "master_account_id": {
+          "type": "string",
+          "description": "Master Account Id for the user who created the invitation"
+        },
+        "last_name": {
+          "type": "string",
+          "description": "Last Name"
+        },
+        "individual_data": {
+          "description": "Enrollment Data",
+          "$ref": "#/definitions/IndividualData"
+        },
+        "from_contractor_id": {
+          "type": "string",
+          "description": "ID of the contractor who created the invitation"
+        },
+        "first_name": {
+          "type": "string",
+          "description": "First Name"
+        },
+        "external_id": {
+          "type": "string",
+          "description": "External ID"
+        },
+        "email": {
+          "type": "string",
+          "description": "Email (If not provided 'mobile_phone' must be used)"
+        },
+        "activation_code": {
+          "type": "string",
+          "description": "Activation Code"
+        }
+      }
+    },
+    "Profile": {
+      "type": "object",
+      "title": "Profile",
+      "properties": {
+        "profile_id": {
+          "type": "string"
+        },
+        "mobile_phone": {
+          "type": "string"
+        },
+        "middle_name": {
+          "type": "string"
+        },
+        "mailing_zip": {
+          "type": "string"
+        },
+        "mailing_state": {
+          "type": "string"
+        },
+        "mailing_city": {
+          "type": "string"
+        },
+        "mailing_address_2": {
+          "type": "string"
+        },
+        "mailing_address_1": {
+          "type": "string"
+        },
+        "last_name": {
+          "type": "string"
+        },
+        "gender": {
+          "type": "string"
+        },
+        "first_name": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "date_of_birth": {
+          "type": "string"
+        }
+      }
+    },
+    "EnrollmentVideoStatsList": {
+      "type": "object",
+      "title": "EnrollmentVideoStatsList",
+      "properties": {
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/EnrollmentVideoStats"
+          }
+        }
+      }
+    },
+    "ContractorData": {
+      "type": "object",
+      "title": "ContractorData",
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/Contractor"
+        }
+      }
+    },
+    "IndividualData": {
+      "type": "object",
+      "title": "IndividualData",
+      "properties": {
+        "tax_id": {
+          "type": "string",
+          "description": "Tax ID"
+        },
+        "sex": {
+          "type": "string",
+          "description": "Sex"
+        },
+        "name_on_drivers_license": {
+          "type": "string",
+          "description": "Name on Drivers License"
+        },
+        "insurance_zone": {
+          "type": "string",
+          "description": "Insurance Zone"
+        },
+        "drivers_license_state": {
+          "type": "string",
+          "description": "Drivers License State"
+        },
+        "drivers_license_number": {
+          "type": "string",
+          "description": "Drivers License Number"
+        },
+        "drivers_license_expiration_date": {
+          "type": "string",
+          "description": "Drivers License Expiration Date"
+        },
+        "drivers_license_endorsements": {
+          "type": "string",
+          "description": "Drivers License Endorsements"
+        },
+        "drivers_license_class": {
+          "type": "string",
+          "description": "Drivers License Class"
+        },
+        "date_of_birth": {
+          "type": "string",
+          "description": "Date of Birth"
+        },
+        "address_zip": {
+          "type": "string",
+          "description": "Address Zip Code"
+        },
+        "address_state": {
+          "type": "string",
+          "description": "Address State"
+        },
+        "address_line2": {
+          "type": "string",
+          "description": "Address 2"
+        },
+        "address_line1": {
+          "type": "string",
+          "description": "Address 1"
+        },
+        "address_county": {
+          "type": "string",
+          "description": "Address County"
+        },
+        "address_country": {
+          "type": "string",
+          "description": "Address Country"
+        },
+        "address_city": {
+          "type": "string",
+          "description": "City"
+        }
+      }
+    },
+    "ActivateContract": {
+      "type": "object",
+      "title": "ActivateContract",
+      "properties": {
+        "status": {
+          "type": "string"
+        },
+        "contractor_guid": {
+          "type": "string"
+        },
+        "contract_id": {
+          "type": "string"
+        }
+      }
+    },
+    "ContractorContracts": {
+      "type": "object",
+      "title": "ContractorContracts",
+      "properties": {
+        "master_contractor_id": {
+          "type": "string"
+        },
+        "location_name": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "enrollment_id": {
+          "type": "string"
+        },
+        "contractor_guid": {
+          "type": "string"
+        },
+        "contract_type": {
+          "type": "string"
+        },
+        "account_id": {
+          "type": "string"
+        }
+      }
+    },
+    "EnrollmentCreatedEventData": {
+      "type": "object",
+      "title": "EnrollmentCreatedEventData",
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/EnrollmentCreatedEvent"
+        }
+      }
+    },
+    "EnrollmentVideoList": {
+      "type": "object",
+      "title": "EnrollmentVideoList",
+      "properties": {
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/EnrollmentVideo"
+          }
+        }
+      }
+    },
+    "MergeContractors": {
+      "type": "object",
+      "title": "MergeContractors",
+      "required": [
+        "merge_id",
+        "keep_id"
+      ],
+      "properties": {
+        "merge_id": {
+          "type": "string",
+          "description": "IcmId of user to be merged"
+        },
+        "keep_id": {
+          "type": "string",
+          "description": "IcmId of user to merge into"
+        }
+      }
+    },
+    "WorkflowVideoDisassociatedData": {
+      "type": "object",
+      "title": "WorkflowVideoDisassociatedData",
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/WorkflowVideoDisassociated"
+        }
+      }
+    },
+    "EnrollmentNegotiationStatusList": {
+      "type": "object",
+      "title": "EnrollmentNegotiationStatusList",
+      "properties": {
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/EnrollmentNegotiationStatus"
+          }
+        }
+      }
+    },
+    "WorkflowData": {
+      "type": "object",
+      "title": "WorkflowData",
+      "properties": {
+        "user_id": {
+          "type": "string"
+        },
+        "package_name": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "enrollment_data": {
+          "$ref": "#/definitions/IndividualEnrollmentData"
+        },
+        "activate_code": {
+          "type": "string"
+        }
+      }
+    },
+    "DeactivateContractorContracts": {
+      "type": "object",
+      "title": "DeactivateContractorContracts",
+      "properties": {
+        "status": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "contractor_guid": {
+          "type": "string"
+        },
+        "contract_id": {
+          "type": "string"
+        }
+      }
+    },
+    "AccountMergeData": {
+      "type": "object",
+      "title": "AccountMergeData",
+      "properties": {
+        "original_account_id": {
+          "type": "string"
+        },
+        "new_account_id": {
+          "type": "string"
+        }
+      }
+    },
+    "JobviteWorkflow": {
+      "type": "object",
+      "title": "JobviteWorkflow",
+      "properties": {
+        "states": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/JobviteWorkflowState"
+          }
+        },
+        "name": {
+          "type": "string"
+        },
+        "eId": {
+          "type": "string"
+        }
+      }
+    },
+    "MasterContract": {
+      "type": "object",
+      "title": "MasterContractList",
+      "properties": {
+        "master_status": {
+          "type": "string",
+          "description": "Master contract status e.g. pending,active"
+        },
+        "master_account_id": {
+          "type": "string",
+          "description": "Master account UUID"
+        },
+        "enrollment_id": {
+          "type": "string",
+          "description": "Enrollment UUID"
+        }
+      }
+    },
+    "MasterEnrollmentPackageData": {
+      "type": "object",
+      "title": "MasterEnrollmentPackageData",
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/MasterEnrollmentPackage"
+        }
+      }
+    },
+    "SystemStatusesData": {
+      "type": "object",
+      "title": "SystemStatusesData",
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/SystemStatuses"
+        }
+      }
+    }
+  }
+}

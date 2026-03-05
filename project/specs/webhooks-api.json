@@ -1,0 +1,261 @@
+{
+  "definitions": {
+    "Errors": {
+      "properties": {
+        "errors": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "title": "Errors",
+      "type": "object"
+    },
+    "WebhookPayload": {
+      "properties": {
+        "events": {
+          "description": "Events bound to hook",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "url": {
+          "description": "URL",
+          "type": "string"
+        }
+      },
+      "title": "Webhook Payload",
+      "type": "object"
+    },
+    "WebhookPayloadData": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/WebhookPayload"
+        }
+      },
+      "title": "WebhookPayloadData",
+      "type": "object"
+    },
+    "WebhookResponse": {
+      "properties": {
+        "client_id": {
+          "description": "Client ID",
+          "type": "string"
+        },
+        "events": {
+          "description": "Events bound to hook",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "id": {
+          "description": "Webhook ID",
+          "type": "string"
+        },
+        "url": {
+          "description": "URL",
+          "type": "string"
+        }
+      },
+      "title": "Webhook Response",
+      "type": "object"
+    },
+    "WebhookResponseData": {
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/WebhookResponse"
+        }
+      },
+      "title": "WebhookResponseData",
+      "type": "object"
+    }
+  },
+  "host": "localhost:4000",
+  "info": {
+    "title": "Webhooks API",
+    "version": "1.0"
+  },
+  "paths": {
+    "/clients/{client_id}/webhooks": {
+      "get": {
+        "description": "",
+        "operationId": "WebhooksWeb.HookController.index",
+        "parameters": [
+          {
+            "description": "Client ID",
+            "in": "path",
+            "name": "client_id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/WebhookResponseData"
+            }
+          },
+          "400": {
+            "description": "Client Error"
+          }
+        },
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "summary": "",
+        "tags": [
+          "Hook"
+        ]
+      },
+      "post": {
+        "description": "",
+        "operationId": "WebhooksWeb.HookController.create",
+        "parameters": [
+          {
+            "description": "Client ID",
+            "in": "path",
+            "name": "client_id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "",
+            "in": "body",
+            "name": "payload",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/WebhookPayload"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/WebhookResponseData"
+            }
+          },
+          "400": {
+            "description": "Client Error"
+          }
+        },
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "summary": "",
+        "tags": [
+          "Hook"
+        ]
+      }
+    },
+    "/clients/{client_id}/webhooks/{id}": {
+      "delete": {
+        "description": "",
+        "operationId": "WebhooksWeb.HookController.delete",
+        "parameters": [
+          {
+            "description": "Client ID",
+            "in": "path",
+            "name": "client_id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Webhook ID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Client Error"
+          }
+        },
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "summary": "",
+        "tags": [
+          "Hook"
+        ]
+      },
+      "put": {
+        "description": "",
+        "operationId": "WebhooksWeb.HookController.update",
+        "parameters": [
+          {
+            "description": "Client ID",
+            "in": "path",
+            "name": "client_id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Webhook ID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "",
+            "in": "body",
+            "name": "payload",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/WebhookPayload"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/WebhookResponseData"
+            }
+          },
+          "400": {
+            "description": "Client Error"
+          }
+        },
+        "security": [
+          {
+            "cognito_authorizer": [
+              "https://api.oforce.com/api",
+              "https://api.oforce.com/internal-api"
+            ]
+          }
+        ],
+        "summary": "",
+        "tags": [
+          "Hook"
+        ]
+      }
+    }
+  },
+  "swagger": "2.0"
+}
