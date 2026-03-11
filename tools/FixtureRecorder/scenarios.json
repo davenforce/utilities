@@ -1,0 +1,16 @@
+{
+  "scenarios": [
+    {
+      "scenarioId": "yzer_phones_01",
+      "name": "Get phones for active Yzer contractor",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "client": "Yzer",
+      "contractorGuid": "1E68A06E-9ED0-47CA-1C1C-08DE6A984754",
+      "contractorName": "WILLIAM ESPINEL MOJICS",
+      "queryParams": {},
+      "expectedStatus": 200,
+      "tags": ["phones", "active", "yzer"],
+      "priority": "high"
+    }
+  ]
+}

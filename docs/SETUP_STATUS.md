@@ -311,7 +311,12 @@ Run `/prime` in source repositories to generate expert skills.
 ## Resources & References
 
 ### Documentation
+- **⚠️ MIGRATION_APPROACH.md**: **CRITICAL** - PARTY schema only, no legacy queries
+- **⭐ CONTRACTORS_API_PARTY_FIELD_MAP.md**: **PRACTICAL** - Quick reference for where each REST API field lives in PARTY schema
 - **MIGRATION_STRATEGY.md**: Complete migration plan with phases
+- **MIGRATION_SCOPE.md**: In/out of scope definition (settlements OUT)
+- **MIGRATION_DECISIONS_NEEDED.md**: Comprehensive decision checklist (16 categories)
+- **CONTRACTORS_API_FIELD_MAPPING.md**: Detailed field mapping with ETL context (reference)
 - **ENDPOINT_ANALYSIS.md**: Traffic analysis and prioritization
 - **LOCAL_DEVELOPMENT.md**: Docker environment setup
 - **project/specs/README.md**: OpenAPI spec status and usage
@@ -319,6 +324,9 @@ Run `/prime` in source repositories to generate expert skills.
 ### Data
 - **project/resources/api_endpoint_usage.csv**: Production usage data
 - **project/resources/powerbi_reports_by_client.csv**: Client dependencies
+- **project/resources/extraction_patterns_guide 1.md**: ICM/ICP to PARTY transformation patterns
+- **project/resources/DEV-Data_Model_Explanation.md**: 17-table PARTY schema design philosophy
+- **project/resources/portal_integration_guide.md**: Legacy bridge patterns (party_external_id)
 - **project/specs/*.json**: OpenAPI specifications for all APIs
 
 ### Environment
@@ -363,18 +371,35 @@ Run `/prime` in source repositories to generate expert skills.
 - ✅ All OpenAPI specs collected
 - ✅ Migration strategy updated (UAT-based)
 - ✅ Target identified: OforceMacroServices (GraphQL API)
-- ✅ Architecture understood: PARTY schema + TBLICS bridge
+- ✅ Architecture understood: PARTY schema (NO legacy queries)
 - ✅ **SCOPE DEFINED:** Contractors API only (settlements OUT OF SCOPE)
-- ⏸️ Waiting for UAT access + field mapping document
+- ✅ **FIELD MAPPING COMPLETE:** Confirmed structure from actual OMS codebase
+- ✅ **OMS CODEBASE EXPLORED:** Entity definitions, party_relationship patterns confirmed
+- ✅ **DATA TEAM FEEDBACK:** Rollup gone, party_relationship authoritative, NO SSN joins
+- ⏸️ Waiting for UAT access + party_attributes typed interfaces
 
 **What's Blocking:**
-1. **Field mapping document (CRITICAL):** Which fields from PARTY vs TBLICS?
-2. **Write strategy:** PARTY-only, dual-write, or TBLICS read-only?
-3. UAT database credentials (PARTY schema + TBLICS access)
-4. UAT API OAuth tokens
+1. 🔴 **DATA MIGRATION STATUS (CRITICAL):** Is PARTY schema fully populated?
+   - Are all contractors from TBL_ICS migrated to `party` table?
+   - Are all addresses, contacts, contracts, relationships migrated?
+   - Are all legacy IDs mapped in `xwalk_bridge`?
+   - Are master/sub relationships in `party_relationship` table?
+   - **REST API CANNOT be implemented until data migration is 100% complete**
+   - **NO fallback to legacy databases - PARTY schema is the only source**
+2. ✅ **Field mapping:** ✅ COMPLETE with confirmed structure from OMS codebase
+3. ✅ **Query strategy:** ✅ PARTY schema only, party_relationship authoritative, NO SSN joins
+4. ⚠️ **party_attributes typed interfaces:** Need C# classes that define JSONB structure
+   - Where are the typed interfaces for party_attributes JSON?
+   - Exact JSON paths for `master_info` and `sub_info` blocks?
+5. ⚠️ **contract_details JSONB:** What goes in this field?
+   - insured_id? payroll_frequency? Other fields?
+   - Data team confirmed locations NOT in contract_details
+6. 🔴 **PII (SSN):** Confirm it's last 4 only (blocks `/contractor-guids` endpoint)
+7. UAT database credentials (PARTY schema access)
+8. UAT API OAuth tokens
 
 **Next Critical Path:**
-1. Create field mapping → 2. Get UAT access → 3. Capture fixtures → 4. Build first endpoint with bridge
+1. ✅ Create field mapping draft → 2. **User reviews with data team** → 3. Get UAT access → 4. Capture fixtures → 5. Build first endpoint with bridge
 
 **Estimated Timeline:**
 - UAT access: 1-2 weeks (depends on ops/security)

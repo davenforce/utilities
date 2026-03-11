@@ -8,28 +8,29 @@ This repository serves as the central migration hub for consolidating multiple O
 
 ## Migration Strategy
 
-### Phase 1: Proxy Recording
-- Install transparent proxy in front of existing endpoints
-- Capture HTTP layer (request/response pairs)
-- Record outbound calls (downstream services, S3, DB queries)
-- Build parameterized fixture library from real traffic
+**Updated:** 2026-03-09 - UAT Integration Testing Approach
 
-### Phase 2: TDD Test Suite
-- Fixture-driven controller tests
-- Dual-mode: run against old OR new implementation
-- Fast unit-level tests (not integration tests)
-- TDD loop: Fixture → Test (FAILS) → Fix → Test (PASSES) → Canary
+### Phase 1: UAT Fixture Capture
+- Record HTTP request/response pairs from UAT Contractors API
+- Use C# console tool (FixtureRecorder) to call UAT and save JSON fixtures
+- Target client: **Yzer 3PL LLC** (2,381 contractors, 74% of migrated data)
+- Start with `/contractors/{id}/phones` endpoint (no ICM blocker)
 
-### Phase 3: Canary Comparison
-- Real requests served by old endpoint (production)
-- New endpoint runs in parallel (shadow mode)
-- Proxy diffs responses
+### Phase 2: TDD with xUnit [Theory] + [MemberData]
+- Fixture-driven integration tests using recorded JSON
+- xUnit parameterized tests load fixtures dynamically
+- Test loop: Fixture → Test (FAILS) → Implement → Test (PASSES)
+- Pattern matches OforceMacroServices test conventions
+
+### Phase 3: Shadow Testing in UAT
+- Run tests against both old UAT API and new API Factory
+- Compare responses for parity
 - Mismatches generate new failing tests → back to Phase 2
 
-### Phase 4: Promote
-- Flip individual clients to new API
-- Incremental cutover per endpoint/client
-- Reversible (old path stays hot until clean)
+### Phase 4: Production Cutover
+- Deploy API Factory with feature flags
+- Gradual rollout: 10% → 50% → 100%
+- Keep old APIs running 30-60 days as safety net
 
 ## Source Repositories
 
@@ -44,19 +45,48 @@ This repository serves as the central migration hub for consolidating multiple O
 
 ```
 api_factory/
-├── project/
-│   ├── init_ops_slides.md        # Migration strategy slides
-│   ├── init_tech_slides.md       # Technical approach slides
-│   └── resources/
-│       ├── powerbi_reports.csv              # PowerBI report usage data
-│       ├── cognitoclientref.csv             # Client API keys & contacts
-│       ├── log-count-by-cognitoclientid-*.csv  # Usage analytics
-│       └── x-api-key-by-url-path-*.csv      # Endpoint usage timeseries
-├── fixtures/                     # [TBD] Recorded traffic fixtures
-├── tests/                        # [TBD] Controller test suite
-├── proxy/                        # [TBD] Recording/comparison proxy
-└── docs/                         # [TBD] Migration documentation
+├── README.md                     # This file
+├── ApiFactory.sln                # .NET solution file
+│
+├── project/                      # 📋 Migration planning & analysis
+│   ├── strategy/                 # High-level migration approach
+│   ├── planning/                 # Implementation plans & timelines
+│   ├── analysis/                 # Endpoint & schema analysis
+│   ├── knowledge/                # Reference docs & setup guides
+│   ├── presentations/            # Stakeholder slide decks
+│   ├── resources/                # Raw data & analytics
+│   └── specs/                    # OpenAPI specifications
+│
+├── docs/                         # 📚 Development documentation
+│   ├── LOCAL_DEVELOPMENT.md      # Local dev setup
+│   └── SETUP_STATUS.md           # Current setup status
+│
+├── src/                          # 💻 Source code
+│   └── ApiFactory.Tests.Shared/  # Shared test utilities
+│
+├── tests/                        # 🧪 Test suites
+│   └── ApiFactory.Integration.Tests/
+│
+├── tools/                        # 🔧 Development tools
+│   └── FixtureRecorder/          # UAT fixture recording tool
+│
+├── fixtures/                     # 📸 Recorded test fixtures
+│   └── recorded/                 # Organized by client/endpoint
+│
+├── scripts/                      # 🤖 Automation scripts
+│   ├── record-from-local-uat.sh
+│   ├── extract-swagger-specs.sh
+│   └── setup-databases.sh
+│
+└── archive/                      # 🗄️ Session artifacts & old docs
 ```
+
+**Quick Navigation:**
+- 📋 **Project Planning:** [project/README.md](./project/README.md)
+- 📚 **Dev Setup:** [docs/README.md](./docs/README.md)
+- 🧪 **Testing:** [tests/](./tests/)
+- 🔧 **Tools:** [tools/](./tools/)
+- 🤖 **Scripts:** [scripts/README.md](./scripts/README.md)
 
 ## Client Analysis
 
@@ -96,8 +126,9 @@ See `project/resources/log-count-by-cognitoclientid-http-url-details-path (1).cs
 
 1. Clone this repository
 2. Source repos are expected at `../api.contractors`, `../api.settlements`, etc.
-3. Review migration slides in `project/init_tech_slides.md`
-4. Check client/endpoint usage data in `project/resources/`
+3. **Review migration strategy:** [project/strategy/MIGRATION_STRATEGY.md](./project/strategy/MIGRATION_STRATEGY.md)
+4. **Check current status:** [project/STATUS.md](./project/STATUS.md)
+5. **Setup development environment:** [docs/LOCAL_DEVELOPMENT.md](./docs/LOCAL_DEVELOPMENT.md)
 
 ## JIRA Integration
 

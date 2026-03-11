@@ -1,22 +1,34 @@
-# API Factory Scripts
+# Scripts
 
-Utility scripts for API migration project.
+Automation scripts for the API Factory project.
 
-## extract-swagger-specs.sh
+## Available Scripts
 
-Builds APIs in Docker containers and extracts their Swagger/OpenAPI specifications.
+### 🎥 [record-from-local-uat.sh](./record-from-local-uat.sh)
+Records fixtures from UAT Contractors API:
+- Calls UAT API endpoints with test scenarios
+- Saves HTTP request/response pairs as JSON fixtures
+- Organizes by client and endpoint
+- Used for fixture-driven TDD approach
 
-### Why Docker?
+**Usage:**
+```bash
+./scripts/record-from-local-uat.sh
+```
 
-The .NET APIs (contractors, settlements) have build issues on modern SDKs due to:
-- Old package versions (.NET Core 2.1, 3.1)
-- Security vulnerabilities in dependencies
-- SDK version mismatches
+**Requirements:**
+- UAT API credentials configured in `.env.local`
+- VPN connection to UAT environment
+- FixtureRecorder tool built (`dotnet build tools/FixtureRecorder`)
 
-Docker isolates the build environment using the exact SDK versions the apps were designed for.
+**Output:** Fixtures saved to `fixtures/recorded/`
 
-### Usage
+---
 
+### 📄 [extract-swagger-specs.sh](./extract-swagger-specs.sh)
+Extracts OpenAPI specifications from APIs running in Docker:
+
+**Usage:**
 ```bash
 # Extract all specs
 ./scripts/extract-swagger-specs.sh all
@@ -28,56 +40,45 @@ Docker isolates the build environment using the exact SDK versions the apps were
 ./scripts/extract-swagger-specs.sh webhooks
 ```
 
-### What It Does
+**What it does:**
+1. Starts APIs in Docker containers
+2. Waits for API health checks
+3. Downloads swagger.json from running containers
+4. Saves to `project/specs/`
 
-1. Starts the specified API(s) in Docker containers
-2. Waits for API to be ready (health check on swagger endpoint)
-3. Downloads swagger.json from running container
-4. Validates JSON format
-5. Saves to `project/specs/`
-6. Stops containers (unless extracting all)
+**Requirements:**
+- Docker & Docker Compose
+- Source repos at `../api.contractors`, etc.
+- Available ports: 5001, 5002, 4001, 4002
 
-### Requirements
+**Output:** Specs saved to `project/specs/`
 
-- Docker & Docker Compose installed
-- Source repositories at `../api.contractors`, `../api.settlements`, etc.
-- Ports available: 5001 (contractors), 5002 (settlements), 4001 (integrations), 4002 (webhooks)
+---
 
-### Troubleshooting
+### 📄 [extract-swagger-from-dll.sh](./extract-swagger-from-dll.sh)
+Alternative method: extracts OpenAPI specs from compiled DLLs (if runtime extraction fails).
 
-**Port already in use:**
-```bash
-# Find and kill process using port 5001
-lsof -ti:5001 | xargs kill -9
+---
 
-# Or change ports in docker-compose.yml
-```
+### 🗄️ [setup-databases.sh](./setup-databases.sh)
+Database setup and migration scripts.
 
-**Container fails to start:**
-```bash
-# Check logs
-docker-compose --profile contractors logs contractors-api
+---
 
-# Rebuild container
-docker-compose --profile contractors build --no-cache contractors-api
-```
+## Script Organization
 
-**API not responding:**
-- Check if API needs database connection
-- Verify environment variables are set
-- May need to add database containers to docker-compose.yml
+- **Recording & Testing:** Fixture capture, test data generation
+- **API Documentation:** OpenAPI spec extraction
+- **Infrastructure:** Database setup, environment configuration
 
-### Output
+---
 
-Specs saved to: `project/specs/`
-- `contractors-api.json`
-- `settlements-api.json`
-- `integrations-api-runtime.json`
-- `webhooks-api-runtime.json`
+## Related Documentation
 
-### Notes
+- **Development Setup:** [docs/LOCAL_DEVELOPMENT.md](../docs/LOCAL_DEVELOPMENT.md)
+- **Recording Infrastructure:** [project/knowledge/RECORDING_INFRASTRUCTURE_STATUS.md](../project/knowledge/RECORDING_INFRASTRUCTURE_STATUS.md)
+- **UAT Recording Plan:** [project/planning/UAT_FIXTURE_RECORDING_PLAN.md](../project/planning/UAT_FIXTURE_RECORDING_PLAN.md)
 
-- Elixir APIs (integrations, webhooks) already have pre-generated specs
-- Runtime extraction ensures specs match actual running code
-- Docker builds may take several minutes on first run
-- Specs are validated as JSON but not validated against OpenAPI schema
+---
+
+Last Updated: 2026-03-11

@@ -1,0 +1,28 @@
+{
+  "mcpServers": {
+    "postgres-uat-contractors": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-postgres",
+        "postgresql://YOUR_USERNAME:YOUR_PASSWORD@YOUR_HOST:5432/contractors_uat"
+      ]
+    },
+    "postgres-uat-settlements": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-postgres",
+        "postgresql://YOUR_USERNAME:YOUR_PASSWORD@YOUR_HOST:5432/settlements_uat"
+      ]
+    },
+    "postgres-uat-integrations": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-postgres",
+        "postgresql://YOUR_USERNAME:YOUR_PASSWORD@YOUR_HOST:5432/integrations_uat"
+      ]
+    }
+  }
+}

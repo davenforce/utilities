@@ -9,7 +9,28 @@
 
 ---
 
-## 1. CURRENT IMPLEMENTATION ANALYSIS
+## ⚠️ CRITICAL MIGRATION CONSTRAINT
+
+**NO LEGACY TABLE QUERIES**: This migration will **ONLY** query the new PARTY schema in OforceMacroServices. We will **NOT** query:
+- ❌ TBL_ICS (Settlement database)
+- ❌ ICM tables (ICM database)
+- ❌ DynamoDB (ContractorGuids)
+- ❌ Any other legacy data sources
+
+**Data Migration is a Hard Prerequisite**: ALL contractor data must be migrated to PARTY schema BEFORE implementing the REST API endpoints.
+
+**Query Sources (Allowed)**:
+- ✅ `party` table
+- ✅ `party_address` table
+- ✅ `party_contact` table
+- ✅ `contract` table
+- ✅ `party_relationship` table
+- ✅ `xwalk_bridge` table (for legacy ID lookups)
+- ✅ `user_account` table
+
+---
+
+## 1. CURRENT IMPLEMENTATION ANALYSIS (Legacy - For Reference Only)
 
 ### 1.1 Controller Method Signature
 ```csharp
@@ -370,7 +391,7 @@ query GetContracts(
 | Contact Data | Not included | Email, Phone1, Phone2 | ❌ **MISSING** |
 | License Data | Not included | DL number, state, expiration | ❌ **MISSING** |
 | DOT/MC Numbers | Not included | DOT, FMCSA numbers | ❌ **MISSING** |
-| Profile Photo | Not included | ProfilePhotoUri | ❌ **MISSING** |
+| Profile Photo | Not included | ProfilePhotoUri | ❌ **MISSING - do not port** |
 | SSN/TIN | Not included | Encrypted SSN, TIN | ❌ **MISSING** |
 | Master/Sub Logic | MasterContractorId, MasterOfId | Type (direct/master/sub), MasterContractorId | ✅ Present |
 | Location Data | locationName (single) | Location, Locations (array) | ⚠️ Partial |
@@ -420,32 +441,90 @@ query GetContractors(
 
 ### 3.4 Data Retrieval Strategy
 
-**Recommended Approach: Leverage Existing vw_Contract + Party Lookups**
+**PARTY Schema Only - No Legacy Queries**
 
-1. **Base Query**: Use `vw_Contract` view (already queryable via GetContracts)
-   - Provides: contractorGuid, ofId, firstName, lastName, status, dates, locations
-   - Filters: ofId, clientId, contractorStatus, dates (needs to be added)
+All data will be retrieved from the new PARTY schema tables. **No queries to TBL_ICS, ICM, or DynamoDB.**
 
-2. **Party Data Join**: For each contractorGuid, query `Party` entity
-   - Fields: party_attributes JSONB (address, DOT, license, etc.)
-   - Via: `PartyContext` or `OMS_CoreReadOnlyContext`
+**Single Query Approach** (Recommended):
 
-3. **PartyAddress Join**: Get current primary address
-   - Filter: `party_id IN (...) AND is_primary = true AND status = 'ACTIVE'`
+```sql
+-- Query PARTY schema with all needed joins
+SELECT
+    p.id,
+    p.legal_name,
+    p.status,
+    p.party_attributes,
+    pa.line1 AS address1,
+    pa.line2 AS address2,
+    pa.city,
+    pa.state_province AS state,
+    pa.postal_code,
+    pa.country,
+    pc_email.value AS email,
+    pc_phone_mobile.value AS phone_mobile,
+    pc_phone_home.value AS phone_home,
+    c.contract_date AS contracted_on,
+    c.termination_date,
+    c.expected_termination_date,
+    c.status AS contract_status,
+    c.type AS contract_type,
+    c.contract_details,
+    pr_master.from_party_id AS master_party_id,
+    xwalk_ic.external_id AS ic_id,
+    xwalk_guid.external_id AS contractor_guid,
+    ua.id AS account_id
+FROM party p
+JOIN contract c ON c.contractor_party_id = p.id
+LEFT JOIN party_address pa
+    ON pa.party_id = p.id
+    AND pa.is_primary = true
+    AND pa.status = 'ACTIVE'
+LEFT JOIN party_contact pc_email
+    ON pc_email.party_id = p.id
+    AND pc_email.contact_type = 'EMAIL'
+    AND pc_email.is_primary = true
+LEFT JOIN party_contact pc_phone_mobile
+    ON pc_phone_mobile.party_id = p.id
+    AND pc_phone_mobile.contact_type = 'PHONE_MOBILE'
+LEFT JOIN party_contact pc_phone_home
+    ON pc_phone_home.party_id = p.id
+    AND pc_phone_home.contact_type = 'PHONE_HOME'
+LEFT JOIN party_relationship pr_master
+    ON pr_master.to_party_id = p.id
+    AND pr_master.relationship_type = 'MASTER_SUB_CONTRACTOR'
+LEFT JOIN xwalk_bridge xwalk_ic
+    ON xwalk_ic.party_id = p.id
+    AND xwalk_ic.id_type = 'IC_ID'
+LEFT JOIN xwalk_bridge xwalk_guid
+    ON xwalk_guid.party_id = p.id
+    AND xwalk_guid.id_type = 'CONTRACTOR_GUID'
+LEFT JOIN user_account ua
+    ON ua.party_id = p.id
+WHERE c.client_party_id = :client_party_id
+  -- Apply filters from query params
+ORDER BY p.legal_name
+LIMIT :count OFFSET :offset
+```
 
-4. **PartyContact Join**: Get email and phones
-   - Filter: `party_id IN (...) AND status = 'ACTIVE'`
-   - Group by contact_type (EMAIL, PHONE_MOBILE, PHONE_HOME)
+**Key Data Sources:**
 
-5. **Encrypted PII**: Query from party_attributes (if authorized)
-   - SSN: `party_attributes->'identity'->>'ssn'`
-   - TIN: `party_attributes->'identity'->>'tax_id'`
-   - Requires: Decryption service
+1. ✅ **party** table: Names, status, party_attributes (DOT, license, SSN, etc.)
+2. ✅ **party_address** table: Address fields
+3. ✅ **party_contact** table: Email and phones
+4. ✅ **contract** table: Contract dates, status, type, details
+5. ✅ **party_relationship** table: Master/sub relationships
+6. ✅ **xwalk_bridge** table: Legacy IDs (IC_ID, CONTRACTOR_GUID)
+7. ✅ **user_account** table: Authentication account ID
 
-6. **Master/Sub Relationships**: Query `PartyRelationship`
-   - Type: `MASTER_SUB_CONTRACTOR`
-   - From: subcontractor party_id
-   - To: master contractor party_id
+**All fields from party_attributes JSONB:**
+- `person.first_name`, `person.last_name`, `person.middle_name`
+- `person.date_of_birth`
+- `identity.ssn`, `identity.tax_id`
+- `identity.drivers_license_number`, `identity.drivers_license_state`, `identity.drivers_license_expiration_date`
+- `work.dot_number`, `work.motor_carrier_number`
+- `media.profile_photo_uri`
+- `organization.company_name` (for master contractors)
+- `legacy.external_id` (client-specific ID)
 
 ---
 
@@ -541,23 +620,45 @@ query GetContractors(
 5. **FeatureFlagService**: Exists (Flagsmith integration)
 
 **External Dependencies**:
-- ✅ Settlement Database (read-only during transition)
-- ✅ ICM Database (read-only during transition)
-- ⚠️ DynamoDB (ContractorGuids) - still needed for PII?
-- ⚠️ OpenForce API Client - still needed for external_id updates?
+- ❌ Settlement Database - **NOT QUERIED** (data must be pre-migrated to PARTY)
+- ❌ ICM Database - **NOT QUERIED** (data must be pre-migrated to PARTY)
+- ❌ DynamoDB (ContractorGuids) - **NOT QUERIED** (PII must be in party_attributes)
+- ⚠️ OpenForce API Client - may still be needed for writes/updates (TBD)
 
 ### 5.3 Migration Roadmap Dependencies
 
-**Blocking**:
-1. Data migration from tbl_ICS → Party (with party_attributes)
-2. Data migration from tbl_ICS → Contract
-3. Data migration from ICM tables → party_attributes (DOT, license, etc.)
-4. Authorization context migration (OAuth → OMS policies)
+**BLOCKING (Must Complete Before REST API Implementation)**:
+1. ✅ **Data migration from tbl_ICS → party** (with party_attributes JSONB)
+   - All contractor records migrated
+   - All PII fields populated (SSN, DOB, etc.)
+   - All work fields populated (DOT, MC number, license)
+2. ✅ **Data migration from tbl_ICS → party_address**
+   - All contractor addresses migrated
+   - Primary address flagged correctly
+3. ✅ **Data migration from tbl_ICS → party_contact**
+   - All emails and phones migrated
+   - Contact types mapped correctly
+4. ✅ **Data migration from tbl_ICS → contract**
+   - All contractor-client relationships migrated
+   - Contract dates, status, type populated
+5. ✅ **Data migration from tbl_ICS → party_relationship**
+   - Master/sub relationships established
+   - Client relationships established
+6. ✅ **Data migration from tbl_ICS → xwalk_bridge**
+   - IC_ID, CONTRACTOR_GUID mappings populated
+7. ✅ **Data migration from ICM → party_attributes**
+   - DOT, license, motor carrier numbers migrated
+8. ✅ **Data migration from DynamoDB → party_attributes**
+   - PII (SSN, TIN) migrated and encrypted
+   - Profile photos migrated
+9. ✅ Authorization context migration (OAuth → OMS policies)
 
 **Non-Blocking**:
 1. Feature flag setup (can gate behind flag)
 2. Cursor-based pagination (can transform in proxy)
 3. Performance optimization (can iterate post-launch)
+
+**⚠️ CRITICAL**: The REST API **CANNOT** be implemented until ALL data migration is complete. There is no fallback to legacy databases.
 
 ---
 

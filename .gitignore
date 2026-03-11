@@ -32,6 +32,7 @@ obj/
 *.env.local
 secrets.json
 appsettings.Development.json
+.mcp.json
 
 # Fixtures (may contain PII)
 fixtures/recorded/

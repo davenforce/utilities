@@ -5,14 +5,22 @@
       "Bash(git add:*)",
       "Bash(git commit:*)",
       "Bash(docker-compose:*)",
-      "Bash(find:*)"
+      "Bash(find:*)",
+      "Bash(PGPASSWORD='-#:Zl8?_lJcEdTwv#K:\\(CXuv<IpD' psql:*)",
+      "Bash(dotnet sln:*)"
     ],
     "additionalDirectories": [
       "/Users/johndavenport/Documents/github/api.contractors",
       "/Users/johndavenport/Documents/github/api.settlements",
       "/Users/johndavenport/Documents/github/OforceMacroServices",
       "/Users/johndavenport/Documents/github/integrations",
-      "/Users/johndavenport/Documents/github/webhooks"
+      "/Users/johndavenport/Documents/github/webhooks",
+      "/Users/johndavenport/Documents/github/api_clients/"
     ]
-  }
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "postgres-oms-dev",
+    "atlassian"
+  ]
 }
