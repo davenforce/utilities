@@ -1,0 +1,49 @@
+{
+  "scenarios": [
+    {
+      "scenarioId": "get_contractor_yzer_active_01",
+      "name": "Get active Yzer contractor - Alex Hutchinson",
+      "endpoint": "/contractors/8890386A-C471-4359-4437-08DCC8FFCFFF",
+      "expectedStatus": 200,
+      "tags": ["success", "yzer", "active", "get-contractor", "ENG-24310"],
+      "priority": "high",
+      "notes": "Active Yzer contractor - exists in OMS dev database"
+    },
+    {
+      "scenarioId": "get_contractor_yzer_inactive_01",
+      "name": "Get inactive Yzer contractor - LORENA HERNANDEZ REYES",
+      "endpoint": "/contractors/6338C31D-F0BE-406A-C4BB-08DC8F85A810",
+      "expectedStatus": 200,
+      "tags": ["success", "yzer", "inactive", "get-contractor", "ENG-24310"],
+      "priority": "high",
+      "notes": "Inactive Yzer contractor - exists in OMS dev database"
+    },
+    {
+      "scenarioId": "get_contractor_yzer_inactive_02",
+      "name": "Get inactive Yzer contractor - Tyreese Lofton",
+      "endpoint": "/contractors/2F47B3D4-D9D7-467A-012C-08DC01AB57B8",
+      "expectedStatus": 200,
+      "tags": ["success", "yzer", "inactive", "get-contractor", "ENG-24310"],
+      "priority": "medium",
+      "notes": "Inactive Yzer contractor - exists in OMS dev database"
+    },
+    {
+      "scenarioId": "get_contractor_not_found_01",
+      "name": "Contractor GUID does not exist",
+      "endpoint": "/contractors/00000000-0000-0000-0000-000000000001",
+      "expectedStatus": 404,
+      "tags": ["not-found", "get-contractor", "ENG-24310"],
+      "priority": "medium",
+      "notes": "Should return 404 when contractor GUID doesn't exist"
+    },
+    {
+      "scenarioId": "get_contractor_validation_01",
+      "name": "Empty GUID validation",
+      "endpoint": "/contractors/00000000-0000-0000-0000-000000000000",
+      "expectedStatus": 400,
+      "tags": ["validation", "get-contractor", "ENG-24310"],
+      "priority": "medium",
+      "notes": "Should return 400 for empty GUID"
+    }
+  ]
+}

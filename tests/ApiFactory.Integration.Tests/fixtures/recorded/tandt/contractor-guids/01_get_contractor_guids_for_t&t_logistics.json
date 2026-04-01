@@ -1,0 +1,44 @@
+{
+  "Metadata": {
+    "FixtureId": "tandt_contractor_guids_01",
+    "Scenario": "Get contractor GUIDs for T\u0026T Logistics",
+    "ClientName": "TandT 3PL LLC",
+    "ClientId": 0,
+    "RecordedAt": "2026-03-18T20:16:33.79436Z",
+    "RecordedBy": "johndavenport",
+    "UatApiVersion": "v1",
+    "Tags": [
+      "contractor-guids",
+      "tandt",
+      "ENG-24314"
+    ],
+    "Priority": "medium"
+  },
+  "Request": {
+    "Method": "GET",
+    "Path": "/Contractors/test/contractor-guids?client_id=1579",
+    "PathParams": {},
+    "QueryParams": {},
+    "Headers": {}
+  },
+  "Response": {
+    "Status": 200,
+    "Headers": {},
+    "Body": "{\u0022contractorGuids\u0022:[\u00226d3de39d-ea0c-4e9c-8644-3568b5c300ae\u0022,\u002200804c40-26dd-47ff-8f9d-527e3c1624f0\u0022,\u0022a0dd6113-53d1-46f8-abfb-5de40009a79a\u0022,\u0022a0d48a68-2462-4955-aee7-3faf9d40a482\u0022,\u0022d47a97e8-c9ba-425c-9925-373fdd5aae3e\u0022,\u0022eee976a0-b85d-4310-9935-2614514c009c\u0022,\u002245d7782e-1dfc-425d-b715-ee43581e1e59\u0022,\u00225bcdbbfa-47bd-455a-b3c2-0563c6b930ef\u0022,\u0022184da4f7-3b7b-4313-b771-bdd938c4f035\u0022,\u0022daa9a789-915d-41aa-96c8-6a9293a0823e\u0022,\u0022394e0e7c-a9e4-4f9e-b2e3-e3db1125a116\u0022,\u0022921f9bc1-6e35-4acb-b43c-addad251b279\u0022,\u0022cb6f0a5b-a74e-4ae3-8fce-276741e14ca4\u0022,\u0022b6e99004-6833-4ded-a671-47b13cbce2f9\u0022,\u00224cdda7ab-f6a3-4b54-bf5f-eb5243d73681\u0022,\u0022634a48cb-2efe-4e80-b530-7fa5e8326a5c\u0022,\u0022c8a091a5-e37d-4fd4-a62a-3c6942185a88\u0022,\u0022f43c56ea-cfcc-4ce0-8c4b-a7701e6510d6\u0022,\u0022ece5ffee-2c5a-4e96-8270-4ed5345706f8\u0022,\u00224b128fd1-0fd0-4668-9041-d6014b4d786c\u0022,\u00220368bba1-ef54-4e00-9f23-4dd2b3f7e961\u0022,\u0022fa2f948e-daa0-4b66-b439-78431524af6d\u0022,\u0022a2f38536-27f5-40ed-a978-d38b925c73e1\u0022,\u0022f6af0942-8844-4d0e-aa48-b7042cca5be3\u0022,\u00225508b14c-d608-4728-9a1e-a66dcaf312ad\u0022,\u0022da9efde6-ba90-415c-837e-1ce865ec917a\u0022,\u002238898cfc-0097-4578-9d01-0504f7659293\u0022,\u002228d9838a-cfbf-48a8-86a7-ebdbe1cbb33c\u0022,\u002207b98365-51e1-419c-863b-c29172770d6b\u0022,\u002267b23975-536f-46ad-91ba-4592b7a10dd3\u0022,\u0022ade4682d-7e1d-4137-b600-25b745b19c46\u0022,\u0022c7d24f3f-4407-456b-b2d6-bee87f8a258d\u0022,\u0022eb3abb71-32d5-4121-9e84-8a20291e19ec\u0022,\u002227bf985f-7dd4-4043-a071-6789f1c0bd5e\u0022,\u00225e88c184-e32b-4414-a6bd-cbdcfe0be4de\u0022,\u00227b869590-84f5-4470-9e6c-b77a91ea1304\u0022,\u00228e05d84d-a049-4ce3-9661-d1682e872093\u0022,\u002257ca8405-8ec6-4535-a29d-22ed8f5b399c\u0022,\u002295a2f9cc-90b2-4c5c-8cbb-1dac00a82d07\u0022,\u0022c09b4307-e080-4a86-bc90-a028d70ba18c\u0022,\u0022eead669b-123f-449f-8934-99ab6842fa70\u0022,\u00222e3599f7-9007-48a9-8299-566fe013b37a\u0022,\u002284dbf088-8211-491f-82ef-6bdabd189ff9\u0022,\u00224bc540d6-eecb-4dfe-a233-2cb29d9fb16f\u0022,\u0022b50a4d21-19f9-4c90-bb39-cad1fb6c6d85\u0022,\u00222ec743d3-a50c-4f48-9b32-5fa237a65520\u0022,\u0022c8dacb94-8118-41a5-b971-ccff9af3c9ea\u0022,\u00225d90a0f4-0961-40a4-8703-96216fb58f32\u0022,\u00228b5e26bd-faad-4525-b0ab-84ec8d85f270\u0022,\u0022ca82f173-d850-4a5b-94bf-ce7f5fcf0c60\u0022,\u00223784eba7-348c-4615-9190-8b0d352c81cd\u0022,\u0022d487b818-20c3-48f5-b414-fa82fb8120bc\u0022,\u00228f17f66b-e7e5-4918-ae7a-9a10cf669dba\u0022,\u0022814159f8-de9c-4ad1-8b0d-0f782af09e93\u0022]}",
+    "SizeBytes": 2127
+  },
+  "Expectations": {
+    "ResponseTimeMs": 46,
+    "ResponseTimeP95Ms": 96,
+    "ExactMatch": false
+  },
+  "OmsMapping": {
+    "TargetGraphqlQuery": "GetContractorGuids",
+    "TargetDatabase": "oms_core",
+    "TargetTables": [
+      "party",
+      "party_relationship",
+      "xwalk_bridge"
+    ]
+  }
+}

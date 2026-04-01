@@ -1,0 +1,1 @@
+Implemented GET /contractors/{contractorGuid}/phones: added GetContractorPhonesService (Servers/API/Services/GetContractorPhones.cs), IGetContractorPhonesService interface, and wired the endpoint in ContractorsController.cs with [Authorize(Policy="ReadContractors")]. All dotnet tests pass (157/157: 145 contractor + 12 phones unit tests).

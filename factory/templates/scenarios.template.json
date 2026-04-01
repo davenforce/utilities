@@ -1,0 +1,31 @@
+{
+  "scenarios": [
+    {
+      "scenarioId": "endpoint_success_01",
+      "name": "Successful request with valid data",
+      "endpoint": "/endpoint/path?param=value",
+      "expectedStatus": 200,
+      "tags": ["success", "endpoint-name", "ENG-XXXXX"],
+      "priority": "high",
+      "notes": "Description of test case"
+    },
+    {
+      "scenarioId": "endpoint_not_found_01",
+      "name": "Resource not found",
+      "endpoint": "/endpoint/path?param=nonexistent",
+      "expectedStatus": 404,
+      "tags": ["not-found", "endpoint-name", "ENG-XXXXX"],
+      "priority": "medium",
+      "notes": "Should return 404 when resource doesn't exist"
+    },
+    {
+      "scenarioId": "endpoint_validation_01",
+      "name": "Invalid input validation",
+      "endpoint": "/endpoint/path?param=invalid",
+      "expectedStatus": 400,
+      "tags": ["validation", "endpoint-name", "ENG-XXXXX"],
+      "priority": "medium",
+      "notes": "Should return 400 for invalid parameters"
+    }
+  ]
+}

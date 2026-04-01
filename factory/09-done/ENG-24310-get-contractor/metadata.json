@@ -1,0 +1,31 @@
+{
+  "ticket": "ENG-24310",
+  "jira_url": "https://ictherightway.atlassian.net/browse/ENG-24310",
+  "endpoint": "/contractors/{contractor_id}",
+  "method": "GET",
+  "description": "Migrate the /contractors/{contractor_id} endpoint from api.contractors to OMS GraphQL",
+  "status": "backlog",
+  "created": "2026-03-18",
+  "updated": "2026-03-18",
+  "priority": "Medium",
+  "volume": "1.3M requests/month",
+  "clients": [
+    {
+      "name": "LiveOps",
+      "requests_per_month": "172K",
+      "percent_of_traffic": "0.2%"
+    },
+    {
+      "name": "Zayzoon",
+      "requests_per_month": "621K",
+      "percent_of_traffic": "17.1%"
+    },
+    {
+      "name": "LaserShip",
+      "requests_per_month": "506K",
+      "percent_of_traffic": "36.7%"
+    }
+  ],
+  "risk": "Medium",
+  "notes": "Core contractor detail endpoint. Critical for LaserShip (37% of their traffic). Contains PII requiring careful handling."
+}

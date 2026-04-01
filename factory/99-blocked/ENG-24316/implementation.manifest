@@ -1,0 +1,11 @@
+{
+  "ticket": "ENG-24316",
+  "endpoint": "/clients/{client_id}/contractors/{contractor_id}/documents",
+  "files": {
+    "controller": "/Users/johndavenport/Documents/github/OforceMacroServices/Servers/API/Controllers/ClientsController.cs",
+    "service": "/Users/johndavenport/Documents/github/OforceMacroServices/Servers/API/Services/GetContractorDocumentsService.cs",
+    "interface": "/Users/johndavenport/Documents/github/OforceMacroServices/Servers/API/Interfaces/IGetContractorDocumentsService.cs",
+    "dto": "/Users/johndavenport/Documents/github/OforceMacroServices/Servers/API/DTOs/LegacyDocumentDto.cs",
+    "program": "/Users/johndavenport/Documents/github/OforceMacroServices/Servers/API/Program.cs"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "Metadata": {
+    "FixtureId": "yzer_phones_01",
+    "Scenario": "Get phones for active contractor",
+    "ClientName": "Yzer 3PL LLC",
+    "ClientId": 1178,
+    "RecordedAt": "2026-03-09T17:07:36.202295Z",
+    "RecordedBy": "johndavenport",
+    "UatApiVersion": "v1",
+    "Tags": [
+      "phones",
+      "active"
+    ],
+    "Priority": "high"
+  },
+  "Request": {
+    "Method": "GET",
+    "Path": "/contractors/{contractorGuid}/phones",
+    "PathParams": {
+      "contractorGuid": "8EFAB0B0-6700-4D7D-A456-2C4E7C653229"
+    },
+    "QueryParams": {},
+    "Headers": {}
+  },
+  "Response": {
+    "Status": 403,
+    "Headers": {},
+    "Body": "\u0022You do not have access to any Settlement Clients.\u0022",
+    "SizeBytes": 51
+  },
+  "Expectations": {
+    "ResponseTimeMs": 232,
+    "ResponseTimeP95Ms": 282,
+    "ExactMatch": false
+  },
+  "OmsMapping": {
+    "TargetGraphqlQuery": "GetPartyPhones",
+    "TargetDatabase": "oms_core",
+    "TargetTables": [
+      "party",
+      "party_contact",
+      "xwalk_bridge"
+    ]
+  }
+}

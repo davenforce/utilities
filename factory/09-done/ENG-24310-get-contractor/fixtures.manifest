@@ -1,0 +1,10 @@
+# Fixtures for ENG-24310: GET /contractors/{contractor_id}
+
+## Success Cases (200) - Yzer Contractors (Migrated Client)
+/Users/johndavenport/Documents/github/OforceMacroServices/Tests/APITest/Fixtures/generic/contractors/phones/01_get_active_yzer_contractor_-_alex_hutchinson.json
+/Users/johndavenport/Documents/github/OforceMacroServices/Tests/APITest/Fixtures/generic/contractors/phones/01_get_inactive_yzer_contractor_-_lorena_hernandez_reyes.json
+/Users/johndavenport/Documents/github/OforceMacroServices/Tests/APITest/Fixtures/generic/contractors/phones/02_get_inactive_yzer_contractor_-_tyreese_lofton.json
+
+## Error Cases
+/Users/johndavenport/Documents/github/OforceMacroServices/Tests/APITest/Fixtures/generic/contractors/phones/01_contractor_guid_does_not_exist.json
+/Users/johndavenport/Documents/github/OforceMacroServices/Tests/APITest/Fixtures/generic/contractors/phones/01_empty_guid_validation.json

@@ -1,0 +1,11 @@
+{
+  "ticket": "ENG-24550",
+  "endpoint": "/contractors/{contractor_id}/deposit-options",
+  "method": "GET",
+  "description": "Returns deposit options (bank account / payment method info) for a contractor, looked up by GUID",
+  "status": "testing",
+  "created": "2026-03-30",
+  "updated": "2026-03-30",
+  "priority_rank": 5,
+  "notes": "50 fixtures recorded from Yzer 3PL (client 1178). Data sourced from Settlement bbd_staging (tbl_ICS + sp_ICM_GetContractorBankingInfoById). OMS xwalk_bridge + party captured for identity seeding. API returns snake_case JSON."
+}

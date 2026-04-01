@@ -1,0 +1,10 @@
+{
+  "ticket": "ENG-XXXXX",
+  "endpoint": "/path/to/endpoint",
+  "method": "GET",
+  "description": "Brief description of what this endpoint does",
+  "status": "backlog",
+  "created": "2026-03-18",
+  "updated": "2026-03-18",
+  "notes": ""
+}

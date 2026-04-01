@@ -1,0 +1,511 @@
+{
+  "scenarios": [
+    {
+      "scenarioId": "phones_multi_01",
+      "name": "Multi-phone contractor - DAUDRA WELCOME - home mobile work",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "B94E290B-4738-4BA6-9595-08D5C2AF8513",
+      "client": "generic",
+      "expectedStatus": 200,
+      "tags": ["success", "multi-phone", "home", "mobile", "work", "ENG-24311"],
+      "priority": "high"
+    },
+    {
+      "scenarioId": "phones_multi_02",
+      "name": "Multi-phone contractor - KENNETH FROST - home mobile work",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "3CA8A9CF-AF82-4241-6265-08D5C2AF8513",
+      "client": "generic",
+      "expectedStatus": 200,
+      "tags": ["success", "multi-phone", "home", "mobile", "work", "ENG-24311"],
+      "priority": "high"
+    },
+    {
+      "scenarioId": "phones_multi_03",
+      "name": "Multi-phone contractor - GREIG ANDERSON - home mobile work",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "CA8A3733-BAA3-4C3B-DEC1-08D5C2F29335",
+      "client": "generic",
+      "expectedStatus": 200,
+      "tags": ["success", "multi-phone", "home", "mobile", "work", "ENG-24311"],
+      "priority": "medium"
+    },
+    {
+      "scenarioId": "phones_multi_04",
+      "name": "Multi-phone contractor - GEORGE CAIN - home mobile work",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "DE82E57E-CA5E-4CCB-E4A9-08D5C2F29335",
+      "client": "generic",
+      "expectedStatus": 200,
+      "tags": ["success", "multi-phone", "home", "mobile", "work", "ENG-24311"],
+      "priority": "medium"
+    },
+    {
+      "scenarioId": "phones_multi_05",
+      "name": "Multi-phone contractor - MARGARET KIARIE - home mobile work",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "86C5E1B3-26F4-4B0D-93C2-08D5C279B387",
+      "client": "generic",
+      "expectedStatus": 200,
+      "tags": ["success", "multi-phone", "home", "mobile", "work", "ENG-24311"],
+      "priority": "medium"
+    },
+    {
+      "scenarioId": "phones_multi_06",
+      "name": "Multi-phone contractor - FAISAL TAYEH - home mobile work",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "B8FFCD2A-3B4E-4944-F424-08D5C2F29335",
+      "client": "generic",
+      "expectedStatus": 200,
+      "tags": ["success", "multi-phone", "home", "mobile", "work", "ENG-24311"],
+      "priority": "medium"
+    },
+    {
+      "scenarioId": "phones_multi_07",
+      "name": "Multi-phone contractor - James Williams - home mobile work",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "3E3D2E15-3120-4A55-28E4-08DE5F949B85",
+      "client": "generic",
+      "expectedStatus": 200,
+      "tags": ["success", "multi-phone", "home", "mobile", "work", "ENG-24311"],
+      "priority": "medium"
+    },
+    {
+      "scenarioId": "phones_multi_08",
+      "name": "Multi-phone contractor - ERIC SPENCER - home mobile work",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "71FA1E64-2EC2-4FF0-5468-08DB9F39782A",
+      "client": "generic",
+      "expectedStatus": 200,
+      "tags": ["success", "multi-phone", "home", "mobile", "work", "ENG-24311"],
+      "priority": "medium"
+    },
+    {
+      "scenarioId": "phones_multi_09",
+      "name": "Multi-phone contractor - ANDREA COTE - home mobile work",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "17435C76-C896-4DB8-DEBF-08D5C2F29335",
+      "client": "generic",
+      "expectedStatus": 200,
+      "tags": ["success", "multi-phone", "home", "mobile", "work", "ENG-24311"],
+      "priority": "medium"
+    },
+    {
+      "scenarioId": "phones_multi_10",
+      "name": "Multi-phone contractor - SYED AHMED - home mobile work",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "FD6C461B-0235-4BA6-F411-08D5C2F29335",
+      "client": "generic",
+      "expectedStatus": 200,
+      "tags": ["success", "multi-phone", "home", "mobile", "work", "ENG-24311"],
+      "priority": "medium"
+    },
+    {
+      "scenarioId": "phones_multi_11",
+      "name": "Multi-phone contractor - Veldarin Jackson Sr - home mobile work",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "A5B43DF4-9F8D-4401-52B6-08DA8428A709",
+      "client": "generic",
+      "expectedStatus": 200,
+      "tags": ["success", "multi-phone", "home", "mobile", "work", "ENG-24311"],
+      "priority": "medium"
+    },
+    {
+      "scenarioId": "phones_multi_12",
+      "name": "Multi-phone contractor - KAITLYN AMYX - home mobile work",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "237DD669-D83A-40D0-5D16-08D7828BDFD8",
+      "client": "generic",
+      "expectedStatus": 200,
+      "tags": ["success", "multi-phone", "home", "mobile", "work", "ENG-24311"],
+      "priority": "medium"
+    },
+    {
+      "scenarioId": "phones_multi_13",
+      "name": "Multi-phone contractor - JOSEPHNE EBANKS - home mobile work",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "0CF56413-EF0B-472A-9CA7-08D5C2AF8513",
+      "client": "generic",
+      "expectedStatus": 200,
+      "tags": ["success", "multi-phone", "home", "mobile", "work", "ENG-24311"],
+      "priority": "medium"
+    },
+    {
+      "scenarioId": "phones_multi_14",
+      "name": "Multi-phone contractor - DOUGLAS HARDY - home mobile work",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "9BA91AB3-D672-46F1-35DB-08D5C36F2614",
+      "client": "generic",
+      "expectedStatus": 200,
+      "tags": ["success", "multi-phone", "home", "mobile", "work", "ENG-24311"],
+      "priority": "medium"
+    },
+    {
+      "scenarioId": "phones_multi_15",
+      "name": "Multi-phone contractor - DEINISHA VAZQUEZ ROBLES - home mobile work",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "FFC513E3-6041-444E-95B4-08D5C279B387",
+      "client": "generic",
+      "expectedStatus": 200,
+      "tags": ["success", "multi-phone", "home", "mobile", "work", "ENG-24311"],
+      "priority": "medium"
+    },
+    {
+      "scenarioId": "phones_multi_16",
+      "name": "Multi-phone contractor - OLEG BASHTOVOY - home mobile work",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "94C045E1-AE85-4796-4877-08D5C36F2614",
+      "client": "generic",
+      "expectedStatus": 200,
+      "tags": ["success", "multi-phone", "home", "mobile", "work", "ENG-24311"],
+      "priority": "medium"
+    },
+    {
+      "scenarioId": "phones_multi_17",
+      "name": "Multi-phone contractor - MILTON JARA - home mobile work",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "80B5C6F0-2E69-4F4A-F2F4-08D5C2F29335",
+      "client": "generic",
+      "expectedStatus": 200,
+      "tags": ["success", "multi-phone", "home", "mobile", "work", "ENG-24311"],
+      "priority": "medium"
+    },
+    {
+      "scenarioId": "phones_multi_18",
+      "name": "Multi-phone contractor - Edwige Brissault - home mobile work",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "09AE906F-24BF-4687-3239-08DD7CDEA198",
+      "client": "generic",
+      "expectedStatus": 200,
+      "tags": ["success", "multi-phone", "home", "mobile", "work", "ENG-24311"],
+      "priority": "medium"
+    },
+    {
+      "scenarioId": "phones_multi_19",
+      "name": "Multi-phone contractor - DARRELL SISSOM - home mobile work",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "6203E403-98AC-4622-7E76-08D5C327CE72",
+      "client": "generic",
+      "expectedStatus": 200,
+      "tags": ["success", "multi-phone", "home", "mobile", "work", "ENG-24311"],
+      "priority": "medium"
+    },
+    {
+      "scenarioId": "phones_multi_20",
+      "name": "Multi-phone contractor - ROBERT BINFORD - home mobile work",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "606038DD-7437-42E4-67DA-08D5C3DEECC3",
+      "client": "generic",
+      "expectedStatus": 200,
+      "tags": ["success", "multi-phone", "home", "mobile", "work", "ENG-24311"],
+      "priority": "medium"
+    },
+    {
+      "scenarioId": "phones_mobile_01",
+      "name": "Mobile-only contractor - HOISE JOHNSON",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "C934B94B-0BA3-4C7E-39B7-08DD0D97E4FD",
+      "client": "generic",
+      "expectedStatus": 200,
+      "tags": ["success", "mobile-only", "ENG-24311"],
+      "priority": "high"
+    },
+    {
+      "scenarioId": "phones_mobile_02",
+      "name": "Mobile-only contractor - rayshawn hutchins",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "D56550EC-651A-4447-0D45-08DC904ED291",
+      "client": "generic",
+      "expectedStatus": 200,
+      "tags": ["success", "mobile-only", "ENG-24311"],
+      "priority": "medium"
+    },
+    {
+      "scenarioId": "phones_mobile_03",
+      "name": "Mobile-only contractor - ROBYN HALL",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "B08D9622-1B47-4E6A-22C2-08DCE98C05E9",
+      "client": "generic",
+      "expectedStatus": 200,
+      "tags": ["success", "mobile-only", "ENG-24311"],
+      "priority": "medium"
+    },
+    {
+      "scenarioId": "phones_mobile_04",
+      "name": "Mobile-only contractor - JONATHAN WITHERSPOON",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "93232170-AC16-4335-E510-08DAA4870387",
+      "client": "generic",
+      "expectedStatus": 200,
+      "tags": ["success", "mobile-only", "ENG-24311"],
+      "priority": "medium"
+    },
+    {
+      "scenarioId": "phones_mobile_05",
+      "name": "Mobile-only contractor - MARC QUIRLES",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "131FA688-D107-4FFF-C94D-08DC8F85A810",
+      "client": "generic",
+      "expectedStatus": 200,
+      "tags": ["success", "mobile-only", "ENG-24311"],
+      "priority": "medium"
+    },
+    {
+      "scenarioId": "phones_mobile_06",
+      "name": "Mobile-only contractor - RENO ENGLISH",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "A2DCFDA4-C874-4AB2-24A5-08DC24DE7216",
+      "client": "generic",
+      "expectedStatus": 200,
+      "tags": ["success", "mobile-only", "ENG-24311"],
+      "priority": "medium"
+    },
+    {
+      "scenarioId": "phones_mobile_07",
+      "name": "Mobile-only contractor - CHARLES MOORE",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "1083AF4F-343A-48F4-7926-08D5C3DEECC3",
+      "client": "generic",
+      "expectedStatus": 200,
+      "tags": ["success", "mobile-only", "ENG-24311"],
+      "priority": "medium"
+    },
+    {
+      "scenarioId": "phones_mobile_08",
+      "name": "Mobile-only contractor - EMOGENE JOHNSON",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "591C62C3-0A30-4563-6934-08DD7ECED72D",
+      "client": "generic",
+      "expectedStatus": 200,
+      "tags": ["success", "mobile-only", "ENG-24311"],
+      "priority": "medium"
+    },
+    {
+      "scenarioId": "phones_mobile_09",
+      "name": "Mobile-only contractor - PAUL JONES",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "1B491D39-DBEF-4679-7A51-08DC3D101C9E",
+      "client": "generic",
+      "expectedStatus": 200,
+      "tags": ["success", "mobile-only", "ENG-24311"],
+      "priority": "medium"
+    },
+    {
+      "scenarioId": "phones_mobile_10",
+      "name": "Mobile-only contractor - ALEXIS LEWIS",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "2E9A7BE5-C582-454D-7427-08DC3D101C9E",
+      "client": "generic",
+      "expectedStatus": 200,
+      "tags": ["success", "mobile-only", "ENG-24311"],
+      "priority": "medium"
+    },
+    {
+      "scenarioId": "phones_mobile_11",
+      "name": "Mobile-only contractor - CANDACE HUFF",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "63316299-CFD1-4071-D1F0-08DC24F3AE0A",
+      "client": "generic",
+      "expectedStatus": 200,
+      "tags": ["success", "mobile-only", "ENG-24311"],
+      "priority": "medium"
+    },
+    {
+      "scenarioId": "phones_mobile_12",
+      "name": "Mobile-only contractor - DEMETRIOS GLEKAS",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "16BBABE7-3781-4F84-ACC6-08DBA972472C",
+      "client": "generic",
+      "expectedStatus": 200,
+      "tags": ["success", "mobile-only", "ENG-24311"],
+      "priority": "medium"
+    },
+    {
+      "scenarioId": "phones_mobile_13",
+      "name": "Mobile-only contractor - JAMES BURDIN",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "62B7FF5B-B69B-47AD-9E3D-08DD8CA478FF",
+      "client": "generic",
+      "expectedStatus": 200,
+      "tags": ["success", "mobile-only", "ENG-24311"],
+      "priority": "medium"
+    },
+    {
+      "scenarioId": "phones_mobile_14",
+      "name": "Mobile-only contractor - Robin White",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "A443CF4E-B50A-4E33-5A4B-08DC531D0B5C",
+      "client": "generic",
+      "expectedStatus": 200,
+      "tags": ["success", "mobile-only", "ENG-24311"],
+      "priority": "medium"
+    },
+    {
+      "scenarioId": "phones_mobile_15",
+      "name": "Mobile-only contractor - Cathy Dawson",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "57356932-5B40-45D2-7A91-08DC3D101C9E",
+      "client": "generic",
+      "expectedStatus": 200,
+      "tags": ["success", "mobile-only", "ENG-24311"],
+      "priority": "medium"
+    },
+    {
+      "scenarioId": "phones_work_01",
+      "name": "Work-only contractor - SPENCER HAWKINS",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "57DE8DE7-0CFF-4ABD-7E3B-08D5C2AF8513",
+      "client": "generic",
+      "expectedStatus": 200,
+      "tags": ["success", "work-only", "business-type", "ENG-24311"],
+      "priority": "high",
+      "notes": "Verify Type maps to Business not Work in legacy response"
+    },
+    {
+      "scenarioId": "phones_work_02",
+      "name": "Work-only contractor - ROBERTO HERNANDEZ",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "7EF53E93-469A-48EA-7AE1-08D5C2AF8513",
+      "client": "generic",
+      "expectedStatus": 200,
+      "tags": ["success", "work-only", "business-type", "ENG-24311"],
+      "priority": "medium"
+    },
+    {
+      "scenarioId": "phones_work_03",
+      "name": "Work-only contractor - JOYCE BYRD",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "3C1632FF-EE04-4115-9EAD-08D5C2AF8513",
+      "client": "generic",
+      "expectedStatus": 200,
+      "tags": ["success", "work-only", "business-type", "ENG-24311"],
+      "priority": "medium"
+    },
+    {
+      "scenarioId": "phones_work_04",
+      "name": "Work-only contractor - HAROLD HARRIS",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "F1BCB46E-0EB0-49A9-E52E-08D5C2F29335",
+      "client": "generic",
+      "expectedStatus": 200,
+      "tags": ["success", "work-only", "business-type", "ENG-24311"],
+      "priority": "medium"
+    },
+    {
+      "scenarioId": "phones_work_05",
+      "name": "Work-only contractor - ALIOU SARR",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "5265DB3C-3270-44BD-A0C3-08DDA8646B01",
+      "client": "generic",
+      "expectedStatus": 200,
+      "tags": ["success", "work-only", "business-type", "ENG-24311"],
+      "priority": "medium"
+    },
+    {
+      "scenarioId": "phones_home_01",
+      "name": "Home-only contractor - Adonay Rhoden",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "7BB3989E-3B4B-4C3B-28CF-08DD3678FBBD",
+      "client": "generic",
+      "expectedStatus": 200,
+      "tags": ["success", "home-only", "ENG-24311"],
+      "priority": "medium"
+    },
+    {
+      "scenarioId": "phones_home_02",
+      "name": "Home-only contractor - LORENA HERNANDEZ REYES - Yzer",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "6338C31D-F0BE-406A-C4BB-08DC8F85A810",
+      "client": "Yzer",
+      "expectedStatus": 200,
+      "tags": ["success", "home-only", "yzer", "ENG-24311"],
+      "priority": "high",
+      "notes": "Known Yzer contractor from appsettings - inactive status"
+    },
+    {
+      "scenarioId": "phones_home_03",
+      "name": "Home-only contractor - DERONDAE THORNTON",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "4DBFB762-3C31-476B-AAE6-08DA4F2B6188",
+      "client": "generic",
+      "expectedStatus": 200,
+      "tags": ["success", "home-only", "ENG-24311"],
+      "priority": "medium"
+    },
+    {
+      "scenarioId": "phones_home_04",
+      "name": "Home-only contractor - Steven Clark",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "AB573F9E-AD9B-43BF-2815-08D8389282A3",
+      "client": "generic",
+      "expectedStatus": 200,
+      "tags": ["success", "home-only", "ENG-24311"],
+      "priority": "medium"
+    },
+    {
+      "scenarioId": "phones_home_05",
+      "name": "Home-only contractor - Anthony Brownie",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "D3A65389-9D8A-4A9D-856E-08D7EEB46D75",
+      "client": "generic",
+      "expectedStatus": 200,
+      "tags": ["success", "home-only", "ENG-24311"],
+      "priority": "medium"
+    },
+    {
+      "scenarioId": "phones_yzer_01",
+      "name": "Yzer active contractor - Alex Hutchinson",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "8890386A-C471-4359-4437-08DCC8FFCFFF",
+      "client": "Yzer",
+      "expectedStatus": 200,
+      "tags": ["success", "yzer", "active", "ENG-24311"],
+      "priority": "high",
+      "notes": "Known active Yzer contractor"
+    },
+    {
+      "scenarioId": "phones_yzer_02",
+      "name": "Yzer inactive contractor - Tyreese Lofton",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "2F47B3D4-D9D7-467A-012C-08DC01AB57B8",
+      "client": "Yzer",
+      "expectedStatus": 200,
+      "tags": ["success", "yzer", "inactive", "ENG-24311"],
+      "priority": "high",
+      "notes": "Known inactive Yzer contractor"
+    },
+    {
+      "scenarioId": "phones_not_found_01",
+      "name": "Contractor GUID does not exist - 404",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "00000000-0000-0000-0000-000000000001",
+      "client": "generic",
+      "expectedStatus": 404,
+      "tags": ["not-found", "edge-case", "ENG-24311"],
+      "priority": "high",
+      "notes": "GUID not in contractor_guids table - should return 404"
+    },
+    {
+      "scenarioId": "phones_not_found_02",
+      "name": "Nil GUID - 404",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "00000000-0000-0000-0000-000000000000",
+      "client": "generic",
+      "expectedStatus": 404,
+      "tags": ["not-found", "edge-case", "nil-guid", "ENG-24311"],
+      "priority": "medium",
+      "notes": "All-zeros nil GUID - should 404 or 400"
+    },
+    {
+      "scenarioId": "phones_not_found_03",
+      "name": "Random non-existent GUID - 404",
+      "endpoint": "/contractors/{contractorGuid}/phones",
+      "contractorGuid": "FFFFFFFF-FFFF-FFFF-FFFF-FFFFFFFFFFFF",
+      "client": "generic",
+      "expectedStatus": 404,
+      "tags": ["not-found", "edge-case", "ENG-24311"],
+      "priority": "low",
+      "notes": "Max-value GUID - should return 404"
+    }
+  ]
+}

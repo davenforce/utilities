@@ -4,6 +4,21 @@ Setup and development guides for the API Factory project.
 
 ## Documents
 
+### 📋 [PROJECT_MANAGEMENT.md](./PROJECT_MANAGEMENT.md)
+Agent playbook for managing ENG-23834 (Project Overdrive):
+- One ticket per endpoint strategy
+- Jira board workflow for agents
+- Definition of Done checklist
+- Ticket templates and examples
+- ADR (Architecture Decision Record) guidelines
+
+### 🌿 [GIT_STRATEGY.md](./GIT_STRATEGY.md)
+Git branching and merging strategy:
+- Epic branch for continuous integration
+- Endpoint branches for parallel development
+- PR process and commit message format
+- Conflict resolution and best practices
+
 ### 🚀 [LOCAL_DEVELOPMENT.md](./LOCAL_DEVELOPMENT.md)
 Local development environment setup:
 - Environment variables and secrets

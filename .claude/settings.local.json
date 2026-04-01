@@ -7,7 +7,43 @@
       "Bash(docker-compose:*)",
       "Bash(find:*)",
       "Bash(PGPASSWORD='-#:Zl8?_lJcEdTwv#K:\\(CXuv<IpD' psql:*)",
-      "Bash(dotnet sln:*)"
+      "Bash(dotnet sln:*)",
+      "Bash(curl:*)",
+      "Bash(dotnet run:*)",
+      "Bash(dotnet test:*)",
+      "Bash(dotnet clean:*)",
+      "Bash(dotnet build:*)",
+      "Bash(PGPASSWORD='fU]fJSl1-N$!n_hKc1dD*|Sr5Ell' psql:*)",
+      "mcp__mssql-uat-settlement__mcp_SQL_discover_tables",
+      "mcp__mssql-uat-settlement__mcp_SQL_execute_query",
+      "mcp__mssql-uat-settlement__mcp_SQL_get_query_results",
+      "mcp__mssql-uat-icm__mcp_SQL_discover_tables",
+      "mcp__postgres-oms__query",
+      "mcp__mssql-uat-settlement__mcp_paginated_query",
+      "mcp__mssql-uat-settlement__mcp_SQL_table_details",
+      "mcp__mssql-uat-settlement__mcp_execute_query",
+      "mcp__mssql-uat-settlement__mcp_get_query_results",
+      "mcp__mssql-uat-settlement__mcp_query_streamer",
+      "mcp__mssql-uat-contractors__mcp_execute_query",
+      "mcp__mssql-uat-contractors__mcp_paginated_query",
+      "mcp__atlassian__getJiraIssue",
+      "mcp__mssql-uat-icm__mcp_SQL_execute_query",
+      "Bash(grep -l PHONE_ /Users/johndavenport/Documents/github/OforceMacroServices/Tests/APITest/Fixtures/Data/contractors/*.json)",
+      "WebFetch(domain:hexdocs.pm)",
+      "Bash(grep -l \"9B3311E2-8EC3-443C-ACE6-08DBA972472C\" /Users/johndavenport/Documents/github/OforceMacroServices/Tests/APITest/Fixtures/Data/contractors/*.json)",
+      "Bash(xargs basename:*)",
+      "Bash(rm /Users/johndavenport/Documents/github/api_factory/runner/lib/runner/stage.ex)",
+      "Bash(mkdir -p /Users/johndavenport/Documents/github/api_factory/runner/lib/runner/phase)",
+      "Bash(mix compile:*)",
+      "Skill(update-config)",
+      "mcp__mssql-uat-icm__mcp_procedure_details",
+      "mcp__mssql-uat-settlement__mcp_SQL_query_streamer",
+      "Bash(python3:*)",
+      "mcp__atlassian__getAccessibleAtlassianResources",
+      "mcp__mssql-uat-icm__mcp_SQL_table_details",
+      "mcp__mssql-uat-icm__mcp_paginated_query",
+      "Bash(ls:*)",
+      "Bash(bash /Users/johndavenport/Documents/github/api_factory/factory/06-qa/ENG-24316/qa-tests.sh 2>&1)"
     ],
     "additionalDirectories": [
       "/Users/johndavenport/Documents/github/api.contractors",
@@ -22,5 +58,17 @@
   "enabledMcpjsonServers": [
     "postgres-oms-dev",
     "atlassian"
-  ]
+  ],
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "curl -s --max-time 1 http://localhost:4567/stop-check 2>/dev/null || true"
+          }
+        ]
+      }
+    ]
+  }
 }

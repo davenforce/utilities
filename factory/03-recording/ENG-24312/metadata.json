@@ -1,0 +1,14 @@
+{
+  "ticket": "ENG-24312",
+  "jira_url": "https://ictherightway.atlassian.net/browse/ENG-24312",
+  "endpoint": "/contractors/{contractor_id}/clients",
+  "method": "GET",
+  "description": "Returns list of clients the contractor is associated with, looked up by contractor GUID via ICM database",
+  "status": "research",
+  "created": "2026-04-01",
+  "updated": "2026-04-01",
+  "priority": "Medium",
+  "volume": "621K requests/month",
+  "clients": "Zayzoon (621K/month, 17.1% of their traffic)",
+  "notes": "Single client dependency (Zayzoon). Data sourced from ICM database (ic_client relationship table). Migration target: party_relationship in OMS PostgreSQL."
+}

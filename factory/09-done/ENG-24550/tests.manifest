@@ -1,0 +1,15 @@
+{
+  "ticket": "ENG-24550",
+  "endpoint": "/contractors/{contractor_id}/deposit-options",
+  "comparison_strategy": "/Users/johndavenport/Documents/github/OforceMacroServices/Tests/APITest/Comparisons/DepositOptionsComparisonStrategy.cs",
+  "discrepancy_report": "/Users/johndavenport/Documents/github/OforceMacroServices/Tests/APITest/FailureReports/DepositOptionsTestFailureReport.cs",
+  "unit_test": "/Users/johndavenport/Documents/github/OforceMacroServices/Tests/APITest/Unit/GetDepositOptionsUnitTests.cs",
+  "integration_test": "/Users/johndavenport/Documents/github/OforceMacroServices/Tests/APITest/Integration/GetDepositOptionsTests.cs",
+  "run_command": "dotnet test Tests/APITest/APITest.csproj --filter \"FullyQualifiedName~GetDepositOptions_AllFixtures\"",
+  "results": {
+    "passed": 49,
+    "failed": 0,
+    "skipped": 1,
+    "skip_reason": "ENG-24571 — Wendell Page rollup/HasBusiness data migration gap"
+  }
+}

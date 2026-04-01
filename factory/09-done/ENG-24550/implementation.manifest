@@ -1,0 +1,13 @@
+{
+  "ticket": "ENG-24550",
+  "endpoint": "/contractors/{contractor_id}/deposit-options",
+  "files": [
+    "/Users/johndavenport/Documents/github/OforceMacroServices/Servers/API/Interfaces/IGetDepositOptionsService.cs",
+    "/Users/johndavenport/Documents/github/OforceMacroServices/Servers/API/Services/GetDepositOptionsService.cs",
+    "/Users/johndavenport/Documents/github/OforceMacroServices/Servers/API/Controllers/ContractorsController.cs",
+    "/Users/johndavenport/Documents/github/OforceMacroServices/Servers/API/Program.cs",
+    "/Users/johndavenport/Documents/github/OforceMacroServices/Shared/BaseShared/LegacyData/SettlementModels/TblIc.cs",
+    "/Users/johndavenport/Documents/github/OforceMacroServices/Shared/BaseShared/LegacyData/SettlementModels/TblClient.cs",
+    "/Users/johndavenport/Documents/github/OforceMacroServices/Shared/BaseShared/DTOs/Contractor/LegacyDepositOptionsOutDto.cs"
+  ]
+}

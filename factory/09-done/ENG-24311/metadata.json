@@ -1,0 +1,10 @@
+{
+  "ticket": "ENG-24311",
+  "endpoint": "/contractors/{contractor_id}/phones",
+  "method": "GET",
+  "description": "Returns all phone numbers (number, extension, type) for a contractor, looked up by GUID via ICM database",
+  "status": "recording",
+  "created": "2026-03-27",
+  "updated": "2026-03-27",
+  "notes": "825K requests/month. Critical for Diakon (50% of their traffic) and OnWay (93% of their traffic). Data lives in ICM DB (Phones table), accessed via multi-step GUID→IC IDs→phones chain."
+}

@@ -1,0 +1,41 @@
+# Test Files for ENG-24310: GET /contractors/{contractor_id}
+
+## Property-Based Integration Tests
+/Users/johndavenport/Documents/github/OforceMacroServices/Tests/APITest/GetContractorTests.cs
+
+## Test Methods
+
+### Fast Development Test (Random Fixture)
+- `GetContractor_RandomFixture_ShouldMatchExpectation`
+- Runs a single random fixture for quick feedback during development
+- Use during active development: `dotnet test --filter "FullyQualifiedName~GetContractor_RandomFixture"`
+
+### Comprehensive Integration Test (All Fixtures)
+- `GetContractor_AllFixtures_ShouldMatchExpectation`
+- Runs all 5 fixtures for complete validation
+- Use for CI/CD: `dotnet test --filter "FullyQualifiedName~GetContractor_AllFixtures"`
+
+## Running Tests
+
+```bash
+cd /Users/johndavenport/Documents/github/OforceMacroServices/Tests/APITest
+
+# Fast test (random fixture) - for development
+dotnet test --filter "FullyQualifiedName~GetContractor_RandomFixture"
+
+# All fixtures - for comprehensive validation
+dotnet test --filter "FullyQualifiedName~GetContractor_AllFixtures"
+
+# All GetContractor tests
+dotnet test --filter "FullyQualifiedName~GetContractorTests"
+```
+
+## Expected Results
+
+**All tests will FAIL** until the endpoint is implemented - this is expected TDD behavior!
+
+Once implemented, tests should pass when:
+- GET /contractors/{id} returns 200 with correct contractor data
+- Response includes: id, first_name, last_name, email, status, and ~35 other fields
+- 404 returned for non-existent contractors
+- 400 returned for empty GUID
