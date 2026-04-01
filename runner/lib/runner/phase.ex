@@ -135,12 +135,13 @@ defmodule Runner.Phase do
 
   | Tool | Database | Key tables |
   |------|----------|------------|
-  | `mssql-uat-settlement` → `mcp_execute_query` | Settlement (bbd_staging) | tbl_ICS, tbl_ROLLUPS, tbl_clients, tbl_IC_LOCATIONS |
-  | `mssql-uat-contractors` → `mcp_execute_query` | contractors_uat | Legacy contractors database |
-  | `mssql-uat-icm` → `mcp_execute_query` | ICM (icm_uat) | Phones, contacts, users, ICM_Clients, ICM_IndependentContractors |
+  | `mssql-uat-settlement` → `mcp_paginated_query` | Settlement (bbd_staging) | tbl_ICS, tbl_ROLLUPS, tbl_clients, tbl_IC_LOCATIONS |
+  | `mssql-uat-contractors` → `mcp_paginated_query` | contractors_uat | Legacy contractors database |
+  | `mssql-uat-icm` → `mcp_paginated_query` | ICM (icm_uat) | Phones, contacts, users, ICM_Clients, ICM_IndependentContractors |
   | `postgres-oms` → `query` | OMS PostgreSQL (oms_core) | party, xwalk_bridge, party_contact, party_address, party_attributes, party_relationship |
 
-  For MSSQL tools, always pass `returnResults: true` to see actual row data.
+  **IMPORTANT for MSSQL**: Use `mcp_paginated_query` (NOT `mcp_execute_query`) — only paginated_query displays actual row data.
+  Do NOT use `TOP N` with paginated_query (it conflicts with OFFSET); use `pageSize` parameter instead.
 
   ## Atlassian
 

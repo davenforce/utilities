@@ -1,0 +1,6 @@
+{
+  "comparison_strategy": "/Users/johndavenport/Documents/github/OforceMacroServices/Tests/APITest/ContractorClientsComparisonStrategy.cs",
+  "discrepancy_report": "/Users/johndavenport/Documents/github/OforceMacroServices/Tests/APITest/ContractorClientsTestFailureReport.cs",
+  "unit_test": "/Users/johndavenport/Documents/github/OforceMacroServices/Tests/APITest/Integration/GetContractorClientsUnitTests.cs",
+  "integration_test": "/Users/johndavenport/Documents/github/OforceMacroServices/Tests/APITest/Integration/GetContractorClientsTests.cs"
+}

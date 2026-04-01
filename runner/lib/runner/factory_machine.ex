@@ -27,6 +27,7 @@ defmodule Runner.FactoryMachine do
 
   require Logger
 
+  alias ClaudeCode.Message.ResultMessage
   alias Runner.Ticket
 
   @tick_ms 500
@@ -222,7 +223,7 @@ defmodule Runner.FactoryMachine do
     Logger.info("[factory] Running Claude for #{ticket.id} @ #{phase.stage_dir()} (session_timeout=#{div(session_timeout, 60_000)}m)")
 
     task = Task.async(fn ->
-      ClaudeCode.query(task_prompt,
+      {:ok, session} = ClaudeCode.start_link(
         system_prompt: system_prompt,
         add_dir: @add_dirs,
         permission_mode: :accept_edits,
@@ -235,6 +236,25 @@ defmodule Runner.FactoryMachine do
           :ok
         end
       )
+
+      session_id = ClaudeCode.Session.session_id(session)
+      record_session(ticket, phase, session_id)
+
+      result =
+        session
+        |> ClaudeCode.stream(task_prompt)
+        |> Enum.reduce(nil, fn
+          %ResultMessage{} = r, _acc -> r
+          _msg, acc -> acc
+        end)
+        |> case do
+          %ResultMessage{is_error: true} = r -> {:error, r}
+          %ResultMessage{} = r -> {:ok, r}
+          nil -> {:error, :no_result}
+        end
+
+      ClaudeCode.stop(session)
+      result
     end)
 
     result =
@@ -399,4 +419,28 @@ defmodule Runner.FactoryMachine do
     Logger.info("[claude output tail]\n#{tail}")
   end
 
+  # ---------------------------------------------------------------------------
+  # Session tracking — links each phase run to its Claude transcript
+  # ---------------------------------------------------------------------------
+
+  defp record_session(ticket, phase, session_id) do
+    sessions_path = Path.join(ticket.path, "sessions.json")
+
+    sessions =
+      case File.read(sessions_path) do
+        {:ok, raw} -> Jason.decode!(raw)
+        _ -> []
+      end
+
+    entry = %{
+      "phase" => phase.stage_dir(),
+      "session_id" => session_id,
+      "started_at" => DateTime.utc_now() |> DateTime.to_iso8601()
+    }
+
+    File.write!(sessions_path, Jason.encode!(sessions ++ [entry], pretty: true))
+    Logger.info("[factory] Session #{session_id} for #{ticket.id} @ #{phase.stage_dir()}")
+  rescue
+    e -> Logger.error("[factory] Failed to record session: #{inspect(e)}")
+  end
 end

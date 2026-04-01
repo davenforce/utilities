@@ -1,0 +1,10 @@
+{
+  "ticket": "ENG-24312",
+  "endpoint": "/contractors/{contractor_id}/clients",
+  "recorded_at": "2026-04-01T13:15:00Z",
+  "fixtures_dir": "/Users/johndavenport/Documents/github/OforceMacroServices/Tests/APITest/Fixtures/Data/contractor-clients",
+  "scenarios_file": "/Users/johndavenport/Documents/github/OforceMacroServices/tools/FixtureRecorder/scenarios/contractor-clients.json",
+  "recorder_file": "/Users/johndavenport/Documents/github/OforceMacroServices/tools/FixtureRecorder/Recorders/ContractorClientsFixtureRecorder.cs",
+  "fixture_count": 10,
+  "scenarios_count": 12
+}

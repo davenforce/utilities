@@ -45,9 +45,13 @@ defmodule Runner.Phase.Research do
 
     ## Step 2: Document the data flow
 
+    Reference the cached database schemas before writing queries:
+    - `factory/resources/oms-schemas.sql` — OMS PostgreSQL column names and types
+    - `factory/resources/settlement-schemas.sql` — Settlement SQL Server column names and types
+
     For each database query, document:
     - Which tables are read (tbl_ICS, tbl_ROLLUPS, tbl_clients, etc.)
-    - Which columns are selected
+    - Which columns are selected (use exact column names from schemas)
     - JOIN conditions and WHERE clauses
     - Any stored procedures called
 
